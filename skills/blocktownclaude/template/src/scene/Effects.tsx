@@ -1,24 +1,32 @@
-import { Bloom, DepthOfField, EffectComposer } from '@react-three/postprocessing';
-import React, { useMemo } from 'react';
+import { Bloom, DepthOfField, EffectComposer, GodRays, N8AO, Vignette } from '@react-three/postprocessing';
+import React, { useMemo, useState } from 'react';
 import { useCurrentFrame } from 'remotion';
 import * as THREE from 'three';
 import type { Particles as ParticleKind, TimeOfDay } from '../lib/types';
 import { rng } from './util3d';
 
-// Cinematic 3D finish (what makes reference #4 read as "3D render"): HDR bloom on every light
-// source, shallow depth of field focused on the subject, and floating particles in the air.
-// Characters stay flat 2D cutouts - they are drawn below the bloom threshold so they never glow.
-export const CinematicFx: React.FC<{ focus: THREE.Vector3; camPos: THREE.Vector3; bloom: number; dof: boolean }> = ({ focus, camPos, bloom, dof }) => {
+// Cinematic 3D finish: AO in creases, sun shafts (god rays) through clouds/trees/buildings when the
+// sun is up, HDR bloom on every light, shallow depth of field, soft vignette. Characters stay
+// flat 2D cutouts - they are drawn below the bloom threshold so they never glow.
+export const CinematicFx: React.FC<{ focus: THREE.Vector3; camPos: THREE.Vector3; bloom: number; dof: boolean; ao: boolean; sun?: [number, number, number]; sunColor?: string }> = ({ focus, camPos, bloom, dof, ao, sun, sunColor = '#FFE2B0' }) => {
   const dist = camPos.distanceTo(focus);
+  const [sunMesh, setSunMesh] = useState<THREE.Mesh | null>(null);
   return (
-    <EffectComposer multisampling={4} enableNormalPass={false}>
-      <Bloom mipmapBlur intensity={bloom} luminanceThreshold={0.92} luminanceSmoothing={0.12} radius={0.75} />
-      {dof ? (
-        <DepthOfField focusDistance={0} focalLength={0.02} bokehScale={dist < 4 ? 4.5 : 3} target={focus} />
-      ) : (
-        <></>
+    <>
+      {sun && (
+        <mesh ref={setSunMesh} position={new THREE.Vector3(...sun).normalize().multiplyScalar(80)}>
+          <sphereGeometry args={[4.5, 24, 24]} />
+          <meshBasicMaterial color={new THREE.Color(sunColor).multiplyScalar(1.6)} transparent opacity={0.9} toneMapped={false} fog={false} />
+        </mesh>
       )}
-    </EffectComposer>
+      <EffectComposer multisampling={4} enableNormalPass={false}>
+        {ao ? <N8AO halfRes aoRadius={1.2} distanceFalloff={1} intensity={2.2} quality="medium" /> : <></>}
+        {sun && sunMesh ? <GodRays sun={sunMesh} samples={60} density={0.94} decay={0.93} weight={0.5} exposure={0.45} clampMax={1} blur /> : <></>}
+        <Bloom mipmapBlur intensity={bloom} luminanceThreshold={0.92} luminanceSmoothing={0.12} radius={0.75} />
+        {dof ? <DepthOfField focusDistance={0} focalLength={0.02} bokehScale={dist < 4 ? 4.5 : 3} target={focus} /> : <></>}
+        <Vignette offset={0.3} darkness={0.45} />
+      </EffectComposer>
+    </>
   );
 };
 
@@ -74,3 +82,25 @@ export const Particles: React.FC<{ kind: ParticleKind; center: THREE.Vector3; se
 
 export const defaultParticles = (time: TimeOfDay, set: string): ParticleKind =>
   set === 'trench' ? 'ash' : time === 'sunset' ? 'dust' : time === 'night' ? (set === 'field' ? 'fireflies' : 'embers') : time === 'dusk' ? 'dust' : set === 'interior' || set === 'vault' ? 'dust' : 'none';
+
+// Rain: thin bright streaks falling fast and slanted, around the subject. Deterministic per frame.
+export const Rain: React.FC<{ center: THREE.Vector3; heavy: boolean }> = ({ center, heavy }) => {
+  const frame = useCurrentFrame();
+  const base = useMemo(() => {
+    const r = rng(77);
+    return Array.from({ length: heavy ? 900 : 550 }, () => [(r() - 0.5) * 14, r() * 9, -7 + r() * 9, 0.25 + r() * 0.25] as const);
+  }, [heavy]);
+  const geo = useMemo(() => new THREE.BufferGeometry(), []);
+  const pos = new Float32Array(base.length * 6);
+  base.forEach(([x, y, z, len], i) => {
+    const yy = (((y - frame * 0.42) % 9) + 9) % 9;
+    const xx = center.x + x + yy * 0.08;
+    pos.set([xx, yy, center.z + z, xx - len * 0.08, yy + len, center.z + z], i * 6);
+  });
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  return (
+    <lineSegments geometry={geo}>
+      <lineBasicMaterial color="#C9D6EA" transparent opacity={heavy ? 0.55 : 0.4} depthWrite={false} />
+    </lineSegments>
+  );
+};

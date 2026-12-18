@@ -252,31 +252,87 @@ export const PropView: React.FC<{ prop: Prop; night: boolean }> = ({ prop, night
       );
       break;
     case 'car': {
-      // 1910s open-top touring car, side-on along x. Give riders the same z as the car to seat them
-      // (body hides their legs, seat backs sit behind them).
-      const c = col ?? '#24324A';
-      const roll = frame * 0.12;
+      // 1910s open-top touring car (Gräf & Stift style), side-on along x, nose toward +x.
+      // Give riders the same z as the car to seat them: the tub hides their legs.
+      const c = col ?? '#1F2A3C';
+      const trim = '#C9A14A';
+      const roll = -frame * 0.12;
+      const paint = (rough = 0.28) => <meshPhysicalMaterial color={c} roughness={rough} metalness={0.35} clearcoat={1} clearcoatRoughness={0.08} />;
+      const brass = <meshStandardMaterial color={trim} roughness={0.25} metalness={0.95} />;
+      const wheel = (wx: number, wz: number) => (
+        <group key={`${wx}${wz}`} position={[wx, 0.46, wz]} rotation={[Math.PI / 2, 0, 0]}>
+          <mesh castShadow><torusGeometry args={[0.4, 0.09, 14, 40]} /><meshStandardMaterial color="#141416" roughness={0.9} /></mesh>
+          <mesh><torusGeometry args={[0.32, 0.025, 8, 40]} /><meshStandardMaterial color="#D9C9A3" roughness={0.5} /></mesh>
+          <group rotation={[0, roll, 0]}>
+            {Array.from({ length: 12 }).map((_, k) => (
+              <mesh key={k} rotation={[0, (k * Math.PI) / 6, 0]}><boxGeometry args={[0.62, 0.03, 0.035]} /><meshStandardMaterial color="#D9C9A3" roughness={0.6} /></mesh>
+            ))}
+          </group>
+          <mesh position={[0, wz > 0 ? 0.05 : -0.05, 0]}><cylinderGeometry args={[0.09, 0.09, 0.08, 20]} />{brass}</mesh>
+        </group>
+      );
       body = (
         <group>
-          <Box p={[0.1, 0.72, 0]} s={[3.2, 0.55, 1.5]} c={c} />
-          <Box p={[0.1, 0.3, 0]} s={[3.1, 0.5, 1.46]} c="#15151A" /> {/* chassis skirt: hides riders' legs */}
-          <Box p={[1.95, 0.7, 0]} s={[0.9, 0.5, 1.1]} c={c} />
-          <Box p={[2.42, 0.72, 0]} s={[0.06, 0.46, 0.9]} c="#C9A14A" />
-          <Box p={[-0.7, 1.1, -0.5]} s={[0.9, 0.55, 0.3]} c="#8B2E2E" />
-          <Box p={[0.6, 1.05, -0.5]} s={[0.6, 0.45, 0.3]} c="#8B2E2E" />
-          <Box p={[1.15, 1.35, 0]} s={[0.04, 0.6, 1.3]} c="#BFD9EE" />
-          <Box p={[0.1, 0.42, 0.78]} s={[4.2, 0.08, 0.12]} c="#15151A" />
-          <Box p={[0.1, 0.42, -0.78]} s={[4.2, 0.08, 0.12]} c="#15151A" />
-          {[-1.15, 1.65].map((wx) => [0.82, -0.82].map((wz) => (
-            <group key={`${wx}${wz}`} position={[wx, 0.42, wz]} rotation={[Math.PI / 2, 0, 0]}>
-              <mesh castShadow><cylinderGeometry args={[0.42, 0.42, 0.14, 20]} /><Std color="#15151A" /></mesh>
-              <mesh rotation={[0, roll, 0]} position={[0, wz > 0 ? 0.08 : -0.08, 0]}><boxGeometry args={[0.7, 0.02, 0.06]} /><Std color="#D9C9A3" /></mesh>
-              <mesh rotation={[0, roll + Math.PI / 2, 0]} position={[0, wz > 0 ? 0.08 : -0.08, 0]}><boxGeometry args={[0.7, 0.02, 0.06]} /><Std color="#D9C9A3" /></mesh>
+          {/* chassis + skirt that hides riders' legs */}
+          <mesh position={[0.1, 0.32, 0]} castShadow><boxGeometry args={[3.6, 0.2, 1.2]} /><meshStandardMaterial color="#141416" roughness={0.8} /></mesh>
+          {/* tub body with rounded rear */}
+          <mesh position={[-0.15, 0.78, 0]} castShadow receiveShadow><boxGeometry args={[2.5, 0.62, 1.42]} />{paint()}</mesh>
+          <mesh position={[-1.4, 0.78, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.71, 0.71, 0.62, 32, 1, false, Math.PI, Math.PI]} />{paint()}</mesh>
+          {/* beltline brass trim + door seam */}
+          <mesh position={[-0.3, 1.1, 0.72]}><boxGeometry args={[2.9, 0.03, 0.02]} />{brass}</mesh>
+          <mesh position={[-0.3, 1.1, -0.72]}><boxGeometry args={[2.9, 0.03, 0.02]} />{brass}</mesh>
+          <mesh position={[-0.2, 0.78, 0.715]}><boxGeometry args={[0.02, 0.56, 0.01]} /><meshStandardMaterial color="#0C1018" /></mesh>
+          <mesh position={[-0.05, 0.92, 0.73]}><boxGeometry args={[0.14, 0.03, 0.03]} />{brass}</mesh>
+          {/* tufted leather seats */}
+          {[-0.95, 0.35].map((sx, k) => (
+            <group key={sx} position={[sx, 1.02, -0.05]}>
+              <mesh castShadow><boxGeometry args={[k ? 0.6 : 0.85, 0.16, 1.2]} /><meshStandardMaterial color="#7A2B26" roughness={0.55} /></mesh>
+              <mesh position={[-0.32, 0.22, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow><capsuleGeometry args={[0.1, 1.0, 6, 16]} /><meshStandardMaterial color="#7A2B26" roughness={0.55} /></mesh>
             </group>
-          )))}
-          <mesh position={[2.5, 0.85, 0.45]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.12, 0.12, 0.1, 12]} /><meshStandardMaterial color="#FFF2C4" emissive="#FFE08A" emissiveIntensity={night ? 2 : 0.3} /></mesh>
+          ))}
+          {/* hood with louvres, radiator, cap */}
+          <mesh position={[1.62, 0.86, 0]} castShadow><boxGeometry args={[1.05, 0.56, 1.0]} />{paint()}</mesh>
+          <mesh position={[1.62, 1.14, 0]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.5, 0.5, 1.05, 24, 1, false, 0, Math.PI]} />{paint()}</mesh>
+          {Array.from({ length: 6 }).map((_, k) => <mesh key={k} position={[1.3 + k * 0.1, 0.86, 0.505]}><boxGeometry args={[0.03, 0.26, 0.01]} /><meshStandardMaterial color="#0C1018" /></mesh>)}
+          <mesh position={[2.17, 0.92, 0]} castShadow><boxGeometry args={[0.08, 0.7, 0.9]} />{brass}</mesh>
+          {Array.from({ length: 8 }).map((_, k) => <mesh key={k} position={[2.215, 0.92, -0.36 + k * 0.1]}><boxGeometry args={[0.01, 0.6, 0.03]} /><meshStandardMaterial color="#3A2E1A" metalness={0.6} /></mesh>)}
+          <mesh position={[2.17, 1.33, 0]}><cylinderGeometry args={[0.06, 0.06, 0.1, 16]} />{brass}</mesh>
+          {/* curved fenders, running board, spare tyre */}
+          {[[-1.15, 1], [1.65, 1], [-1.15, -1], [1.65, -1]].map(([fx, sd]) => (
+            <mesh key={`${fx}${sd}`} position={[fx, 0.5, sd * 0.82]} rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.55, 0.55, 0.3, 28, 1, true, -Math.PI / 2 - 1.1, 2.2]} /><meshPhysicalMaterial color={c} roughness={0.3} metalness={0.35} clearcoat={1} side={THREE.DoubleSide} /></mesh>
+          ))}
+          {[1, -1].map((sd) => <mesh key={sd} position={[0.25, 0.42, sd * 0.84]} castShadow><boxGeometry args={[2.2, 0.05, 0.3]} /><meshStandardMaterial color="#141416" roughness={0.9} /></mesh>)}
+          <group position={[-2.08, 0.95, 0]} rotation={[0, 0, Math.PI / 2]}><mesh castShadow rotation={[0, 0, Math.PI / 2]}><torusGeometry args={[0.36, 0.08, 12, 32]} /><meshStandardMaterial color="#141416" roughness={0.9} /></mesh></group>
+          {/* windscreen in brass frame, steering wheel */}
+          <mesh position={[1.06, 1.42, 0]} castShadow><boxGeometry args={[0.03, 0.55, 1.2]} /><meshPhysicalMaterial color="#CFE6F5" roughness={0.04} transmission={0} transparent opacity={0.35} clearcoat={1} /></mesh>
+          {[[1.06, 1.7, 0, 0.03, 0.04, 1.24], [1.06, 1.42, 0.61, 0.03, 0.58, 0.03], [1.06, 1.42, -0.61, 0.03, 0.58, 0.03]].map(([x, y, z, w, h, d], k) => (
+            <mesh key={k} position={[x, y, z]}><boxGeometry args={[w, h, d]} />{brass}</mesh>
+          ))}
+          <mesh position={[0.78, 1.32, 0.3]} rotation={[0, 0, -0.9]}><cylinderGeometry args={[0.02, 0.02, 0.5, 8]} /><meshStandardMaterial color="#222" /></mesh>
+          <mesh position={[0.62, 1.52, 0.3]} rotation={[0, 0, Math.PI / 2 - 0.9]}><torusGeometry args={[0.16, 0.02, 8, 24]} /><meshStandardMaterial color="#3A2A1E" roughness={0.5} /></mesh>
+          {/* folded canvas hood at the back */}
+          <mesh position={[-1.85, 1.2, 0]} rotation={[Math.PI / 2, 0, 0.35]} castShadow><capsuleGeometry args={[0.16, 1.1, 6, 16]} /><meshStandardMaterial color="#2A2620" roughness={0.95} /></mesh>
+          {/* brass headlamps (glow at night) + side lamp */}
+          {[0.42, -0.42].map((lz) => (
+            <group key={lz} position={[2.3, 1.12, lz]}>
+              <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.13, 0.1, 0.18, 20]} />{brass}</mesh>
+              <mesh position={[0.095, 0, 0]} rotation={[0, 0, Math.PI / 2]}><circleGeometry args={[0.11, 20]} /><meshBasicMaterial color={new THREE.Color('#FFF2C4').multiplyScalar(night ? 4 : 1.1)} toneMapped={false} side={THREE.DoubleSide} /></mesh>
+            </group>
+          ))}
+          {night && <spotLight position={[2.5, 1.1, 0]} target-position={[8, 0, 0]} angle={0.45} penumbra={0.6} intensity={30} distance={14} color="#FFE2A8" castShadow={false} />}
+          {wheel(-1.15, 0.82)}{wheel(1.65, 0.82)}{wheel(-1.15, -0.82)}{wheel(1.65, -0.82)}
+          {/* flags of the Habsburg cortege */}
+          {[1, -1].map((sd) => (
+            <group key={sd} position={[2.1, 1.35, sd * 0.55]}>
+              <mesh position={[0, 0.2, 0]}><cylinderGeometry args={[0.01, 0.01, 0.4, 6]} />{brass}</mesh>
+              <mesh position={[-0.11, 0.33, 0]} rotation={[0, Math.sin(frame * 0.3 + sd) * 0.3, 0]}><planeGeometry args={[0.22, 0.13]} /><meshStandardMaterial color={sd > 0 ? '#E8C547' : '#111'} side={THREE.DoubleSide} /></mesh>
+            </group>
+          ))}
           {prop.text && (
-            <mesh position={[-1.52, 0.72, 0.4]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[0.7, 0.2]} /><meshBasicMaterial map={textTexture(prop.text, { bg: '#F4F1EA', fg: '#111', w: 384, h: 110, border: '#111' })} /></mesh>
+            <mesh position={[-2.08, 0.6, 0.0]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[0.7, 0.2]} /><meshBasicMaterial map={textTexture(prop.text, { bg: '#F4F1EA', fg: '#111', w: 384, h: 110, border: '#111' })} side={THREE.DoubleSide} /></mesh>
+          )}
+          {prop.text && (
+            <mesh position={[-1.6, 0.62, 0.721]}><planeGeometry args={[0.6, 0.17]} /><meshBasicMaterial map={textTexture(prop.text, { bg: '#F4F1EA', fg: '#111', w: 384, h: 110, border: '#111' })} /></mesh>
           )}
         </group>
       );

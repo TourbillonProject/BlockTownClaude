@@ -108,7 +108,7 @@ export type Episode = {
     musicVolume?: number;         // 0..1, default 0.16
     sfxVolume?: number;           // 0..1, default 0.5
     tiltShift?: boolean;          // miniature/diorama blur bands
-    fx?: { bloom?: number; dof?: boolean; particles?: boolean }; // cinematic 3D finish, all on by default
+    fx?: { bloom?: number; dof?: boolean; particles?: boolean; ao?: boolean; rays?: boolean }; // cinematic 3D finish, all on by default
   };
   cast: Record<string, CastMember>;
   scenes: Scene[];

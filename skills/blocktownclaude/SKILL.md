@@ -50,6 +50,9 @@ event props) to `episodes/<slug>.json` and edit. Full field reference:
   (`expression`, `pose`, `item`, `talking`), optional `props`, `overlay`, `sfx`, `highlight`.
 - Alternate wide -> medium -> close; every 3-5 shots a reaction close-up; vary moves.
 - Put the scene's key noun/number in `highlight` (painted in the accent color).
+- Light each beat: `time: "sunset"` for turns, `weather: "storm"` for disasters (lightning +
+  thunder), `rain` for grief. Pick `meta.music` by mood (`war`, `mystery`, `suspense`, `comedy`).
+  Kevin MacLeod music needs the credit line in the caption; tell the user.
 - Make ~30-50% of shots **3D inserts with no characters** (the thing itself: a car, cannon,
   biplanes, a calendar, glowing tubes, a fire) - that is what makes the best reference feel like a
   3D film. Prefer `dusk`/`night` for drama: lights glow (bloom), backgrounds blur (depth of field),

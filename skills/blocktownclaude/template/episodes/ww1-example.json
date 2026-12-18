@@ -8,8 +8,8 @@
     "watermark": "BLOCKTOWN HISTORY",
     "tag": "DRAMATIZATION",
     "cta": {"top":"COMMENT","word":"TURN","sub":"for the next wild history story","seconds":3.2},
-    "music": "audio/music/bed-mystery.wav",
-    "musicVolume": 0.15,
+    "music": "audio/music/war.mp3",
+    "musicVolume": 0.12,
     "sfxVolume": 0.45,
     "tiltShift": true
   },
@@ -124,7 +124,7 @@
       "props": [{"type":"car","x":0.8,"z":0.75},{"type":"fire","x":-2.2,"z":0.2,"scale":1.2}],
       "flash": true,
       "highlight": ["explodes"],
-      "sfx": "boom"
+      "sfx": "explosion"
     },
     {
       "id": "survives",
@@ -220,13 +220,13 @@
       "actors": [{"id":"princip","x":0,"z":0.6,"expression":"angry","pose":"point"}],
       "flash": true,
       "highlight": ["Two","shots."],
-      "sfx": "boom"
+      "sfx": "gunshot"
     },
     {
       "id": "killed",
       "text": "The Archduke and his wife Sophie are killed.",
       "set": "street",
-      "time": "dusk",
+      "time": "sunset",
       "camera": {"shot":"medium","move":"pullOut"},
       "props": [{"type":"car","x":0,"z":0.5,"color":"#1E2633"},{"type":"lamp","x":2.2,"z":-0.6}],
       "highlight": ["killed."],
@@ -241,7 +241,7 @@
       "actors": [{"id":"general","x":-0.35,"z":0,"expression":"angry","pose":"hold","item":"box"}],
       "overlay": {"type":"stamp","text":"WAR"},
       "highlight": ["war"],
-      "sfx": "boom",
+      "sfx": "gong",
       "props": [{"type":"calendar","x":0.55,"z":-1.8,"text":"28 JULY\n1914"}]
     },
     {
@@ -262,7 +262,7 @@
       "id": "allies",
       "text": "France and Britain join.",
       "set": "sky",
-      "time": "dusk",
+      "time": "sunset",
       "camera": {"shot":"wide","move":"panRight"},
       "props": [
         {"type":"biplane","x":-1.2,"y":1.2,"z":0,"scale":0.9},
@@ -282,7 +282,8 @@
       "props": [{"type":"cannon","x":0.9,"z":-0.8,"spin":true,"rotation":-25},{"type":"sandbags","x":-0.9,"z":-1.6}],
       "flash": true,
       "highlight": ["Europe"],
-      "sfx": "boom"
+      "sfx": "boom",
+      "weather": "storm"
     },
     {
       "id": "toll",
@@ -294,13 +295,14 @@
       "props": [{"type":"sandbags","x":0,"z":1.2},{"type":"fire","x":-1.8,"z":-3}],
       "overlay": {"type":"counter","text":"20,000,000","sub":"DEAD IN 4 YEARS"},
       "highlight": ["Twenty","million"],
-      "sfx": "none"
+      "sfx": "none",
+      "weather": "rain"
     },
     {
       "id": "strangest",
       "text": "But here's the strangest part.",
       "set": "street",
-      "time": "dusk",
+      "time": "sunset",
       "camera": {"shot":"close","move":"pushIn","target":"driver"},
       "actors": [{"id":"driver","x":0,"z":0.3,"expression":"smug"}],
       "highlight": ["strangest"],
@@ -321,7 +323,7 @@
       "id": "armistice",
       "text": "The war ends on Armistice Day: eleven, eleven, eighteen.",
       "set": "trench",
-      "time": "day",
+      "time": "sunset",
       "camera": {"shot":"medium","move":"orbit","target":"soldier"},
       "actors": [{"id":"soldier","x":0,"z":0.6,"expression":"happy","pose":"armsUp","bounce":true}],
       "overlay": {"type":"counter","text":"11.11.18","sub":"ARMISTICE DAY"},
@@ -333,7 +335,7 @@
       "id": "loop",
       "text": "All because one driver took one wrong turn.",
       "set": "street",
-      "time": "dusk",
+      "time": "sunset",
       "camera": {"shot":"medium","move":"pushIn","target":"driver"},
       "actors": [{"id":"driver","x":0,"z":0.75,"expression":"worried","pose":"shrug"}],
       "props": [{"type":"car","x":-0.5,"z":0.75}],

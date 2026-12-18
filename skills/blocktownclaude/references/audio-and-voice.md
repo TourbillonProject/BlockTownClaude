@@ -14,6 +14,21 @@ fast and dramatic; Alex is an expressive American male storyteller voice made fo
 `eleven_v4` takes inline tags ([dramatically], [excited], [shouting], [softly], [curious]) but has
 no speed setting, so its takes run ~2.5 words/s - `--engine=import` fixes the pace afterwards.
 
+## Music and sound effects (free, licensed)
+`npm run setup` downloads them (`scripts/fetch-audio.mjs`) and writes `public/audio/CREDITS.md`.
+| file | track | mood |
+|------|-------|------|
+| `music/mystery.mp3` | "Investigations" | history, explainers |
+| `music/war.mp3` | "Impending Boom" | war, disasters |
+| `music/suspense.mp3` | "Hidden Agenda" | schemes, heists |
+| `music/comedy.mp3` | "Monkeys Spinning Monkeys" | series, comedy |
+| `music/sneaky.mp3` | "Sneaky Snitch" | mischief |
+All by Kevin MacLeod (incompetech.com), **CC BY 4.0: put the credit line in the post caption**
+(`npm run render` prints it). `bed.wav` / `bed-mystery.wav` are synthesized, no credit needed.
+Sound effects (whoosh, pop, ding, boom, explosion, gunshot, thunder, gong, glass, slam, tick, cash)
+and rain/storm ambiences are CC0 from OpenGameArt: no credit needed. Offline, setup keeps the
+synthesized versions. Kevin MacLeod tracks are mastered loud: `musicVolume` 0.10-0.13.
+
 ## Engines (`npm run narrate -- <episode> --engine=...`)
 | engine | needs | quality | timing |
 |--------|-------|---------|--------|

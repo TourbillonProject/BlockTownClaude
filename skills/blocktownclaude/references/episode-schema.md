@@ -15,11 +15,11 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
     "hud": { "left": "DAY 1", "right": "COINS: 0", "icon": "coin | none" },   // optional (series)
     "cta": { "top": "COMMENT", "word": "ZERO", "sub": "for part 2", "seconds": 3.5 },  // optional end card, plays AFTER the last word (adds `seconds` to the reel)
     "grade": "warm | cool | dusk | none", // optional, default follows scene time
-    "music": "audio/music/bed.wav",       // or audio/music/bed-mystery.wav
+    "music": "audio/music/mystery.mp3",   // mystery | war | suspense | comedy | sneaky (.mp3, credit needed) or bed.wav / bed-mystery.wav (no credit)
     "musicVolume": 0.14,
     "sfxVolume": 0.45,
     "tiltShift": true,
-    "fx": { "bloom": 1.1, "dof": true, "particles": true },   // cinematic 3D finish (default on)
+    "fx": { "bloom": 1.1, "dof": true, "particles": true, "ao": true, "rays": true },   // cinematic 3D finish (default on)
     "voice": "audio/vo/<slug>.wav",       // written by npm run narrate
     "voiceOffset": 0.15                   // written by npm run narrate (ElevenLabs only)
   },
@@ -41,7 +41,8 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
       "text": "Narration spoken during this shot.",
       "set": "street | market | interior | vault | field | sea | sky | trench",
       "particles": "dust | embers | fireflies | snow | ash | none",   // optional, auto by time/set
-      "time": "day | dusk | night",
+      "time": "day | sunset | dusk | night",
+      "weather": "clear | rain | storm | fog | snow",   // optional; storm = lightning + thunder
       "camera": { "shot": "wide | medium | close | extreme",
                   "move": "static | pushIn | pullOut | panLeft | panRight | orbit | tiltUp | whip | shake",
                   "target": "<actor id in this scene>", "height": 0 },
@@ -58,7 +59,7 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
           "color": "#hex", "item": "for bigItem", "spin": false }
       ],
       "overlay": { "type": "equation | stamp | counter | title", "text": "1 COIN = $1", "sub": "optional", "color": "#hex" },
-      "sfx": "whoosh | pop | ding | boom | tick | cash | none",
+      "sfx": "whoosh | pop | ding | boom | explosion | gunshot | thunder | gong | glass | slam | tick | cash | none",
       "highlight": ["keyword"],
       "hud": { "left": "DAY 2", "right": "COINS: 5" },
       "flash": false,

@@ -49,6 +49,10 @@ function shade(hex: string, amt: number) {
 }
 
 // ---------- limbs ----------
+// Arm: a sleeve in the outfit color with an ink outline, cuff band and a mitten hand with a thumb
+// (the reference look), or the old thin ink stick arm with `arms: "stick"`.
+type ArmStyle = { sleeve: string | null; hand: string };
+let ARM: ArmStyle = { sleeve: null, hand: INK };
 function arm(ctx: CanvasRenderingContext2D, s: { x: number; y: number }, hand: { x: number; y: number }, bend: number) {
   const mx = (s.x + hand.x) / 2;
   const my = (s.y + hand.y) / 2;
@@ -57,17 +61,30 @@ function arm(ctx: CanvasRenderingContext2D, s: { x: number; y: number }, hand: {
   const len = Math.hypot(dx, dy) || 1;
   const ex = mx + (-dy / len) * bend;
   const ey = my + (dx / len) * bend;
-  ctx.beginPath();
-  ctx.moveTo(s.x, s.y);
-  ctx.quadraticCurveTo(ex, ey, hand.x, hand.y);
+  const path = () => { ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.quadraticCurveTo(ex, ey, hand.x, hand.y); };
   ctx.lineCap = 'round';
-  ctx.lineWidth = 15;
-  ctx.strokeStyle = INK;
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(hand.x, hand.y, 17, 0, Math.PI * 2);
-  ctx.fillStyle = INK;
-  ctx.fill();
+  if (ARM.sleeve) {
+    path(); ctx.lineWidth = 38; ctx.strokeStyle = INK; ctx.stroke();
+    path(); ctx.lineWidth = 26; ctx.strokeStyle = ARM.sleeve; ctx.stroke();
+    // cuff just before the hand
+    const t = 0.86;
+    const cx = (1 - t) * (1 - t) * s.x + 2 * (1 - t) * t * ex + t * t * hand.x;
+    const cy = (1 - t) * (1 - t) * s.y + 2 * (1 - t) * t * ey + t * t * hand.y;
+    ctx.beginPath(); ctx.arc(cx, cy, 15, 0, Math.PI * 2); fillStroke(ctx, shade(ARM.sleeve, -35), 6);
+  } else {
+    path(); ctx.lineWidth = 15; ctx.strokeStyle = INK; ctx.stroke();
+  }
+  // mitten hand: palm + thumb, angled along the arm
+  const ang = Math.atan2(hand.y - ey, hand.x - ex);
+  ctx.save(); ctx.translate(hand.x, hand.y); ctx.rotate(ang);
+  if (ARM.sleeve) {
+    ctx.beginPath(); ctx.ellipse(4, 0, 22, 19, 0, 0, Math.PI * 2); fillStroke(ctx, ARM.hand, 6);
+    ctx.beginPath(); ctx.ellipse(-2, -17, 9, 12, -0.5, 0, Math.PI * 2); fillStroke(ctx, ARM.hand, 5);
+    ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.ellipse(8, -6, 7, 4, 0.3, 0, Math.PI * 2); ctx.fill();
+  } else {
+    ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.fillStyle = INK; ctx.fill();
+  }
+  ctx.restore();
 }
 
 function handsFor(pose: Pose): { l: { x: number; y: number }; r: { x: number; y: number }; bl: number; br: number } {
@@ -234,10 +251,11 @@ function eyes(ctx: CanvasRenderingContext2D, e: Expression, blink: boolean, glas
     ctx.arc(p.x, p.y + (up ? 10 : -6), 22, up ? Math.PI * 1.15 : Math.PI * 0.15, up ? Math.PI * 1.85 : Math.PI * 0.85);
     ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke();
   };
-  const dot = (p: { x: number; y: number }, w = 15, h = 22) => { ctx.beginPath(); ctx.ellipse(p.x, p.y, w, h, 0, 0, Math.PI * 2); ctx.fillStyle = INK; ctx.fill(); };
+  const dot = (p: { x: number; y: number }, w = 15, h = 22) => { ctx.beginPath(); ctx.ellipse(p.x, p.y, w, h, 0, 0, Math.PI * 2); ctx.fillStyle = INK; ctx.fill(); ctx.beginPath(); ctx.arc(p.x - w * 0.35, p.y - h * 0.4, Math.max(3, w * 0.32), 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); };
   const big = (p: { x: number; y: number }) => {
     ctx.beginPath(); ctx.arc(p.x, p.y, 38, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
     ctx.beginPath(); ctx.arc(p.x, p.y + 4, 13, 0, Math.PI * 2); ctx.fillStyle = INK; ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x - 5, p.y - 2, 4.5, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
   };
   const lid = (p: { x: number; y: number }) => {
     dot(p, 16, 18);
@@ -321,13 +339,17 @@ export function drawCharacter(ctx: CanvasRenderingContext2D, c: CastMember, st: 
 
   const outfit = c.outfit ?? '#F2C230';
   const accent = c.outfitAccent ?? shade(outfit, -60);
+  ARM = c.arms === 'stick' ? { sleeve: null, hand: INK } : { sleeve: outfit, hand: c.hands ?? '#7A4E2D' };
 
   // legs + shoes
   ctx.lineCap = 'round';
   ctx.lineWidth = 15; ctx.strokeStyle = INK;
   ctx.beginPath(); ctx.moveTo(222, 600); ctx.lineTo(214, 752); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(290, 600); ctx.lineTo(298, 752); ctx.stroke();
-  for (const sx of [204, 308]) { ctx.beginPath(); ctx.ellipse(sx, 760, 34, 18, 0, 0, Math.PI * 2); fillStroke(ctx, '#3B2A20', 7); }
+  for (const sx of [204, 308]) {
+    ctx.beginPath(); ctx.ellipse(sx, 760, 34, 18, 0, 0, Math.PI * 2); fillStroke(ctx, '#3B2A20', 7);
+    ctx.beginPath(); ctx.ellipse(sx - 10, 754, 11, 5, -0.2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fill();
+  }
 
   drawHairBack(ctx, c);
 
@@ -338,7 +360,23 @@ export function drawCharacter(ctx: CanvasRenderingContext2D, c: CastMember, st: 
   rr(ctx, 168, 380, 176, 236, 70); ctx.clip();
   if (c.stripes) { ctx.fillStyle = accent; for (let yy = 420; yy < 620; yy += 44) ctx.fillRect(160, yy, 200, 18); }
   ctx.fillStyle = 'rgba(0,0,0,0.10)'; ctx.fillRect(300, 380, 60, 240); // flat side shade
+  ctx.fillStyle = 'rgba(255,255,255,0.10)'; ctx.fillRect(168, 380, 34, 240);  // rim light
+  // fabric: seams, pocket, belt
+  ctx.strokeStyle = shade(outfit, -40); ctx.lineWidth = 3; ctx.setLineDash([7, 6]);
+  ctx.beginPath(); ctx.moveTo(256, 420); ctx.lineTo(256, 600); ctx.stroke();
+  ctx.setLineDash([]);
+  if (c.collar !== false && !c.tie) for (let by = 450; by <= 570; by += 40) { ctx.beginPath(); ctx.arc(256, by, 6, 0, Math.PI * 2); fillStroke(ctx, shade(outfit, -55), 3); }
+  rr(ctx, 278, 452, 44, 40, 8); ctx.fillStyle = shade(outfit, -12); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = shade(outfit, -45); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(278, 466); ctx.lineTo(322, 466); ctx.stroke();
+  if (c.belt) { ctx.fillStyle = '#3B2A20'; ctx.fillRect(160, 556, 200, 22); rr(ctx, 240, 552, 32, 30, 4); fillStroke(ctx, '#C9A14A', 4); }
   ctx.restore();
+  // collar: two flaps at the neck
+  if (c.collar !== false) {
+    for (const sd of [-1, 1]) {
+      ctx.beginPath(); ctx.moveTo(256, 404); ctx.lineTo(256 + sd * 46, 392); ctx.lineTo(256 + sd * 34, 436); ctx.closePath();
+      fillStroke(ctx, c.tie ? '#F4F1EA' : shade(outfit, 18), 5);
+    }
+  }
   if (c.tie) { ctx.beginPath(); ctx.moveTo(256, 400); ctx.lineTo(240, 430); ctx.lineTo(256, 520); ctx.lineTo(272, 430); ctx.closePath(); fillStroke(ctx, accent === shade(outfit, -60) ? '#C0392B' : accent, 5); }
   if (c.bling) {
     ctx.lineWidth = 9; ctx.strokeStyle = '#E8B923'; ctx.beginPath(); ctx.arc(256, 410, 70, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
@@ -357,7 +395,10 @@ export function drawCharacter(ctx: CanvasRenderingContext2D, c: CastMember, st: 
   // soft cel shade on head
   ctx.save(); ctx.beginPath(); ctx.arc(HEAD.x, HEAD.y, HEAD.r - 6, 0, Math.PI * 2); ctx.clip();
   ctx.beginPath(); ctx.arc(HEAD.x + 70, HEAD.y + 60, HEAD.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(120,110,140,0.10)'; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(HEAD.x - 78, HEAD.y - 70, 46, 30, -0.6, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fill();
   ctx.restore();
+  // ears
+  for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(HEAD.x + sd * (HEAD.r - 4), HEAD.y + 30, 20, 30, 0, sd > 0 ? -Math.PI / 2 : Math.PI / 2, sd > 0 ? Math.PI / 2 : Math.PI * 1.5); fillStroke(ctx, c.skin ?? '#F4F1EA', 8); }
   // blush
   ctx.fillStyle = 'rgba(240,120,140,0.35)';
   ctx.beginPath(); ctx.ellipse(160, 284, 26, 14, 0, 0, Math.PI * 2); ctx.fill();

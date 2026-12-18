@@ -63,6 +63,23 @@ background is soft, and the air has particles. The template does this automatica
   fires with recoil and flash), `biplane`, `car`, `tank`, `wave`, `fire`, `calendar`, `screen`.
 - `trench` set (WWI style: dirt walls, sandbags, duckboards, barbed wire, lantern at night).
 
+## Light and weather (immersion)
+- `time`: `day`, `sunset` (low gold sun, long shadows, rim light, sun shafts), `dusk`, `night`.
+- `weather` per scene: `clear`, `rain` (rain streaks, wet shiny ground with puddles, rain audio),
+  `storm` (heavier rain, dark clouds, lightning bolts + screen flashes synced to real thunder),
+  `fog` (short fog distance), `snow` (use `particles: "snow"`).
+- Sun shafts (god rays) appear automatically outdoors at day/sunset/dusk when the sun is in view;
+  soft contact shadows (ambient occlusion) in every shot. Turn off per reel with
+  `meta.fx: { rays: false, ao: false }` if a render is too slow.
+- Use light to tell the story: daylight for normal life, sunset for the turn, storm for the
+  disaster, night with warm practicals for plotting and aftermath.
+
+## Detail level
+Sets are not low-poly: textured plaster/brick, framed windows with shutters and balconies,
+tiled roofs and chimneys, cobblestones, ornate lamps, wood grain. Characters stay flat 2D but
+now have sleeves, brown mitten gloves, collars, buttons, a pocket, eye highlights and ears.
+Use `arms: "stick"` for the old thin-arm look, `hands: "#hex"` for glove color, `belt: true`.
+
 ## Captions
 - `meta.captionStyle`: `punch` (ALL CAPS, heavy outline, bouncy - comedy/series) or `clean`
   (sentence case, soft shadow - history/explainer, like the best-performing reference).

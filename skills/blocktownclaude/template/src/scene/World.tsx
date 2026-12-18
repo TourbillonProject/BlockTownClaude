@@ -3,9 +3,9 @@ import React, { useLayoutEffect } from 'react';
 import * as THREE from 'three';
 import type { Episode, Scene, TimeOfDay } from '../lib/types';
 import { Character, PLANE_H } from './Character';
-import { CinematicFx, defaultParticles, Particles } from './Effects';
+import { CinematicFx, defaultParticles, Particles, Rain } from './Effects';
 import { PropView } from './Props';
-import { Lightning, SetView } from './Sets';
+import { Lightning, lightFor, SetView } from './Sets';
 import { strikeFrames } from '../lib/timing';
 import { clamp01, ease, rng } from './util3d';
 
@@ -119,7 +119,10 @@ export const World: React.FC<{ ep: Episode; sceneIndex: number; sceneFrame: numb
     <>
       <CameraRig pos={cam.pos} look={cam.look} fov={cam.fov} />
       {fx.particles !== false && <Particles kind={scene.particles ?? defaultParticles(time, scene.set)} center={cam.look} seed={setSeed} />}
-      <CinematicFx focus={cam.look} camPos={cam.pos} bloom={fx.bloom ?? 1.1} dof={fx.dof !== false} />
+      {(weather === 'rain' || weather === 'storm') && !['interior', 'vault'].includes(scene.set) && <Rain center={cam.look} heavy={weather === 'storm'} />}
+      <CinematicFx focus={cam.look} camPos={cam.pos} bloom={fx.bloom ?? 1.1} dof={fx.dof !== false} ao={fx.ao !== false}
+        sun={fx.rays !== false && !['interior', 'vault'].includes(scene.set) && time !== 'night' && weather !== 'storm' && weather !== 'rain' ? ([...lightFor(time, weather).sunPos] as [number, number, number]) : undefined}
+        sunColor={lightFor(time, weather).disc} />
       <SetView set={scene.set} time={time} weather={weather} seed={setSeed} flash={flash} />
       <Lightning visible={flash > 0.25} seed={setSeed + sceneFrame} />
       {(scene.props ?? []).map((pr, i) => <PropView key={i} prop={pr} night={time === 'night'} />)}
