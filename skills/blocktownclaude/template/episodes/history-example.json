@@ -236,7 +236,7 @@
       "time": "night",
       "camera": {"shot":"medium","move":"pushIn","target":"judge"},
       "actors": [{"id":"judge","x":-0.5,"z":0.3,"expression":"neutral","pose":"point","talking":true}],
-      "props": [{"type":"screen","x":0.9,"z":-2.2,"text":"WARM =\nRUNNY","color":"#7A3E12"}],
+      "props": [{"type":"screen","x":0.45,"z":-2.2,"text":"WARM =\nRUNNY","color":"#7A3E12"}],
       "highlight": ["warm","runny"],
       "sfx": "ding"
     },
