@@ -184,11 +184,78 @@ export const PropView: React.FC<{ prop: Prop; night: boolean }> = ({ prop, night
         </group>
       );
       break;
+    case 'tank':
+      // big riveted industrial tank / silo
+      body = (
+        <group>
+          <mesh position={[0, 2.5, 0]} castShadow receiveShadow><cylinderGeometry args={[2.1, 2.1, 5, 32]} /><Std color={col ?? '#7A5A3A'} rough={0.6} metal={0.2} /></mesh>
+          <mesh position={[0, 5.2, 0]} castShadow><coneGeometry args={[2.15, 0.6, 32]} /><Std color={col ?? '#7A5A3A'} rough={0.6} metal={0.2} /></mesh>
+          {[0.8, 1.8, 2.8, 3.8, 4.7].map((yy) => (
+            <mesh key={yy} position={[0, yy, 0]}><torusGeometry args={[2.12, 0.05, 6, 40]} /><Std color="#4A3622" /></mesh>
+          ))}
+          {Array.from({ length: 8 }).map((_, k) => <Box key={k} p={[2.18, 0.4 + k * 0.6, 0.3]} s={[0.06, 0.06, 0.5]} c="#3A3A40" />)}
+          <Box p={[2.18, 2.5, 0.05]} s={[0.05, 5, 0.05]} c="#3A3A40" />
+          <Box p={[2.18, 2.5, 0.55]} s={[0.05, 5, 0.05]} c="#3A3A40" />
+        </group>
+      );
+      break;
+    case 'wave': {
+      // a curling wall of liquid that surges forward (water by default; set color for molasses, mud, lava...)
+      const c = new THREE.Color(col ?? '#2F7FC1');
+      const light = c.clone().offsetHSL(0, -0.05, 0.16).getStyle();
+      const dark = c.getStyle();
+      const surge = Math.min(1, frame / 40);
+      body = (
+        <group position={[0, 0, surge * 0.8]}>
+          <mesh position={[0, 1.3, -0.8]} castShadow><boxGeometry args={[7, 2.6, 2]} /><Std color={dark} rough={0.2} metal={0.15} /></mesh>
+          <mesh position={[0, 0.7, 0.55]} rotation={[0.55, 0, 0]} castShadow><boxGeometry args={[7, 0.5, 2.2]} /><Std color={dark} rough={0.2} metal={0.15} /></mesh>
+          <mesh position={[0, 2.55, -0.1]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[1, 1, 7, 28]} /><Std color={light} rough={0.2} metal={0.1} /></mesh>
+          {Array.from({ length: 9 }).map((_, k) => (
+            <mesh key={k} position={[-3.2 + k * 0.8, 3.45 + Math.sin(frame / 5 + k) * 0.1, 0.1]}>
+              <sphereGeometry args={[0.32 + (k % 3) * 0.08, 10, 10]} /><Std color={light} rough={0.3} />
+            </mesh>
+          ))}
+        </group>
+      );
+      break;
+    }
+    case 'fire': {
+      const f = (k: number) => 1 + Math.sin(frame * 0.9 + k * 1.7) * 0.15;
+      body = (
+        <group>
+          {[[0, 1, '#FF6A1A'], [0.35, 0.75, '#FFB020'], [-0.3, 0.7, '#FF8A1A'], [0.05, 0.5, '#FFE27A']].map(([fx, fs, fc], k) => (
+            <mesh key={k} position={[fx as number, (fs as number) * f(k) * 0.9, 0.05 * k]} scale={[1, f(k), 1]}>
+              <coneGeometry args={[(fs as number) * 0.55, (fs as number) * 1.8, 8]} /><meshBasicMaterial color={fc as string} toneMapped={false} transparent opacity={0.92} />
+            </mesh>
+          ))}
+          <pointLight position={[0, 1.2, 0.6]} color="#FF8A2A" intensity={18 * f(9)} distance={8} decay={1.6} />
+        </group>
+      );
+      break;
+    }
+    case 'crowd':
+      // distant townsfolk: simple 3D peg people, deterministic colors
+      body = (
+        <group>
+          {Array.from({ length: 12 }).map((_, k) => {
+            const cx = -2.4 + (k % 6) * 0.95 + (k > 5 ? 0.45 : 0);
+            const cz = k > 5 ? -0.9 : 0;
+            const bob = Math.abs(Math.sin(frame / 6 + k)) * 0.06;
+            return (
+              <group key={k} position={[cx, bob, cz]}>
+                <mesh position={[0, 0.55, 0]} castShadow><cylinderGeometry args={[0.2, 0.24, 0.8, 10]} /><Std color={['#C0503A', '#2A9D8F', '#E9C46A', '#3D5A80', '#8E6C8A', '#F4A261'][k % 6]} /></mesh>
+                <mesh position={[0, 1.2, 0]} castShadow><sphereGeometry args={[0.3, 14, 12]} /><Std color="#F4F1EA" /></mesh>
+              </group>
+            );
+          })}
+        </group>
+      );
+      break;
     case 'bigItem':
       body = <group position={[0, 1.4, 0]}><ItemBillboard item={prop.item} size={1.8} spin={prop.spin} /></group>;
       break;
   }
-  return <group position={[x, y, z]} scale={s}>{body}</group>;
+  return <group position={[x, y, z]} rotation={[0, ((prop.rotation ?? 0) * Math.PI) / 180, 0]} scale={[s, s * (prop.scaleY ?? 1), s]}>{body}</group>;
 };
 
 export const Awning: React.FC<{ p: [number, number, number]; w: number; a: string; b: string }> = ({ p, w, a, b }) => {

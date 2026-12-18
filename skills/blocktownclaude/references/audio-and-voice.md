@@ -3,7 +3,8 @@
 ## Target sound (from the reference reels)
 - One narrator, warm, slightly amused, fast: 3.5-4.0 words/s (210-240 wpm). Character lines are
   read in-voice by the same narrator with more attitude.
-- Music bed runs the whole reel under the voice (no silent gaps), roughly 15-20 dB below the VO.
+- Music bed runs the whole reel under the voice (no silent gaps), roughly 15-22 dB below the VO
+  (`musicVolume` 0.13-0.18 lands there with the bundled beds).
 - SFX are sparse accents on turns and impacts.
 
 ## Engines (`npm run narrate -- <episode> --engine=...`)
@@ -16,7 +17,8 @@
 
 ElevenLabs tips: default voice is the premade "George" (`JBFqnCBsd6RMkjVDRZzb`); pass
 `--voice=<id>` for another, `--speed=1.1` to push pace, `--model=eleven_multilingual_v2` for
-non-English. macOS: `--voice=Samantha|Daniel|Karen` and `--rate=230` (words per minute).
+non-English. macOS: `--voice=Samantha|Daniel|Karen` and `--rate=250` (default; words per minute).
+Validate warns when the measured pace drops below 3.2 words/s.
 
 ## Using your own recording
 1. Record the whole script in one take, scenes in order, short pause between scenes.

@@ -1,6 +1,7 @@
 # Extending the template
 
-All code is in `template/src`. After any change: `npx tsc -p .` then `npm run stills`.
+All code is in `template/src`. After any change: `npx tsc -p .` (checks the code, not your
+episode JSON - that is `npm run validate`) then `npm run stills`.
 
 | Add a... | Edit | Also update |
 |----------|------|-------------|

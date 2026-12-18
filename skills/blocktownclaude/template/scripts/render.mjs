@@ -14,7 +14,12 @@ const args = process.argv.slice(2);
 const opt = (k, d) => (args.find((a) => a.startsWith(`--${k}=`)) ?? `--${k}=${d}`).split('=').slice(1).join('=');
 const file = args.find((a) => !a.startsWith('--')) ?? 'episodes/example.json';
 
-execFileSync('node', [path.join(ROOT, 'scripts/validate.mjs'), file], { stdio: 'inherit', cwd: ROOT });
+try {
+  execFileSync('node', [path.join(ROOT, 'scripts/validate.mjs'), file], { stdio: 'inherit', cwd: ROOT });
+} catch {
+  console.error('render stopped: fix the ERRORs above first.');
+  process.exit(1);
+}
 const ep = loadEpisode(path.resolve(ROOT, file));
 if (!ep.timing) console.warn('! no timing yet: run `npm run narrate -- ' + file + '` first for real voice + sync. Rendering with estimated timing.');
 

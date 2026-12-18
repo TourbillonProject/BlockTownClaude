@@ -14,6 +14,7 @@ const clean = (w: string) => w.replace(/[^\p{L}\p{N}$%']/gu, '').toLowerCase();
 
 // Word-synced captions: 1-2 words on screen, keyword painted in the accent color.
 export const Captions: React.FC<{ ep: Episode; chunks: Chunk[] }> = ({ ep, chunks }) => {
+  // wide shots put people around the middle of the frame, so captions drop lower there
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -32,7 +33,7 @@ export const Captions: React.FC<{ ep: Episode; chunks: Chunk[] }> = ({ ep, chunk
       <div
         style={{
           position: 'absolute',
-          top: style === 'punch' ? '61%' : '57%',
+          top: ep.scenes[chunk.scene]?.camera?.shot === 'wide' ? '72%' : style === 'punch' ? '61%' : '57%',
           width: '86%',
           textAlign: 'center',
           transform: `scale(${scale})`,
@@ -71,7 +72,7 @@ export const OverlayView: React.FC<{ overlay: Overlay; sceneFrame: number; accen
   };
   if (overlay.type === 'stamp') {
     return (
-      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <AbsoluteFill style={{ justifyContent: 'flex-start', alignItems: 'center', paddingTop: '24%' }}>
         <div style={{ transform: `rotate(-12deg) scale(${interpolate(pop, [0, 1], [2.2, 1])})`, opacity: Math.min(1, pop * 1.5), border: `14px solid ${overlay.color ?? '#D62828'}`, borderRadius: 24, padding: '10px 40px', color: overlay.color ?? '#D62828', fontFamily: FONT_PUNCH, fontSize: 130, background: 'rgba(255,255,255,0.85)' }}>
           {overlay.text}
         </div>
@@ -125,10 +126,12 @@ export const Hud: React.FC<{ ep: Episode; sceneIndex: number; hidden?: boolean }
       {left && <Pill text={left} bg="#FFD23F" fg="#111" align="left" />}
       {right && <Pill text={right} bg="#1E1E24" fg="#FFFFFF" coin={base?.icon !== 'none'} align="right" />}
       {ep.meta.tag && !left && (
-        <div style={{ position: 'absolute', top: 56, left: 52, color: 'rgba(255,255,255,0.75)', fontFamily: FONT_CLEAN, fontWeight: 800, fontSize: 24, letterSpacing: 6 }}>{ep.meta.tag}</div>
+        <div style={{ position: 'absolute', top: ep.meta.watermark ? 104 : 58, left: 52, color: 'rgba(255,255,255,0.85)', fontFamily: FONT_CLEAN, fontWeight: 800, fontSize: 22, letterSpacing: 6, textShadow: '0 2px 6px rgba(0,0,0,0.8)' }}>{ep.meta.tag}</div>
       )}
       {ep.meta.watermark && (
-        <div style={{ position: 'absolute', top: 104, width: '100%', textAlign: 'center', color: 'rgba(255,255,255,0.55)', fontFamily: FONT_CLEAN, fontWeight: 800, fontSize: 24, letterSpacing: 8 }}>{ep.meta.watermark}</div>
+        <div style={{ position: 'absolute', top: 58, width: '100%', textAlign: 'center' }}>
+          <span style={{ color: 'rgba(255,255,255,0.85)', background: 'rgba(0,0,0,0.28)', borderRadius: 14, padding: '6px 16px', fontFamily: FONT_CLEAN, fontWeight: 800, fontSize: 24, letterSpacing: 8, textShadow: '0 2px 6px rgba(0,0,0,0.7)' }}>{ep.meta.watermark}</span>
+        </div>
       )}
     </AbsoluteFill>
   );
@@ -139,7 +142,7 @@ export const EndCard: React.FC<{ ep: Episode; totalFrames: number }> = ({ ep, to
   const { fps } = useVideoConfig();
   const cta = ep.meta.cta;
   if (!cta) return null;
-  const start = totalFrames - Math.round((cta.seconds ?? 3.5) * fps);
+  const start = totalFrames - Math.round((cta.seconds ?? 3.5) * fps); // = narration end (see sceneSpans)
   if (frame < start) return null;
   const pop = spring({ frame: frame - start, fps, config: { damping: 10, mass: 0.6 } });
   const accent = ep.meta.accent ?? '#FFC83D';

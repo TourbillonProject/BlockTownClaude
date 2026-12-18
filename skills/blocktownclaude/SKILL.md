@@ -31,7 +31,8 @@ Read `references/story-formulas.md` and choose one:
 
 Rules that matter most:
 - Hook lands in <= 3 s / <= 12 words, built on a paradox, stakes or an absurd image.
-- Narration is the spine. Write it first as plain text, 60-90 words per 20 s. Read it aloud.
+- Narration is the spine. Write it first as plain text: ~70-75 words per 20 s with ElevenLabs,
+  ~65 with local `say` (it reads slower). Read it aloud.
 - One idea per shot, 4-9 words per scene, roughly 2 s each. 10-40 scenes.
 - Use "You see," / "But here's the strangest part." to turn from story into mechanism.
 - End with a payoff line that can loop into line 1 (series: end on "Because...").
@@ -39,9 +40,12 @@ Rules that matter most:
 - Never copy another creator's characters, catchphrases or exact premises - make your own.
 
 ### 3. Write the episode JSON
-Copy `template/episodes/example.json` to `episodes/<slug>.json` and edit. Full field reference:
+Copy `episodes/example.json` (series) or `episodes/history-example.json` (history, clean captions,
+event props) to `episodes/<slug>.json` and edit. Full field reference:
 `references/episode-schema.md`. Direction rules: `references/style-bible.md`. In short:
-- `cast`: 2-4 characters, each with one strong silhouette cue (hat, hair, outfit color).
+- `cast`: 2-5 characters, each with one strong silhouette cue (hat, hair, outfit color).
+- Two people in one shot: leave `camera.target` out (auto two-shot). Show events with the `tank`,
+  `wave`, `fire`, `crowd` props, not stacks of crates.
 - per scene: `text` (VO for this shot), `set`, `time`, `camera {shot, move, target}`, `actors`
   (`expression`, `pose`, `item`, `talking`), optional `props`, `overlay`, `sfx`, `highlight`.
 - Alternate wide -> medium -> close; every 3-5 shots a reaction close-up; vary moves.
@@ -68,8 +72,8 @@ save it as `public/audio/vo/<slug>.mp3`, set `meta.voice`, and run narrate with 
 ```bash
 npm run stills -- episodes/<slug>.json
 ```
-Renders one frame per scene to `out/<slug>-stills/` (plus `contact-sheet.jpg` when a system
-ffmpeg exists). **Open and inspect the images.** Check against `references/qa-checklist.md`:
+Validates first, then renders one frame per scene to `out/<slug>-stills/` (plus
+`contact-sheet.jpg` when a system ffmpeg exists). **Open and inspect the images.** Check against `references/qa-checklist.md`:
 faces readable, captions not covering the face in close-ups, nobody cut off, sets varied, overlays
 legible. Fix the JSON and re-run until clean.
 
@@ -81,12 +85,15 @@ A 60 s reel takes a few minutes. Use `--scale=0.5` for a fast draft, `--frames=0
 Afterwards, sample frames from the MP4 and check audio is present and the length matches.
 
 ### 7. Deliver
+The CTA end card (if any) plays after the last word, holding the final shot.
+
 Give the user the MP4 path, the final script, and a suggested caption + 3-5 hashtags + a comment
 prompt (see the CTA section of `references/story-formulas.md`).
 
 ## Extending
 - New set / prop / pose / hat: `references/extending.md` (where each lives in `template/src`).
-- `npm run studio` opens Remotion Studio for live scrubbing.
+- Live preview of your episode: `npx remotion studio --props=episodes/<slug>.json`
+  (plain `npm run studio` shows the bundled example).
 
 ## Known limits (tell the user when relevant)
 - Characters are 2D billboards: they turn to face the camera; no walking cycles (use slide/drop

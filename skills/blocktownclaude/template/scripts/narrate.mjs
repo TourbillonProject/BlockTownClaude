@@ -3,7 +3,7 @@
 // and stores meta.voice + timing{words,sceneStarts,total} back into the episode JSON.
 //
 // usage: node scripts/narrate.mjs episodes/my-ep.json [--engine=auto|elevenlabs|say|espeak|none]
-//        [--voice=<ElevenLabs voice_id | macOS voice name>] [--rate=230]
+//        [--voice=<ElevenLabs voice_id | macOS voice name>] [--rate=250]
 //
 // engines:
 //   elevenlabs  needs ELEVENLABS_API_KEY. Real word timestamps. Best quality (what the reference reels sound like).
@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { estimateTiming, loadEpisode, splitWords } from './lib.mjs';
+import { estimateTiming, fail, formatEpisode, loadEpisode, splitWords } from './lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -73,7 +73,7 @@ function spreadWords(words, t0, t1, sceneIdx) {
 // ---------- per-scene local TTS (say / espeak) ----------
 function localTts(kind) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bt-vo-'));
-  const rate = opt('rate', '230');
+  const rate = opt('rate', '250');
   const voice = opt('voice', kind === 'say' ? 'Samantha' : 'en-us');
   const sr = 22050;
   const parts = []; const words = []; const sceneStarts = [];
@@ -135,15 +135,19 @@ async function elevenlabs() {
 }
 
 let result;
+try {
 if (engine === 'elevenlabs') result = await elevenlabs();
 else if (engine === 'say' || engine === 'espeak') result = localTts(engine);
 else result = { voice: undefined, timing: estimateTiming(ep) };
+} catch (e) {
+  fail(`narration failed (${engine}): ${e.message}`);
+}
 
 if (result.lead) console.log(`note: ElevenLabs audio has no lead-in; timings are shifted by ${PAD}s — delay is handled by meta.voiceOffset`);
 ep.meta.voice = result.voice;
 if (result.lead) ep.meta.voiceOffset = PAD; else delete ep.meta.voiceOffset;
 ep.timing = result.timing;
-fs.writeFileSync(file, JSON.stringify(ep, null, 2) + '\n');
+fs.writeFileSync(file, formatEpisode(ep) + '\n');
 const wps = result.timing.words.length / result.timing.total;
 console.log(`wrote timing for ${result.timing.words.length} words, ${ep.scenes.length} scenes, ${result.timing.total.toFixed(1)}s (${wps.toFixed(2)} words/s; references run 3.5-4.0)`);
 if (result.voice) console.log(`voice -> public/${result.voice}`);

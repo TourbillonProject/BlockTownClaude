@@ -2,7 +2,7 @@ import { useThree } from '@react-three/fiber';
 import React, { useEffect, useMemo, useRef } from 'react';
 import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import * as THREE from 'three';
-import type { Actor, CastMember, TimeOfDay } from '../lib/types';
+import type { Actor, CastMember, SetName, TimeOfDay } from '../lib/types';
 import { CH, CW, drawCharacter } from './drawCharacter';
 
 // Billboard cutout: a flat 2D drawing standing inside the 3D set, always turned
@@ -10,9 +10,11 @@ import { CH, CW, drawCharacter } from './drawCharacter';
 export const PLANE_H = 2.0; // world units for a height-1 character
 
 // Cutouts are unlit (flat 2D look) so we tint them to sit in the scene's light.
-const TINT: Record<TimeOfDay, string> = { day: '#FFFFFF', dusk: '#FFEDE3', night: '#DCE2FF' };
+const TINT: Record<TimeOfDay, string> = { day: '#FFFFFF', dusk: '#FFEDE3', night: '#E4E8FF' };
+// indoors the dominant light is the warm lamp, whatever the time
+const tintFor = (time: TimeOfDay, set?: SetName) => (set === 'interior' || set === 'vault' ? (time === 'night' ? '#FFE6CF' : '#FFF4EA') : TINT[time] ?? '#FFFFFF');
 
-export const Character: React.FC<{ actor: Actor; cast: CastMember; sceneFrame: number; seed: number; time?: TimeOfDay; floating?: boolean }> = ({ actor, cast, sceneFrame, seed, time = 'day', floating }) => {
+export const Character: React.FC<{ actor: Actor; cast: CastMember; sceneFrame: number; seed: number; time?: TimeOfDay; set?: SetName; floating?: boolean }> = ({ actor, cast, sceneFrame, seed, time = 'day', set, floating }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { camera } = useThree();
@@ -83,7 +85,7 @@ export const Character: React.FC<{ actor: Actor; cast: CastMember; sceneFrame: n
       )}
       <mesh rotation={[0, angle, 0]} position={[0, (planeH / 2) * sc * breathe, 0]} scale={[sc, sc * breathe, sc]}>
         <planeGeometry args={[planeW, planeH]} />
-        <meshBasicMaterial map={texture} color={TINT[time]} transparent alphaTest={0.04} toneMapped={false} side={THREE.DoubleSide} />
+        <meshBasicMaterial map={texture} color={tintFor(time, set)} transparent alphaTest={0.04} toneMapped={false} side={THREE.DoubleSide} />
       </mesh>
     </group>
   );

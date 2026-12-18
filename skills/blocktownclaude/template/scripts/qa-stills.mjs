@@ -16,6 +16,12 @@ const file = args.find((a) => !a.startsWith('--')) ?? 'episodes/example.json';
 const scale = Number((args.find((a) => a.startsWith('--scale=')) ?? '--scale=0.4').split('=')[1]);
 const at = Number((args.find((a) => a.startsWith('--at=')) ?? '--at=0.5').split('=')[1]);
 
+try {
+  execFileSync('node', [path.join(ROOT, 'scripts/validate.mjs'), file], { stdio: 'inherit', cwd: ROOT });
+} catch {
+  console.error('stills stopped: fix the ERRORs above first.');
+  process.exit(1);
+}
 const ep = loadEpisode(path.resolve(ROOT, file));
 const name = path.basename(file, '.json');
 const outDir = path.join(ROOT, 'out', `${name}-stills`);

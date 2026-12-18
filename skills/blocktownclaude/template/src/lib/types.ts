@@ -43,11 +43,14 @@ export type Actor = {
 };
 
 export type Prop = {
-  type: 'sign' | 'crate' | 'barrel' | 'coinPile' | 'lamp' | 'tree' | 'table' | 'screen' | 'pedestal' | 'ship' | 'plane' | 'truck' | 'house' | 'fence' | 'calendar' | 'bigItem';
+  type: 'sign' | 'crate' | 'barrel' | 'coinPile' | 'lamp' | 'tree' | 'table' | 'screen' | 'pedestal' | 'ship' | 'plane' | 'truck' | 'house' | 'fence' | 'calendar' | 'bigItem'
+    | 'tank' | 'wave' | 'fire' | 'crowd';
   x?: number;
   y?: number;
   z?: number;
   scale?: number;
+  scaleY?: number;         // extra vertical stretch (tall tanks, big waves)
+  rotation?: number;       // degrees around the vertical axis
   text?: string;           // sign / screen / calendar text
   color?: string;
   item?: Item;             // for bigItem (hero close-up object)

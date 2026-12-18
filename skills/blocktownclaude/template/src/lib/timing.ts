@@ -33,7 +33,9 @@ export type SceneSpan = { index: number; from: number; duration: number };
 
 export function sceneSpans(ep: Episode, fps: number): { spans: SceneSpan[]; totalFrames: number } {
   const timing = getTiming(ep);
-  const totalFrames = Math.max(1, Math.ceil(timing.total * fps));
+  // the CTA end card plays AFTER the last word (holding the last shot), never over the payoff line
+  const ctaSeconds = ep.meta.cta ? ep.meta.cta.seconds ?? 3.5 : 0;
+  const totalFrames = Math.max(1, Math.ceil((timing.total + ctaSeconds) * fps));
   const starts = timing.sceneStarts.map((s) => Math.round(s * fps));
   const spans = starts.map((from, i) => {
     const to = i + 1 < starts.length ? starts[i + 1] : totalFrames;

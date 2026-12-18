@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "title": "The Great Molasses Flood",
+    "format": "history",
+    "fps": 30,
+    "accent": "#FF8A3D",
+    "captionStyle": "clean",
+    "tag": "DRAMATIZATION",
+    "watermark": "BLOCKTOWN HISTORY",
+    "cta": {"top":"COMMENT","word":"STICKY","sub":"for more strange disasters","seconds":3.2},
+    "music": "audio/music/bed-mystery.wav",
+    "musicVolume": 0.13,
+    "sfxVolume": 0.45,
+    "tiltShift": true
+  },
+  "cast": {
+    "boss": {
+      "name": "Company Man",
+      "hair": "short",
+      "hairColor": "#3A2A1E",
+      "hat": "tophat",
+      "hatColor": "#1c1b22",
+      "outfit": "#2B3A6B",
+      "outfitAccent": "#C9A23A",
+      "tie": true,
+      "mustache": true,
+      "height": 1.1
+    },
+    "kid": {
+      "name": "Kid",
+      "hair": "curly",
+      "hairColor": "#6B3E1F",
+      "hat": "cap",
+      "hatColor": "#B3261E",
+      "outfit": "#F28C28",
+      "outfitAccent": "#8A5A2B",
+      "stripes": true,
+      "height": 0.82
+    },
+    "worker": {
+      "name": "Dock Worker",
+      "hair": "short",
+      "hairColor": "#5A3A22",
+      "hat": "beanie",
+      "hatColor": "#5B6B3A",
+      "outfit": "#E8772E",
+      "outfitAccent": "#5B3A1E",
+      "height": 1
+    },
+    "judge": {
+      "name": "Court Auditor",
+      "hair": "short",
+      "hairColor": "#9A9A9A",
+      "glasses": true,
+      "tie": true,
+      "outfit": "#1F3A6B",
+      "outfitAccent": "#B3261E",
+      "height": 1.05
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "The deadliest wave in Boston's history was made of molasses.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"wide","move":"pushIn"},
+      "actors": [{"id":"worker","x":0,"z":0.6,"expression":"shocked","pose":"armsUp"}],
+      "props": [{"type":"tank","x":0,"z":-4.5,"scale":1,"color":"#6B4A2E"}],
+      "highlight": ["molasses"],
+      "sfx": "boom"
+    },
+    {
+      "id": "date",
+      "text": "January 15th, 1919. An oddly warm day.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"medium","move":"panRight"},
+      "props": [{"type":"calendar","x":0,"z":-0.5,"text":"JAN 15\n1919"}],
+      "highlight": ["1919","warm"],
+      "sfx": "tick"
+    },
+    {
+      "id": "tank",
+      "text": "In Boston's North End stands a giant tank,",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"wide","move":"tiltUp","target":"kid"},
+      "actors": [{"id":"kid","x":1.2,"z":0.8,"expression":"neutral","pose":"point"}],
+      "props": [{"type":"tank","x":-0.6,"z":-4.5,"scale":1,"color":"#6B4A2E"}],
+      "highlight": ["tank"],
+      "sfx": "none"
+    },
+    {
+      "id": "gallons",
+      "text": "holding over two million gallons of molasses.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"medium","move":"pullOut"},
+      "props": [{"type":"tank","x":-0.8,"z":-3,"scale":1,"color":"#6B4A2E"}],
+      "overlay": {"type":"counter","text":"2,300,000","sub":"GALLONS"},
+      "highlight": ["two","million"],
+      "sfx": "ding",
+      "actors": []
+    },
+    {
+      "id": "leaks",
+      "text": "It leaks so badly, they paint it brown.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"medium","move":"pushIn","target":"boss"},
+      "actors": [{"id":"boss","x":0,"z":0.4,"expression":"smug","pose":"shrug","talking":true}],
+      "props": [{"type":"tank","x":-1.6,"z":-3,"scale":1,"color":"#6B4A2E"}],
+      "highlight": ["brown"],
+      "sfx": "pop"
+    },
+    {
+      "id": "kids",
+      "text": "Kids scoop up the drips like candy.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"close","move":"pushIn","target":"kid"},
+      "actors": [{"id":"kid","x":0,"z":0.5,"expression":"happy","pose":"hold","item":"bag","bounce":true}],
+      "highlight": ["candy"],
+      "sfx": "pop"
+    },
+    {
+      "id": "noon",
+      "text": "Then, just after noon,",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"medium","move":"pushIn","target":"worker"},
+      "actors": [{"id":"worker","x":0,"z":0.5,"expression":"neutral","pose":"idle"}],
+      "props": [{"type":"sign","x":1,"z":-1.8,"scale":0.8,"text":"12:30 PM"}],
+      "highlight": ["noon"],
+      "sfx": "tick"
+    },
+    {
+      "id": "rivets",
+      "text": "rivets start popping like machine-gun fire.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"close","move":"shake","target":"worker"},
+      "actors": [{"id":"worker","x":0,"z":0.5,"expression":"shocked","pose":"armsUp"}],
+      "highlight": ["rivets"],
+      "sfx": "pop"
+    },
+    {
+      "id": "burst",
+      "text": "The tank bursts.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"medium","move":"shake"},
+      "props": [
+        {"type":"tank","x":0,"z":-1,"color":"#6B4A2E"},
+        {"type":"wave","x":0,"z":1.5,"color":"#4A2A12","scale":0.6}
+      ],
+      "overlay": {"type":"stamp","text":"BURST"},
+      "flash": true,
+      "highlight": ["bursts"],
+      "sfx": "boom",
+      "actors": []
+    },
+    {
+      "id": "wave",
+      "text": "A brown wave up to 25 feet tall",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"wide","move":"tiltUp","target":"kid"},
+      "props": [{"type":"wave","x":0,"z":-2.5,"color":"#4A2A12"}],
+      "overlay": {"type":"counter","text":"25 FT","sub":"WAVE OF MOLASSES"},
+      "highlight": ["25","feet"],
+      "sfx": "whoosh",
+      "actors": [{"id":"kid","x":0,"z":1,"expression":"shocked","pose":"armsUp"}]
+    },
+    {
+      "id": "speed",
+      "text": "races through the streets at 35 miles an hour.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"medium","move":"panLeft"},
+      "actors": [
+        {
+          "id": "worker",
+          "x": -0.5,
+          "z": 0.6,
+          "expression": "shocked",
+          "pose": "armsUp",
+          "enter": "slideRight",
+          "facing": -1
+        },
+        {"id":"kid","x":0.6,"z":0.8,"expression":"worried","pose":"armsUp","enter":"slideRight","facing":-1}
+      ],
+      "overlay": {"type":"counter","text":"35 MPH"},
+      "highlight": ["35"],
+      "sfx": "whoosh"
+    },
+    {
+      "id": "crush",
+      "text": "It crushes buildings and bends steel tracks.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"wide","move":"shake"},
+      "props": [
+        {"type":"house","x":-1.8,"z":-2.5,"scale":0.9,"color":"#C98B5A"},
+        {"type":"crate","x":1.2,"z":-1.2,"scale":1.6,"color":"#4A2A14"},
+        {"type":"crowd","x":0,"z":-3,"scale":0.8}
+      ],
+      "highlight": ["buildings","tracks"],
+      "sfx": "boom"
+    },
+    {
+      "id": "toll",
+      "text": "21 people die. About 150 are hurt.",
+      "set": "street",
+      "time": "dusk",
+      "camera": {"shot":"close","move":"pushIn","target":"kid"},
+      "actors": [{"id":"kid","x":0,"z":0.5,"expression":"sad","pose":"idle"}],
+      "highlight": ["21","150"],
+      "sfx": "none"
+    },
+    {
+      "id": "turn",
+      "text": "But here's the strangest part.",
+      "set": "interior",
+      "time": "night",
+      "camera": {"shot":"medium","move":"whip","target":"judge"},
+      "actors": [{"id":"judge","x":0,"z":0.3,"expression":"neutral","pose":"think"}],
+      "highlight": ["strangest"],
+      "sfx": "whoosh"
+    },
+    {
+      "id": "warm",
+      "text": "Inside, the molasses is warm and runny.",
+      "set": "interior",
+      "time": "night",
+      "camera": {"shot":"medium","move":"pushIn","target":"judge"},
+      "actors": [{"id":"judge","x":-0.5,"z":0.3,"expression":"neutral","pose":"point","talking":true}],
+      "props": [{"type":"screen","x":0.9,"z":-2.2,"text":"WARM =\nRUNNY","color":"#7A3E12"}],
+      "highlight": ["warm","runny"],
+      "sfx": "ding"
+    },
+    {
+      "id": "cold",
+      "text": "But in the cold air, it thickens like glue,",
+      "set": "street",
+      "time": "dusk",
+      "camera": {"shot":"medium","move":"pushIn","target":"worker"},
+      "actors": [{"id":"worker","x":0,"z":0.5,"expression":"worried","pose":"shrug"}],
+      "highlight": ["glue"],
+      "sfx": "none"
+    },
+    {
+      "id": "trapped",
+      "text": "trapping anyone it catches.",
+      "set": "street",
+      "time": "dusk",
+      "camera": {"shot":"extreme","move":"pushIn","target":"worker"},
+      "actors": [{"id":"worker","x":0,"z":0.5,"expression":"worried","pose":"armsUp"}],
+      "highlight": ["trapping"],
+      "sfx": "tick"
+    },
+    {
+      "id": "harbor",
+      "text": "Rescuers dig for days. The harbor stays brown for months.",
+      "set": "sea",
+      "time": "dusk",
+      "camera": {"shot":"medium","move":"panRight","target":"worker"},
+      "actors": [{"id":"worker","x":0,"z":0.6,"expression":"sad","pose":"idle"}],
+      "highlight": ["brown"],
+      "sfx": "whoosh",
+      "props": [{"type":"ship","x":0,"z":-6}]
+    },
+    {
+      "id": "court",
+      "text": "Then the court finds the tank was never even tested.",
+      "set": "interior",
+      "time": "day",
+      "camera": {"shot":"medium","move":"pushIn"},
+      "actors": [
+        {"id":"judge","x":-0.6,"z":0.3,"expression":"angry","pose":"point","talking":true},
+        {"id":"boss","x":0.6,"z":0.5,"expression":"worried","pose":"idle","facing":-1}
+      ],
+      "overlay": {"type":"stamp","text":"NEVER TESTED"},
+      "highlight": ["tested"],
+      "sfx": "boom"
+    },
+    {
+      "id": "law",
+      "text": "So engineers must now sign off on their math.",
+      "set": "interior",
+      "time": "day",
+      "camera": {"shot":"close","move":"pushIn","target":"judge"},
+      "actors": [{"id":"judge","x":0,"z":0.4,"expression":"smug","pose":"hold","item":"card"}],
+      "highlight": ["sign"],
+      "sfx": "ding"
+    },
+    {
+      "id": "loop",
+      "text": "Locals swear on hot days, it still smells sweet.",
+      "set": "street",
+      "time": "night",
+      "camera": {"shot":"medium","move":"orbit","target":"kid"},
+      "actors": [{"id":"kid","x":0,"z":0.6,"expression":"wink","pose":"idle"}],
+      "props": [{"type":"lamp","x":-1.4,"z":-0.5}],
+      "highlight": ["sweet"],
+      "sfx": "pop"
+    }
+  ]
+}

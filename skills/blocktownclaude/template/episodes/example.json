@@ -60,10 +60,10 @@
       "id": "villain",
       "text": "The mayor wears a coat with a thousand buttons.",
       "set": "street", "time": "day",
-      "camera": { "shot": "medium", "move": "whip", "target": "mayor" },
+      "camera": { "shot": "medium", "move": "whip" },
       "actors": [
         { "id": "mayor", "x": -0.6, "z": 0.3, "expression": "smug", "pose": "hold", "item": "coin", "talking": true },
-        { "id": "zip", "x": 1.3, "z": 0.8, "expression": "sad", "pose": "idle" }
+        { "id": "zip", "x": 0.9, "z": 0.8, "expression": "sad", "pose": "idle" }
       ],
       "highlight": ["mayor", "thousand"],
       "sfx": "whoosh"

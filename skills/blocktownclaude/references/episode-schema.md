@@ -13,7 +13,7 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
     "watermark": "MY BRAND",             // optional, small top-center
     "tag": "DRAMATIZATION",              // optional, top-left (hidden when a HUD is shown)
     "hud": { "left": "DAY 1", "right": "COINS: 0", "icon": "coin | none" },   // optional (series)
-    "cta": { "top": "COMMENT", "word": "ZERO", "sub": "for part 2", "seconds": 3.5 },  // optional end card
+    "cta": { "top": "COMMENT", "word": "ZERO", "sub": "for part 2", "seconds": 3.5 },  // optional end card, plays AFTER the last word (adds `seconds` to the reel)
     "grade": "warm | cool | dusk | none", // optional, default follows scene time
     "music": "audio/music/bed.wav",       // or audio/music/bed-mystery.wav
     "musicVolume": 0.14,
@@ -51,8 +51,8 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
           "talking": false, "facing": 1, "enter": "none | pop | slideLeft | slideRight | drop", "bounce": false }
       ],
       "props": [
-        { "type": "sign | crate | barrel | coinPile | lamp | tree | table | screen | pedestal | ship | plane | truck | house | fence | calendar | bigItem",
-          "x": 0, "y": 0, "z": -1, "scale": 1, "text": "for sign/screen/calendar (\\n = new line)",
+        { "type": "sign | crate | barrel | coinPile | lamp | tree | table | screen | pedestal | ship | plane | truck | house | fence | calendar | bigItem | tank | wave | fire | crowd",
+          "x": 0, "y": 0, "z": -1, "scale": 1, "scaleY": 1, "rotation": 0, "text": "for sign/screen/calendar (\\n = new line)",
           "color": "#hex", "item": "for bigItem", "spin": false }
       ],
       "overlay": { "type": "equation | stamp | counter | title", "text": "1 COIN = $1", "sub": "optional", "color": "#hex" },
@@ -71,5 +71,6 @@ Notes
 - Scene duration comes from its narration. Without `timing`, it is estimated at 3.6 words/s.
 - A scene with no `text` words is invalid; for a silent beat, use a one-word line ("Nothing.").
 - After editing any scene `text`, run `npm run narrate` again (timing is per word).
+- `narrate` rewrites the file compactly (short objects stay on one line) and appends `timing`.
 - `bigItem` = a large 2D object billboard (hero close-up of a coin, potato, card...).
 - Coordinates: ground is y=0; actors stand around z=0; buildings sit at z=-6; props default z=-1.

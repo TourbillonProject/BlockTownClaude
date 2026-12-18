@@ -21,7 +21,7 @@ const POSES = ['idle', 'wave', 'point', 'think', 'shrug', 'armsUp', 'hold', 'fac
 const ITEMS = ['coin', 'bread', 'potato', 'card', 'bag', 'box', 'phone', 'comb', 'none'];
 const HAIR = ['bald', 'short', 'curly', 'long', 'bun', 'wig', 'spiky'];
 const HATS = ['none', 'cap', 'tricorn', 'captain', 'helmet', 'beanie', 'crown', 'tophat', 'hardhat'];
-const PROPS = ['sign', 'crate', 'barrel', 'coinPile', 'lamp', 'tree', 'table', 'screen', 'pedestal', 'ship', 'plane', 'truck', 'house', 'fence', 'calendar', 'bigItem'];
+const PROPS = ['sign', 'crate', 'barrel', 'coinPile', 'lamp', 'tree', 'table', 'screen', 'pedestal', 'ship', 'plane', 'truck', 'house', 'fence', 'calendar', 'bigItem', 'tank', 'wave', 'fire', 'crowd'];
 const SFX = ['whoosh', 'pop', 'ding', 'boom', 'tick', 'cash', 'none'];
 const OVL = ['equation', 'stamp', 'counter', 'title'];
 const oneOf = (v, list, where) => { if (v !== undefined && !list.includes(v)) E(`${where}: "${v}" is not one of ${list.join('|')}`); };
@@ -44,6 +44,18 @@ const ids = new Set();
   oneOf(s.time, TIMES, `${at}.time`);
   oneOf(s.camera?.shot, SHOTS, `${at}.camera.shot`); oneOf(s.camera?.move, MOVES, `${at}.camera.move`);
   oneOf(s.sfx, SFX, `${at}.sfx`); oneOf(s.overlay?.type, OVL, `${at}.overlay.type`);
+  if (s.overlay && !s.overlay.text?.trim()) E(`${at}: overlay has no text`);
+  // framing: what a 9:16 shot can see around its subject (half-width in world units)
+  const HALF = { wide: 1.75, medium: 1.07, close: 0.62, extreme: 0.37 };
+  const shot = s.camera?.shot ?? 'medium';
+  const acts = s.actors ?? [];
+  const tgt = acts.find((a) => a.id === s.camera?.target) ?? (acts.length === 1 && shot !== 'wide' ? acts[0] : null);
+  if (tgt) {
+    for (const a of acts) if (a !== tgt && Math.abs((a.x ?? 0) - (tgt.x ?? 0)) > HALF[shot] + 0.2)
+      W(`${at}: "${a.id}" (x=${a.x ?? 0}) is outside a ${shot} shot aimed at "${tgt.id}" (x=${tgt.x ?? 0}); visible is about ±${HALF[shot]}. Drop camera.target for an auto two-shot, or move them closer.`);
+    for (const p of s.props ?? []) if (['sign', 'screen', 'calendar'].includes(p.type) && Math.abs((p.x ?? 0) - (tgt.x ?? 0)) > HALF[shot])
+      W(`${at}: ${p.type} at x=${p.x ?? 0} will be cut off in a ${shot} shot on "${tgt.id}"`);
+  }
   if (s.camera?.target && !(s.actors ?? []).some((a) => a.id === s.camera.target)) E(`${at}: camera.target "${s.camera.target}" is not an actor in this scene`);
   (s.actors ?? []).forEach((a, j) => {
     if (!ep.cast?.[a.id]) E(`${at}.actors[${j}]: "${a.id}" not in cast`);
@@ -60,6 +72,10 @@ const ids = new Set();
 
 const timing = getTiming(ep);
 const total = timing.total;
+if (ep.timing?.words?.length) {
+  const wps = ep.timing.words.length / ep.timing.total;
+  if (wps < 3.2) W(`narration pace ${wps.toFixed(2)} words/s is slow (references 3.5-4.0): raise --rate / --speed or trim pauses`);
+}
 const first = ep.scenes?.[0];
 if (first && splitWords(first.text).length > 14) W(`hook (scene 1) is ${splitWords(first.text).length} words; land the hook in <= 3s (~12 words)`);
 if (total < 15) W(`total ${total.toFixed(1)}s is short; references are 25-90s`);

@@ -171,8 +171,8 @@ const Interior: React.FC<{ night: boolean; vault?: boolean }> = ({ night, vault 
         <Box p={[0, 0.4, 0]} s={[0.04, 0.8, 0.04]} c="#222" />
         <mesh><coneGeometry args={[0.6, 0.5, 20, 1, true]} /><meshStandardMaterial color="#2F6B4F" side={THREE.DoubleSide} /></mesh>
         <mesh position={[0, -0.2, 0]}><sphereGeometry args={[0.18, 12, 12]} /><meshBasicMaterial color="#FFE6A8" /></mesh>
-        <pointLight position={[0, -0.4, 0]} color="#FFC071" intensity={night ? 60 : 30} distance={16} decay={1.4} castShadow />
-        <pointLight position={[0, -2, 4]} color="#FFD9A8" intensity={night ? 18 : 10} distance={14} decay={1.5} />
+        <pointLight position={[0, -0.4, 0]} color="#FFC071" intensity={night ? 34 : 30} distance={night ? 11 : 16} decay={1.6} castShadow />
+        <pointLight position={[0, -2, 4]} color="#FFD9A8" intensity={night ? 5 : 10} distance={14} decay={1.5} />
       </group>
     </group>
   );
@@ -230,19 +230,23 @@ const Sea: React.FC<{ night: boolean }> = ({ night }) => {
   );
 };
 
-export const SetView: React.FC<{ set: SetName; time: TimeOfDay; seed: number }> = ({ set, time, seed }) => {
+export const SetView: React.FC<{ set: SetName; time: TimeOfDay; seed: number }> = ({ set: rawSet, time: rawTime, seed }) => {
+  // unknown values fall back instead of crashing (validate.mjs reports them)
+  const time: TimeOfDay = rawTime in TIME ? rawTime : 'day';
+  const set: SetName = ['street', 'market', 'interior', 'field', 'sea', 'sky', 'vault'].includes(rawSet) ? rawSet : 'street';
+  const indoor = set === 'interior' || set === 'vault';
   const night = time === 'night';
   const t = TIME[time];
   return (
     <group>
       <Sky time={time} />
       <fog attach="fog" args={[t.fog, 18, 75]} />
-      <hemisphereLight args={[t.hemiSky, t.hemiGround, t.hemi]} />
-      <ambientLight intensity={t.amb} />
+      <hemisphereLight args={[t.hemiSky, t.hemiGround, indoor && night ? 0.25 : t.hemi]} />
+      <ambientLight intensity={indoor && night ? 0.05 : t.amb} />
       <directionalLight
         position={time === 'dusk' ? [-10, 6, 4] : [6, 12, 8]}
         color={t.sun}
-        intensity={t.sunI}
+        intensity={indoor && night ? 0.15 : t.sunI}
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-14}

@@ -23,6 +23,10 @@
 | `field` | farms, countryside, history | crop rows, fence, windmill, cypress trees |
 | `sea` | ships, harbors | animated waves + dock |
 | `sky` | flight, falling, dreams | clouds above and below, no ground shadow |
+
+Event props for showing the thing itself (history and disaster topics): `tank` (big riveted
+tank/silo), `wave` (surging liquid wall; `color` for molasses/mud/lava), `fire` (flickering
+flames with light), `crowd` (12 small townsfolk), plus `ship`, `plane`, `truck`, `house`.
 `time`: `day` (warm), `dusk` (purple/orange, best for drama), `night` (blue + warm practicals).
 Reuse a set for continuity; change `time` to show time passing; 3-6 different sets per reel.
 
@@ -34,8 +38,15 @@ Reuse a set for continuity; change `time` to show time passing; 3-6 different se
   `shake` (impact, shouting). The camera always moves a little; never fully static.
 - Rhythm: wide -> medium -> close, then reset. Reaction close-up every 3-5 shots. Put a
   `whip` or `flash` on big turns, `shake` + `boom` on impacts.
-- Positions: actors `x` in -2.5..2.5 (left/right), `z` -3..1.5 (back/front). Two-shots: x -0.8
-  and 0.9. Keep the speaker at x near 0 for close-ups.
+- Positions: actors `x` in -2.5..2.5 (left/right), `z` -3..1.5 (back/front). Keep the speaker at
+  x near 0 for close-ups.
+- What a 9:16 shot can see around its subject (half-width, world units): wide ±1.75,
+  medium ±1.07, close ±0.6, extreme ±0.37. Signs/screens must sit inside that or they get cut.
+- Two-shots / groups: leave `camera.target` out. The camera then aims at the group's center and
+  backs off until everyone fits (e.g. x -0.7 and 0.7 at medium). Set `target` only when you want
+  one person framed and accept that others may fall out of frame (validate warns).
+- Prop-only shots (no actors) frame the first prop automatically by its size; use `scale`,
+  `scaleY` and `rotation` (degrees) to shape it.
 
 ## Captions
 - `meta.captionStyle`: `punch` (ALL CAPS, heavy outline, bouncy - comedy/series) or `clean`
