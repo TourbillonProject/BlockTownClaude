@@ -1,6 +1,6 @@
 {
   "name": "blocktownclaude",
-  "owner": { "name": "BlockTownClaude contributors" },
+  "owner": { "name": "TourbillonProject" },
   "plugins": [
     {
       "name": "blocktownclaude",

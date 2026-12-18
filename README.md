@@ -21,13 +21,13 @@ No footage, characters or audio from those reels is included.
 
 **Option A - Claude Code plugin (recommended)**
 ```
-/plugin marketplace add <your-github-user>/BlockTownClaude
+/plugin marketplace add TourbillonProject/BlockTownClaude
 /plugin install blocktownclaude@blocktownclaude
 ```
 
 **Option B - plain skill folder**
 ```bash
-git clone https://github.com/<your-github-user>/BlockTownClaude.git
+git clone https://github.com/TourbillonProject/BlockTownClaude.git
 cd BlockTownClaude && bash install.sh          # -> ~/.claude/skills/blocktownclaude
 # or: bash install.sh --project               # -> ./.claude/skills/blocktownclaude
 ```

@@ -2,7 +2,7 @@
   "name": "blocktownclaude",
   "version": "1.0.0",
   "description": "Make vertical story reels with 2D round-head cutout characters inside a 3D toy-town: script formulas, word-synced captions, voice-over, music, SFX, rendered in code (Remotion + three.js).",
-  "author": { "name": "BlockTownClaude contributors" },
+  "author": { "name": "TourbillonProject" },
   "license": "MIT",
   "keywords": ["animation", "remotion", "threejs", "reels", "shorts", "tiktok", "storytelling", "video"]
 }
