@@ -12,6 +12,7 @@ const SFX: Record<string, string> = {
   boom: 'audio/sfx/boom.wav', tick: 'audio/sfx/tick.wav', cash: 'audio/sfx/cash.wav',
   thunder: 'audio/sfx/thunder.wav', explosion: 'audio/sfx/explosion.wav', gunshot: 'audio/sfx/gunshot.wav',
   gong: 'audio/sfx/gong.wav', glass: 'audio/sfx/glass.wav', slam: 'audio/sfx/slam.wav',
+  ...Object.fromEntries(['engine', 'crowd', 'heartbeat', 'typewriter', 'applause', 'hooves', 'camera', 'footsteps', 'door', 'clang'].map((k) => [k, `audio/sfx/${k}.wav`])),
 };
 
 
@@ -63,11 +64,12 @@ export const BlockTownVideo: React.FC<Episode> = (ep) => {
       )}
       {ep.meta.music && <Audio src={staticFile(ep.meta.music)} loop volume={(f) => interpolate(f, [0, 10, totalFrames - 20, totalFrames], [0, musicVol, musicVol, 0], { extrapolateRight: 'clamp' })} />}
       {spans.map((s) => {
-        const w = ep.scenes[s.index].weather;
-        if (w !== 'rain' && w !== 'storm') return null;
+        const sc = ep.scenes[s.index];
+        const w = sc.ambience && sc.ambience !== 'none' ? sc.ambience : sc.weather;
+        if (w !== 'rain' && w !== 'storm' && w !== 'crowd') return null;
         return (
           <Sequence key={`amb${s.index}`} from={s.from} durationInFrames={s.duration} layout="none">
-            <Audio src={staticFile(w === 'storm' ? 'audio/ambience/storm.wav' : 'audio/ambience/rain.wav')} volume={0.35} loop />
+            <Audio src={staticFile(`audio/ambience/${w}.wav`)} volume={w === 'crowd' ? 0.22 : 0.35} loop />
             {w === 'storm' && strikeFrames(s.duration).map((f) => (
               <Sequence key={f} from={f} durationInFrames={Math.round(fps * 4)} layout="none"><Audio src={staticFile(SFX.thunder)} volume={0.55} /></Sequence>
             ))}

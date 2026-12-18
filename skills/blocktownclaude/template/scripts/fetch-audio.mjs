@@ -30,6 +30,17 @@ const SFX = [
   ['sfx/gong.wav', `${OGA}100-CC0-SFX_0.zip`, 'gong_01.ogg', { max: 1.5 }, 'CC0 - "100 CC0 SFX" by rubberduck'],
   ['sfx/glass.wav', `${OGA}100-CC0-SFX_0.zip`, 'glass_01.ogg', { max: 0.5 }, 'CC0 - "100 CC0 SFX" by rubberduck'],
   ['sfx/slam.wav', `${OGA}100-CC0-SFX_0.zip`, 'slam_01.ogg', { max: 0.6 }, 'CC0 - "100 CC0 SFX" by rubberduck'],
+  ['sfx/engine.wav', `${OGA}generic_car_startengine.wav`, null, { max: 3 }, 'CC0 - "Car engine start 01", opengameart.org/content/car-engine-start-01'],
+  ['sfx/crowd.wav', `${OGA}crowd_shouting_0.ogg`, null, { max: 4 }, 'CC0 - "Crowd shouting/speaking ambience", opengameart.org/content/crowd-shoutingspeaking-ambience'],
+  ['sfx/heartbeat.wav', `${OGA}heartbeat.mp3_.flac`, null, { max: 1.6 }, 'CC0 - "Heartbeat single sound", opengameart.org/content/heartbeat-single-sound'],
+  ['sfx/typewriter.wav', `${OGA}typewriter1.wav`, null, { max: 2 }, 'CC0 - "Typewriter sounds", opengameart.org/content/typewriter-sounds'],
+  ['sfx/applause.wav', `${OGA}applause-clapping-church-crowd-immersive.wav`, null, { max: 4 }, 'CC0 - "Applause in a large hall", opengameart.org/content/applause-in-a-large-hall-or-church'],
+  ['sfx/hooves.wav', `${OGA}Trot.ogg`, null, { max: 3 }, 'CC0 - "Horse trotting", opengameart.org/content/horse-trotting'],
+  ['sfx/camera.wav', `${OGA}photo.ogg`, null, { max: 0.8 }, 'CC0 - "Camera", opengameart.org/content/camera'],
+  ['sfx/footsteps.wav', `${OGA}sfx_100_v2.zip`, 'sfx100v2_footstep_01.ogg', { max: 1.2 }, 'CC0 - "100 CC0 SFX #2" by rubberduck'],
+  ['sfx/door.wav', `${OGA}100-CC0-SFX_0.zip`, 'door_01.ogg', { max: 1.2 }, 'CC0 - "100 CC0 SFX" by rubberduck'],
+  ['sfx/clang.wav', `${OGA}sfx_100_v2.zip`, 'sfx100v2_metal_hit_01.ogg', { max: 1.2 }, 'CC0 - "100 CC0 SFX #2" by rubberduck'],
+  ['ambience/crowd.wav', `${OGA}crowd_shouting_0.ogg`, null, null, 'CC0 - "Crowd shouting/speaking ambience", opengameart.org/content/crowd-shoutingspeaking-ambience'],
   ['ambience/rain.wav', `${OGA}amb_rain_loop_1_0.mp3`, null, null, 'CC0 - "amb rain loop 1", opengameart.org/content/amb-rain-loop-1'],
   ['ambience/storm.wav', `${OGA}rain-thunder.ogg`, null, null, 'CC0 - "Rain long thunder", opengameart.org/content/rain-long-thunder'],
 ];
@@ -40,6 +51,13 @@ const MUSIC = [
   ['music/suspense.mp3', 'Hidden Agenda', 'schemes, heists, plotting'],
   ['music/comedy.mp3', 'Monkeys Spinning Monkeys', 'series / comedy (bouncy)'],
   ['music/sneaky.mp3', 'Sneaky Snitch', 'mischief, sneaky comedy'],
+  ['music/sad.mp3', 'Heartbreaking', 'loss, tragedy, endings'],
+  ['music/epic.mp3', 'Heroic Age', 'triumph, battles, big reveals'],
+  ['music/tense.mp3', 'Gloom Horizon', 'dread, countdowns, mysteries'],
+  ['music/action.mp3', 'Prelude and Action', 'chases, fast sequences'],
+  ['music/uplifting.mp3', 'Wallpaper', 'success stories, inventions'],
+  ['music/oldtime.mp3', 'The Entertainer', '1900s-1920s, silent-film comedy'],
+  ['music/calm.mp3', 'Easy Lemon', 'explainers, calm facts'],
 ];
 
 const ff = (args) => execFileSync('npx', ['remotion', 'ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', ...args], { cwd: ROOT });

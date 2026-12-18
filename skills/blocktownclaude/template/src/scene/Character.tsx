@@ -14,7 +14,7 @@ const TINT: Record<TimeOfDay, string> = { day: '#FFFFFF', sunset: '#FFE6D2', dus
 // indoors the dominant light is the warm lamp, whatever the time
 const tintFor = (time: TimeOfDay, set?: SetName) => (set === 'interior' || set === 'vault' ? (time === 'night' ? '#FFE6CF' : '#FFF4EA') : TINT[time] ?? '#FFFFFF');
 
-export const Character: React.FC<{ actor: Actor; cast: CastMember; sceneFrame: number; seed: number; time?: TimeOfDay; set?: SetName; floating?: boolean }> = ({ actor, cast, sceneFrame, seed, time = 'day', set, floating }) => {
+export const Character: React.FC<{ actor: Actor; cast: CastMember; sceneFrame: number; seed: number; time?: TimeOfDay; set?: SetName; floating?: boolean; seat?: { y: number; z: number } }> = ({ actor, cast, sceneFrame, seed, time = 'day', set, floating, seat }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { camera } = useThree();
@@ -76,8 +76,8 @@ export const Character: React.FC<{ actor: Actor; cast: CastMember; sceneFrame: n
   const angle = Math.atan2(camera.position.x - (x + ox), camera.position.z - z);
 
   return (
-    <group ref={group} position={[x + ox, oy, z]}>
-      {!floating && (
+    <group ref={group} position={[x + ox, oy + (seat?.y ?? 0), seat ? seat.z : z]}>
+      {!floating && !seat && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
           <circleGeometry args={[planeW * 0.32, 24]} />
           <meshBasicMaterial color="#000" transparent opacity={0.22} depthWrite={false} />

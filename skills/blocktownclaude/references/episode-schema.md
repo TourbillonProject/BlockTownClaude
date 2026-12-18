@@ -15,7 +15,7 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
     "hud": { "left": "DAY 1", "right": "COINS: 0", "icon": "coin | none" },   // optional (series)
     "cta": { "top": "COMMENT", "word": "ZERO", "sub": "for part 2", "seconds": 3.5 },  // optional end card, plays AFTER the last word (adds `seconds` to the reel)
     "grade": "warm | cool | dusk | none", // optional, default follows scene time
-    "music": "audio/music/mystery.mp3",   // mystery | war | suspense | comedy | sneaky (.mp3, credit needed) or bed.wav / bed-mystery.wav (no credit)
+    "music": "audio/music/mystery.mp3",   // mystery | war | suspense | comedy | sneaky | sad | epic | tense | action | uplifting | oldtime | calm (.mp3, credit needed) or bed.wav / bed-mystery.wav (no credit)
     "musicVolume": 0.14,
     "sfxVolume": 0.45,
     "tiltShift": true,
@@ -44,8 +44,8 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
       "time": "day | sunset | dusk | night",
       "weather": "clear | rain | storm | fog | snow",   // optional; storm = lightning + thunder
       "camera": { "shot": "wide | medium | close | extreme",
-                  "move": "static | pushIn | pullOut | panLeft | panRight | orbit | tiltUp | whip | shake",
-                  "target": "<actor id in this scene>", "height": 0 },
+                  "move": "static | pushIn | pullOut | panLeft | panRight | orbit | tiltUp | whip | shake | dollyIn | arc | crane",
+                  "target": "<actor id> | prop:<n> | prop:<n>:<detail>", "height": 0 },   // car details: plate, headlamp, wheel, driver, rear, hood, windscreen, flag
       "actors": [
         { "id": "<cast id>", "x": 0, "z": 0,
           "expression": "neutral | happy | laugh | shocked | sad | smug | angry | worried | sleepy | wink",
@@ -59,7 +59,8 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
           "color": "#hex", "item": "for bigItem", "spin": false }
       ],
       "overlay": { "type": "equation | stamp | counter | title", "text": "1 COIN = $1", "sub": "optional", "color": "#hex" },
-      "sfx": "whoosh | pop | ding | boom | explosion | gunshot | thunder | gong | glass | slam | tick | cash | none",
+      "sfx": "whoosh | pop | ding | boom | explosion | gunshot | thunder | gong | glass | slam | tick | cash | engine | crowd | heartbeat | typewriter | applause | hooves | camera | footsteps | door | clang | none",
+      "ambience": "crowd | rain | storm | none",   // optional background loop
       "highlight": ["keyword"],
       "hud": { "left": "DAY 2", "right": "COINS: 5" },
       "flash": false,

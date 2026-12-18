@@ -63,6 +63,7 @@ skills/blocktownclaude/
   template/                   Remotion + three.js project
     src/scene/drawCharacter.ts  procedural 2D characters (10 expressions, 8 poses, hats, hair, items)
     src/scene/Sets.tsx          8 procedural 3D sets x 3 times of day (incl. WWI trench)
+    src/scene/Car.tsx           1910 Gräf & Stift (the Sarajevo car), built from reference photos
     src/scene/Effects.tsx       bloom, depth of field, particles (the "3D render" look)
     src/scene/World.tsx         camera language (shots, push/pull/pan/orbit/whip/shake)
     src/ui/Overlays.tsx         word-synced captions, equations, HUD, CTA end card, grade

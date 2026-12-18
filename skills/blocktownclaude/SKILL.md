@@ -53,6 +53,16 @@ event props) to `episodes/<slug>.json` and edit. Full field reference:
 - Light each beat: `time: "sunset"` for turns, `weather: "storm"` for disasters (lightning +
   thunder), `rain` for grief. Pick `meta.music` by mood (`war`, `mystery`, `suspense`, `comedy`).
   Kevin MacLeod music needs the credit line in the caption; tell the user.
+- Move the camera with the story: when the line names a detail ("the license plate read..."),
+  dolly onto it: `camera: { shot: "close", move: "dollyIn", target: "prop:0:plate" }` (car details:
+  plate, headlamp, wheel, driver, rear, hood, windscreen, flag). `arc` circles while closing in,
+  `crane` rises and looks down (reveals, aftermath). Focus follows the target.
+- Real objects must look like the real thing: look up reference photos first (Wikimedia Commons),
+  then check free models (poly.pizza CC0/CC-BY, Sketchfab CC) before building one. The bundled
+  `car` is the actual 1910 Gräf & Stift from Sarajevo; keep one design + color per reel. People
+  placed inside a car's footprint are seated automatically.
+- Sound every action: `sfx` per shot (engine, gunshot, explosion, thunder, crowd, heartbeat,
+  typewriter, applause, hooves, camera, footsteps, door, clang, ...) and `ambience: "crowd"`.
 - Make ~30-50% of shots **3D inserts with no characters** (the thing itself: a car, cannon,
   biplanes, a calendar, glowing tubes, a fire) - that is what makes the best reference feel like a
   3D film. Prefer `dusk`/`night` for drama: lights glow (bloom), backgrounds blur (depth of field),
@@ -96,10 +106,22 @@ legible. Fix the JSON and re-run until clean.
 ```bash
 npm run render -- episodes/<slug>.json      # -> out/<slug>.mp4  (H.264, 1080x1920, 30 fps)
 ```
-A 60 s reel takes a few minutes. Use `--scale=0.5` for a fast draft, `--frames=0-120` for a range.
-Afterwards, sample frames from the MP4 and check audio is present and the length matches.
+A 60 s reel takes about 5 minutes with the full 3D finish. Use `--scale=0.5` for a fast draft,
+`--frames=0-120` for a range.
 
-### 7. Deliver
+### 7. Find the flaws (mandatory after EVERY render)
+```bash
+npm run review -- episodes/<slug>.json      # -> out/<slug>-review/sheet-*.jpg + REVIEW.md
+```
+It reads the final MP4 and flags black/blank/frozen shots, cuts with no visual change, shots too
+short or too long, clipping, quiet or loud mixes, silent gaps, narration past the end, and
+continuity slips (the car changing color or plate). Then OPEN EVERY SHEET and go through the
+checklist in REVIEW.md shot by shot: cut-off heads and objects, captions on faces, things
+intersecting (people standing inside cars, props sunk in the ground), an object that looks
+different between shots, wrong or unreadable text, a detail the line mentions that the camera
+does not show. Fix, render, review again. Report what you fixed and anything left.
+
+### 8. Deliver
 The CTA end card (if any) plays after the last word, holding the final shot.
 
 Give the user the MP4 path, the final script, and a suggested caption + 3-5 hashtags + a comment
@@ -113,5 +135,6 @@ prompt (see the CTA section of `references/story-formulas.md`).
 ## Known limits (tell the user when relevant)
 - Characters are 2D billboards: they turn to face the camera; no walking cycles (use slide/drop
   entrances and cuts instead, as the references do).
-- Sets are procedural low-poly; for a specific landmark, build it from primitives in `Sets.tsx`.
+- Sets are procedural (textured, detailed); for a specific landmark or vehicle, build it from
+  reference photos in code like `Car.tsx`.
 - Local `say`/`espeak` voices sound robotic next to ElevenLabs; timing is still exact per scene.

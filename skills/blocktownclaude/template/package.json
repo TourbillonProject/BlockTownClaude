@@ -11,7 +11,8 @@
     "narrate": "node scripts/narrate.mjs",
     "stills": "node scripts/qa-stills.mjs",
     "render": "node scripts/render.mjs",
-    "audio:fetch": "node scripts/fetch-audio.mjs"
+    "audio:fetch": "node scripts/fetch-audio.mjs",
+    "review": "node scripts/review.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "8.18.0",

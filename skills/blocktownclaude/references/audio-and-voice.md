@@ -23,10 +23,18 @@ no speed setting, so its takes run ~2.5 words/s - `--engine=import` fixes the pa
 | `music/suspense.mp3` | "Hidden Agenda" | schemes, heists |
 | `music/comedy.mp3` | "Monkeys Spinning Monkeys" | series, comedy |
 | `music/sneaky.mp3` | "Sneaky Snitch" | mischief |
+| `music/sad.mp3` | "Heartbreaking" | loss, tragedy |
+| `music/epic.mp3` | "Heroic Age" | triumph, battles |
+| `music/tense.mp3` | "Gloom Horizon" | dread, countdowns |
+| `music/action.mp3` | "Prelude and Action" | chases, fast sequences |
+| `music/uplifting.mp3` | "Wallpaper" | success stories |
+| `music/oldtime.mp3` | "The Entertainer" | 1900s-1920s, silent-film comedy |
+| `music/calm.mp3` | "Easy Lemon" | calm explainers |
 All by Kevin MacLeod (incompetech.com), **CC BY 4.0: put the credit line in the post caption**
 (`npm run render` prints it). `bed.wav` / `bed-mystery.wav` are synthesized, no credit needed.
-Sound effects (whoosh, pop, ding, boom, explosion, gunshot, thunder, gong, glass, slam, tick, cash)
-and rain/storm ambiences are CC0 from OpenGameArt: no credit needed. Offline, setup keeps the
+Sound effects (whoosh, pop, ding, boom, explosion, gunshot, thunder, gong, glass, slam, tick, cash,
+engine, crowd, heartbeat, typewriter, applause, hooves, camera, footsteps, door, clang) and
+crowd/rain/storm ambiences are CC0 from OpenGameArt: no credit needed. Offline, setup keeps the
 synthesized versions. Kevin MacLeod tracks are mastered loud: `musicVolume` 0.10-0.13.
 
 ## Engines (`npm run narrate -- <episode> --engine=...`)

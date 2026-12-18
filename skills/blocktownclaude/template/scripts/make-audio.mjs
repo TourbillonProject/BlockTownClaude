@@ -168,6 +168,20 @@ writeWav(path.join(A, 'sfx', 'gunshot.wav'), mix(crack(0.25), rumble(0.6, 8)));
 writeWav(path.join(A, 'sfx', 'gong.wav'), bell(196, 2.5));
 writeWav(path.join(A, 'sfx', 'glass.wav'), mix(bell(3136, 0.5, 0.6), crack(0.3)));
 writeWav(path.join(A, 'sfx', 'slam.wav'), mix(crack(0.12), rumble(0.5, 10)));
+{
+  const clicks = (sec, n, f) => { const o = buf(sec); for (let k = 0; k < n; k++) { const t0 = Math.floor((k / n) * o.length); for (let i = 0; i < 1600 && t0 + i < o.length; i++) o[t0 + i] += rand() * Math.exp(-i / f); } return o; };
+  writeWav(path.join(A, 'sfx', 'engine.wav'), rumble(2.5, 0.4));
+  writeWav(path.join(A, 'sfx', 'crowd.wav'), rumble(3.5, 0.2));
+  writeWav(path.join(A, 'sfx', 'heartbeat.wav'), mix(rumble(0.25, 14), clicks(0.6, 2, 600)));
+  writeWav(path.join(A, 'sfx', 'typewriter.wav'), clicks(1.6, 12, 120));
+  writeWav(path.join(A, 'sfx', 'applause.wav'), clicks(3, 60, 300));
+  writeWav(path.join(A, 'sfx', 'hooves.wav'), clicks(2.4, 10, 400));
+  writeWav(path.join(A, 'sfx', 'camera.wav'), clicks(0.3, 2, 150));
+  writeWav(path.join(A, 'sfx', 'footsteps.wav'), clicks(1.2, 3, 500));
+  writeWav(path.join(A, 'sfx', 'door.wav'), mix(crack(0.12), rumble(0.6, 9)));
+  writeWav(path.join(A, 'sfx', 'clang.wav'), bell(880, 1, 0.7));
+  writeWav(path.join(A, 'ambience', 'crowd.wav'), rumble(20, 0.01));
+}
 { const o = buf(20); let lp = 0; for (let i = 0; i < o.length; i++) { lp += 0.5 * (rand() - lp); o[i] = lp * 0.4; } writeWav(path.join(A, 'ambience', 'rain.wav'), o); writeWav(path.join(A, 'ambience', 'storm.wav'), mix(o, rumble(6, 0.6))); }
 // playful (series / comedy): C G Am F, 100 bpm, swung
 writeWav(path.join(A, 'music', 'bed.wav'), bed({ bpm: 100, bars: 16, chords: [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]], arp: [0, 1, 2, 1, 2, 1, 0, 2], swing: 0.08 }));

@@ -17,14 +17,14 @@ const PARTS = ['dust', 'embers', 'fireflies', 'snow', 'ash', 'none'];
 const TIMES = ['day', 'sunset', 'dusk', 'night'];
 const WEATHER = ['clear', 'rain', 'storm', 'snow', 'fog'];
 const SHOTS = ['wide', 'medium', 'close', 'extreme'];
-const MOVES = ['static', 'pushIn', 'pullOut', 'panLeft', 'panRight', 'orbit', 'tiltUp', 'whip', 'shake'];
+const MOVES = ['static', 'pushIn', 'pullOut', 'panLeft', 'panRight', 'orbit', 'tiltUp', 'whip', 'shake', 'dollyIn', 'arc', 'crane'];
 const EXPR = ['neutral', 'happy', 'laugh', 'shocked', 'sad', 'smug', 'angry', 'worried', 'sleepy', 'wink'];
 const POSES = ['idle', 'wave', 'point', 'think', 'shrug', 'armsUp', 'hold', 'facepalm'];
 const ITEMS = ['coin', 'bread', 'potato', 'card', 'bag', 'box', 'phone', 'comb', 'none'];
 const HAIR = ['bald', 'short', 'curly', 'long', 'bun', 'wig', 'spiky'];
 const HATS = ['none', 'cap', 'tricorn', 'captain', 'helmet', 'beanie', 'crown', 'tophat', 'hardhat'];
-const PROPS = ['sign', 'crate', 'barrel', 'coinPile', 'lamp', 'tree', 'table', 'screen', 'pedestal', 'ship', 'plane', 'truck', 'house', 'fence', 'calendar', 'bigItem', 'tank', 'wave', 'fire', 'crowd', 'car', 'cannon', 'biplane', 'tubes', 'sandbags'];
-const SFX = ['whoosh', 'pop', 'ding', 'boom', 'tick', 'cash', 'thunder', 'explosion', 'gunshot', 'gong', 'glass', 'slam', 'none'];
+const PROPS = ['sign', 'crate', 'barrel', 'coinPile', 'lamp', 'tree', 'table', 'screen', 'pedestal', 'ship', 'plane', 'truck', 'house', 'fence', 'calendar', 'bigItem', 'tank', 'wave', 'fire', 'crowd', 'car', 'cannon', 'biplane', 'tubes', 'sandbags', 'bomb'];
+const SFX = ['whoosh', 'pop', 'ding', 'boom', 'tick', 'cash', 'thunder', 'explosion', 'gunshot', 'gong', 'glass', 'slam', 'engine', 'crowd', 'heartbeat', 'typewriter', 'applause', 'hooves', 'camera', 'footsteps', 'door', 'clang', 'none'];
 const OVL = ['equation', 'stamp', 'counter', 'title'];
 const oneOf = (v, list, where) => { if (v !== undefined && !list.includes(v)) E(`${where}: "${v}" is not one of ${list.join('|')}`); };
 
@@ -53,14 +53,19 @@ const ids = new Set();
   const HALF = { wide: 1.75, medium: 1.07, close: 0.62, extreme: 0.37 };
   const shot = s.camera?.shot ?? 'medium';
   const acts = s.actors ?? [];
-  const tgt = acts.find((a) => a.id === s.camera?.target) ?? (acts.length === 1 && shot !== 'wide' ? acts[0] : null);
+  const tgt = String(s.camera?.target ?? '').startsWith('prop:') ? null : acts.find((a) => a.id === s.camera?.target) ?? (acts.length === 1 && shot !== 'wide' ? acts[0] : null);
   if (tgt) {
     for (const a of acts) if (a !== tgt && Math.abs((a.x ?? 0) - (tgt.x ?? 0)) > HALF[shot] + 0.2)
       W(`${at}: "${a.id}" (x=${a.x ?? 0}) is outside a ${shot} shot aimed at "${tgt.id}" (x=${tgt.x ?? 0}); visible is about ±${HALF[shot]}. Drop camera.target for an auto two-shot, or move them closer.`);
     for (const p of s.props ?? []) if (['sign', 'screen', 'calendar'].includes(p.type) && Math.abs((p.x ?? 0) - (tgt.x ?? 0)) > HALF[shot])
       W(`${at}: ${p.type} at x=${p.x ?? 0} will be cut off in a ${shot} shot on "${tgt.id}"`);
   }
-  if (s.camera?.target && !(s.actors ?? []).some((a) => a.id === s.camera.target)) E(`${at}: camera.target "${s.camera.target}" is not an actor in this scene`);
+  const pt = typeof s.camera?.target === 'string' && s.camera.target.startsWith('prop:') ? s.camera.target.split(':') : null;
+  if (pt) {
+    const pr = (s.props ?? [])[Number(pt[1])];
+    if (!pr) E(`${at}: camera.target "${s.camera.target}" points at prop #${pt[1]}, which this scene does not have`);
+    else if (pt[2] && !(pr.type === 'car' && ['plate', 'headlamp', 'wheel', 'driver', 'rear', 'hood', 'windscreen', 'flag'].includes(pt[2]))) E(`${at}: "${pt[2]}" is not a known detail of a ${pr.type} (car details: plate, headlamp, wheel, driver, rear, hood, windscreen, flag)`);
+  } else if (s.camera?.target && !(s.actors ?? []).some((a) => a.id === s.camera.target)) E(`${at}: camera.target "${s.camera.target}" is not an actor in this scene`);
   (s.actors ?? []).forEach((a, j) => {
     if (!ep.cast?.[a.id]) E(`${at}.actors[${j}]: "${a.id}" not in cast`);
     oneOf(a.expression, EXPR, `${at}.actors[${j}].expression`); oneOf(a.pose, POSES, `${at}.actors[${j}].pose`); oneOf(a.item, ITEMS, `${at}.actors[${j}].item`);

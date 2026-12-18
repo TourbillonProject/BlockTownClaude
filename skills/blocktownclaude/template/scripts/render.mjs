@@ -42,5 +42,5 @@ await renderMedia({
 console.log(`\ndone -> ${path.relative(ROOT, out)}  (${(composition.durationInFrames / composition.fps).toFixed(1)}s, ${composition.width}x${composition.height}@${composition.fps})`);
 
 // Kevin MacLeod tracks are CC BY 4.0: remind the user to credit the one this reel uses.
-const CREDIT = { 'mystery.mp3': 'Investigations', 'war.mp3': 'Impending Boom', 'suspense.mp3': 'Hidden Agenda', 'comedy.mp3': 'Monkeys Spinning Monkeys', 'sneaky.mp3': 'Sneaky Snitch' }[path.basename(ep.meta.music ?? '')];
+const CREDIT = { 'mystery.mp3': 'Investigations', 'war.mp3': 'Impending Boom', 'suspense.mp3': 'Hidden Agenda', 'comedy.mp3': 'Monkeys Spinning Monkeys', 'sneaky.mp3': 'Sneaky Snitch', 'sad.mp3': 'Heartbreaking', 'epic.mp3': 'Heroic Age', 'tense.mp3': 'Gloom Horizon', 'action.mp3': 'Prelude and Action', 'uplifting.mp3': 'Wallpaper', 'oldtime.mp3': 'The Entertainer', 'calm.mp3': 'Easy Lemon' }[path.basename(ep.meta.music ?? '')];
 if (CREDIT) console.log(`\nMusic credit for your post caption (required, CC BY 4.0):\n  "${CREDIT}" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/`);

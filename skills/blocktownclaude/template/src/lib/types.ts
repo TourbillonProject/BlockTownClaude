@@ -6,7 +6,7 @@ export type Particles = 'dust' | 'embers' | 'fireflies' | 'snow' | 'ash' | 'none
 export type TimeOfDay = 'day' | 'sunset' | 'dusk' | 'night';
 export type Weather = 'clear' | 'rain' | 'storm' | 'snow' | 'fog';
 export type Shot = 'wide' | 'medium' | 'close' | 'extreme';
-export type Move = 'static' | 'pushIn' | 'pullOut' | 'panLeft' | 'panRight' | 'orbit' | 'tiltUp' | 'whip' | 'shake';
+export type Move = 'static' | 'pushIn' | 'pullOut' | 'panLeft' | 'panRight' | 'orbit' | 'tiltUp' | 'whip' | 'shake' | 'dollyIn' | 'arc' | 'crane';
 export type Expression =
   | 'neutral' | 'happy' | 'laugh' | 'shocked' | 'sad' | 'smug' | 'angry' | 'worried' | 'sleepy' | 'wink';
 export type Pose = 'idle' | 'wave' | 'point' | 'think' | 'shrug' | 'armsUp' | 'hold' | 'facepalm';
@@ -50,7 +50,7 @@ export type Actor = {
 
 export type Prop = {
   type: 'sign' | 'crate' | 'barrel' | 'coinPile' | 'lamp' | 'tree' | 'table' | 'screen' | 'pedestal' | 'ship' | 'plane' | 'truck' | 'house' | 'fence' | 'calendar' | 'bigItem'
-    | 'tank' | 'wave' | 'fire' | 'crowd' | 'car' | 'cannon' | 'biplane' | 'tubes' | 'sandbags';
+    | 'tank' | 'wave' | 'fire' | 'crowd' | 'car' | 'cannon' | 'biplane' | 'tubes' | 'sandbags' | 'bomb';
   x?: number;
   y?: number;
   z?: number;
@@ -79,7 +79,8 @@ export type Scene = {
   actors?: Actor[];
   props?: Prop[];
   overlay?: Overlay;
-  sfx?: 'whoosh' | 'pop' | 'ding' | 'boom' | 'tick' | 'cash' | 'thunder' | 'explosion' | 'gunshot' | 'gong' | 'glass' | 'slam' | 'none';
+  sfx?: 'whoosh' | 'pop' | 'ding' | 'boom' | 'tick' | 'cash' | 'thunder' | 'explosion' | 'gunshot' | 'gong' | 'glass' | 'slam' | 'engine' | 'crowd' | 'heartbeat' | 'typewriter' | 'applause' | 'hooves' | 'camera' | 'footsteps' | 'door' | 'clang' | 'none';
+  ambience?: 'crowd' | 'rain' | 'storm' | 'none'; // background loop under this shot (rain/storm also come from weather)
   weather?: Weather;       // rain/storm add rain, wet ground, lightning + thunder, ambience audio
   highlight?: string[];    // words painted in accent color in captions
   hud?: { left?: string; right?: string };  // per-scene HUD override (counters that change)
