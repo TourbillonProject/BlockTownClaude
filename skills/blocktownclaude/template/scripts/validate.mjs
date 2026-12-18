@@ -60,6 +60,11 @@ const ids = new Set();
     for (const p of s.props ?? []) if (['sign', 'screen', 'calendar'].includes(p.type) && Math.abs((p.x ?? 0) - (tgt.x ?? 0)) > HALF[shot])
       W(`${at}: ${p.type} at x=${p.x ?? 0} will be cut off in a ${shot} shot on "${tgt.id}"`);
   }
+  for (const pr of s.props ?? []) {
+    if ((pr.drive || pr.brake) && pr.type !== 'car') W(`${at}: drive/brake only work on a car`);
+    const follows = (s.actors ?? []).length > 0 || String(s.camera?.target ?? '').startsWith('prop:');
+    if (pr.type === 'car' && pr.drive && !follows && Math.abs(pr.drive) * (s.minSeconds ?? 2) > 3) W(`${at}: the car drives ${pr.drive}/s with nothing for the camera to follow; it will leave the frame (target "prop:N" or lower drive)`);
+  }
   const pt = typeof s.camera?.target === 'string' && s.camera.target.startsWith('prop:') ? s.camera.target.split(':') : null;
   if (pt) {
     const pr = (s.props ?? [])[Number(pt[1])];

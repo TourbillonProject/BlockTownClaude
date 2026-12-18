@@ -56,7 +56,8 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
       "props": [
         { "type": "sign | crate | barrel | coinPile | lamp | tree | table | screen | pedestal | ship | plane | truck | house | fence | calendar | bigItem | tank | wave | fire | crowd | car | cannon | biplane | tubes | sandbags",
           "x": 0, "y": 0, "z": -1, "scale": 1, "scaleY": 1, "rotation": 0, "text": "for sign/screen/calendar (\\n = new line)",
-          "color": "#hex", "item": "for bigItem", "spin": false }
+          "color": "#hex", "item": "for bigItem", "spin": false,
+          "drive": 1.2, "brake": false }   // car only: drive speed (units/s); brake = slow to a stop
       ],
       "overlay": { "type": "equation | stamp | counter | title", "text": "1 COIN = $1", "sub": "optional", "color": "#hex" },
       "sfx": "whoosh | pop | ding | boom | explosion | gunshot | thunder | gong | glass | slam | tick | cash | engine | crowd | heartbeat | typewriter | applause | hooves | camera | footsteps | door | clang | none",

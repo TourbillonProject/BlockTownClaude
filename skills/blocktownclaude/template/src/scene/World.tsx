@@ -113,7 +113,7 @@ function cameraFor(scene: Scene, ep: Episode, p: number, sceneFrame: number, see
     // cinematic moves: long eased dolly onto the subject (focus pulls with it), a slow arc while
     // closing in, and a crane that rises and looks down
     case 'dollyIn': { const d = ease(clamp01(p * 1.15)); dist *= 2.1 - 1.1 * d; lift *= 1 + (1 - d) * 0.8; break; }
-    case 'arc': yaw += -0.6 + 1.0 * e; dist *= 1.25 - 0.3 * e; break;
+    case 'arc': yaw += -0.5 + 0.8 * e; dist *= 1.35 - 0.25 * e; break; // ends 10% wider than the fit, so groups stay in frame
     case 'crane': lift += 2.8 * e - 0.4; tyOff = -0.3 * e; dist *= 1.1; break;
     default: dist *= 1.03 - 0.06 * e;
   }
@@ -141,8 +141,33 @@ const CameraRig: React.FC<{ pos: THREE.Vector3; look: THREE.Vector3; fov: number
   return null;
 };
 
+// Driving cars: move along their heading (centred on their x/z at mid-shot, or arriving there when
+// braking), and carry any seated riders with them. Returns a per-frame copy of the scene.
+function liveScene(scene: Scene, sceneFrame: number, duration: number, fps: number): Scene {
+  const cars = (scene.props ?? []).filter((p) => p.type === 'car' && p.drive);
+  if (!cars.length) return scene;
+  const T = Math.max(1, duration) / fps;
+  const t = sceneFrame / fps;
+  const moves = new Map<object, { dx: number; dz: number; d: number }>();
+  for (const car of cars) {
+    const v = car.drive ?? 0;
+    const u = Math.min(1, t / T);
+    const d = car.brake ? v * T * (u - u * u / 2) - v * T / 2 : v * (t - T / 2);
+    const rot = ((car.rotation ?? 0) * Math.PI) / 180;
+    moves.set(car, { dx: d * Math.cos(rot), dz: -d * Math.sin(rot), d: d + v * T });
+  }
+  const props = (scene.props ?? []).map((p) => { const m = moves.get(p); return m ? { ...p, x: (p.x ?? 0) + m.dx, z: (p.z ?? -1) + m.dz, travelled: m.d } : p; });
+  const actors = (scene.actors ?? []).map((a) => {
+    for (const car of cars) {
+      if (seatFor(a, { ...scene, props: [car] } as Scene)) { const m = moves.get(car)!; return { ...a, x: (a.x ?? 0) + m.dx, z: (a.z ?? 0) + m.dz }; }
+    }
+    return a;
+  });
+  return { ...scene, props, actors };
+}
+
 export const World: React.FC<{ ep: Episode; sceneIndex: number; sceneFrame: number; sceneDuration: number }> = ({ ep, sceneIndex, sceneFrame, sceneDuration }) => {
-  const scene = ep.scenes[sceneIndex];
+  const scene = liveScene(ep.scenes[sceneIndex], sceneFrame, sceneDuration, ep.meta.fps ?? 30);
   const seed = 1000 + sceneIndex * 37;
   const setSeed = 7 + scene.set.length * 13; // same set looks the same across scenes (continuity)
   const p = sceneFrame / Math.max(1, sceneDuration - 1);

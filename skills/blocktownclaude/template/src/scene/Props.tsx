@@ -257,7 +257,7 @@ export const PropView: React.FC<{ prop: Prop; night: boolean; sceneFrame?: numbe
     }
     case 'car':
       // reference-accurate 1910 Gräf & Stift Double Phaeton (see Car.tsx); `text` = number plate
-      body = <TouringCar night={night} plate={prop.text} color={prop.color} moving={prop.spin !== false} />;
+      body = <TouringCar night={night} plate={prop.text} color={prop.color} travelled={prop.travelled ?? 0} />;
       break;
     case 'bomb': {
       // thrown bomb: flies in an arc from the left over 1 s, fuse sparking (HDR so it glows)

@@ -61,6 +61,9 @@ event props) to `episodes/<slug>.json` and edit. Full field reference:
   then check free models (poly.pizza CC0/CC-BY, Sketchfab CC) before building one. The bundled
   `car` is the actual 1910 Gräf & Stift from Sarajevo; keep one design + color per reel. People
   placed inside a car's footprint are seated automatically.
+- Vehicles that are travelling must move: `"drive": 1.2` (units/s) on the car, `"brake": true` to
+  roll to a stop. Riders move with it and the camera follows. Wheels turn only when the car moves;
+  a parked car (no `drive`) never spins its wheels.
 - Sound every action: `sfx` per shot (engine, gunshot, explosion, thunder, crowd, heartbeat,
   typewriter, applause, hooves, camera, footsteps, door, clang, ...) and `ambience: "crowd"`.
 - Make ~30-50% of shots **3D inserts with no characters** (the thing itself: a car, cannon,
@@ -119,7 +122,10 @@ continuity slips (the car changing color or plate). Then OPEN EVERY SHEET and go
 checklist in REVIEW.md shot by shot: cut-off heads and objects, captions on faces, things
 intersecting (people standing inside cars, props sunk in the ground), an object that looks
 different between shots, wrong or unreadable text, a detail the line mentions that the camera
-does not show. Fix, render, review again. Report what you fixed and anything left.
+does not show. Also scrub motion: pull 8 consecutive frames from a few shots (windows, wheels, moving cars) and
+look for flicker, popping or things moving with no reason. Fix, render, review again, and repeat
+until a full pass finds nothing. Never deliver a render you have not reviewed. Report what you
+fixed and anything left.
 
 ### 8. Deliver
 The CTA end card (if any) plays after the last word, holding the final shot.

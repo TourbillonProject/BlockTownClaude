@@ -3,7 +3,8 @@
 //   1. pulls the first / middle / last frame of every shot and builds labelled contact sheets
 //      out/<name>-review/sheet-N.jpg (look at every one of them),
 //   2. runs automatic checks and prints a numbered flaw list:
-//      - black or blank frames, frozen shots (start == end), near-duplicate neighbouring shots
+//      - black or blank frames, frozen shots (start == end), near-duplicate neighbouring shots,
+//        flicker (one frame popping against its neighbours: z-fighting, textures showing through)
 //      - shots shorter than 0.7 s (flash cuts nobody can read) or longer than 4.5 s (dead air)
 //      - audio: clipping, too quiet / too loud mix, silent gaps, narration running past the video
 //      - episode logic: car shown with different colors, captions on shots with an overlay title
@@ -71,6 +72,16 @@ for (const s of spans) {
   if (diff(gray[0], gray[2]) < 1.2 && sc.camera?.move !== 'static') add('shot looks frozen (no camera/subject motion)');
   if (prevMid && diff(prevMid, gray[1]) < 4) add('looks the same as the previous shot (no visual change at the cut)');
   prevMid = gray[1];
+  // flicker: 6 consecutive frames mid-shot; a pop far above the normal frame-to-frame motion means
+  // z-fighting, a texture showing through, or an object blinking in/out
+  const calm = !sc.flash && !['whip', 'shake'].includes(sc.camera?.move) && sc.weather !== 'storm';
+  if (calm) {
+    const mid = s.from + Math.floor(s.duration / 2);
+    const seq = [0, 1, 2, 3, 4, 5].map((k) => grabGray(Math.min(totalFrames - 1, mid + k)));
+    const ds = seq.slice(1).map((g, k) => diff(seq[k], g)).sort((a, b) => a - b);
+    const med = ds[2];
+    if (ds[4] > 5 && ds[4] > med * 3.5) add(`flicker: one frame jumps ${ds[4].toFixed(1)} vs normal ${med.toFixed(1)} (z-fighting or popping object?)`);
+  }
   const sec = s.duration / fps;
   if (sec < 0.7 && s.index < spans.length - 1) add(`only ${sec.toFixed(2)}s long: too short to read`);
   if (sec > 4.5 && s.index < spans.length - 1) add(`${sec.toFixed(1)}s long: dead air, split it or add a move`);

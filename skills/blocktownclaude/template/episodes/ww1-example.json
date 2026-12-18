@@ -67,7 +67,7 @@
         {"id":"archduke","x":-0.6,"z":0.75,"expression":"neutral"},
         {"id":"driver","x":0.4,"z":0.75,"expression":"worried"}
       ],
-      "props": [{"type":"car","x":0,"z":0.75,"text":"A III 118"}],
+      "props": [{"type":"car","x":0,"z":0.75,"text":"A III 118","drive":1.2}],
       "highlight": ["wrong","twenty","million"],
       "sfx": "engine"
     },
@@ -101,7 +101,10 @@
         {"id":"archduke","x":-1,"z":0.75,"expression":"happy","pose":"wave"},
         {"id":"sophie","x":0.05,"z":0.75,"expression":"happy"}
       ],
-      "props": [{"type":"car","x":0,"z":0.75,"text":"A III 118"},{"type":"crowd","x":0,"z":-2.6,"scale":0.8}],
+      "props": [
+        {"type":"car","x":0,"z":0.75,"text":"A III 118","drive":0.9},
+        {"type":"crowd","x":0,"z":-2.6,"scale":0.8}
+      ],
       "highlight": ["open","car"],
       "sfx": "crowd",
       "ambience": "crowd"
@@ -118,7 +121,7 @@
       ],
       "highlight": ["bomb"],
       "sfx": "whoosh",
-      "props": [{"type":"car","x":0,"z":0.75,"text":"A III 118"},{"type":"bomb","x":-0.4,"y":0.6,"z":1.3}]
+      "props": [{"type":"car","x":0,"z":0.75,"text":"A III 118","drive":0.7},{"type":"bomb","x":-0.4,"y":0.6,"z":1.3}]
     },
     {
       "id": "bounce",
@@ -127,7 +130,7 @@
       "time": "day",
       "camera": {"shot":"wide","move":"shake"},
       "props": [
-        {"type":"car","x":0.8,"z":0.75,"text":"A III 118"},
+        {"type":"car","x":0.8,"z":0.75,"text":"A III 118","drive":1.6},
         {"type":"fire","x":-1.3,"z":-1,"scale":2.2},
         {"type":"fire","x":-2.2,"z":-1.6,"scale":1.6}
       ],
@@ -179,7 +182,7 @@
         {"id":"archduke","x":-0.6,"z":0.75,"expression":"neutral"},
         {"id":"driver","x":0.4,"z":0.75,"expression":"neutral"}
       ],
-      "props": [{"type":"car","x":0,"z":0.75,"text":"A III 118"}],
+      "props": [{"type":"car","x":0,"z":0.75,"text":"A III 118","drive":1.4}],
       "highlight": ["old","route"],
       "sfx": "engine"
     },
@@ -200,7 +203,7 @@
       "time": "day",
       "camera": {"shot":"close","move":"dollyIn","target":"prop:0:wheel"},
       "actors": [],
-      "props": [{"type":"car","x":0,"z":0.75,"text":"A III 118"}],
+      "props": [{"type":"car","x":0,"z":0.75,"text":"A III 118","drive":1.6,"brake":true}],
       "highlight": ["stops"],
       "sfx": "slam"
     },
@@ -209,7 +212,7 @@
       "text": "right in front of a nineteen-year-old named Gavrilo Princip.",
       "set": "street",
       "time": "day",
-      "camera": {"shot":"medium","move":"dollyIn","target":"princip"},
+      "camera": {"shot":"close","move":"dollyIn","target":"princip"},
       "actors": [{"id":"princip","x":0,"z":0.6,"expression":"shocked"}],
       "highlight": ["nineteen-year-old","Gavrilo","Princip."],
       "sfx": "heartbeat"
@@ -243,7 +246,11 @@
       "camera": {"shot":"medium","move":"crane","target":"prop:0"},
       "props": [{"type":"car","x":0,"z":0.5,"text":"A III 118"},{"type":"lamp","x":2.2,"z":-0.6}],
       "highlight": ["killed."],
-      "sfx": "none"
+      "sfx": "none",
+      "actors": [
+        {"id":"archduke","x":-0.95,"z":0.5,"expression":"sleepy"},
+        {"id":"sophie","x":-0.25,"z":0.5,"expression":"sleepy"}
+      ]
     },
     {
       "id": "declare",
@@ -275,12 +282,12 @@
       "id": "allies",
       "text": "France and Britain join.",
       "set": "sky",
-      "time": "sunset",
+      "time": "dusk",
       "camera": {"shot":"wide","move":"panRight"},
       "props": [
-        {"type":"biplane","x":-1.2,"y":1.2,"z":0,"scale":0.9},
-        {"type":"biplane","x":1.6,"y":2.2,"z":-2.5,"scale":0.8},
-        {"type":"biplane","x":0.2,"y":0.2,"z":-5,"scale":0.7}
+        {"type":"biplane","x":-1.2,"y":1.2,"z":0,"scale":0.9,"color":"#3D5A80"},
+        {"type":"biplane","x":1.6,"y":2.2,"z":-2.5,"scale":0.8,"color":"#5B6B3A"},
+        {"type":"biplane","x":0.2,"y":0.2,"z":-5,"scale":0.7,"color":"#3D5A80"}
       ],
       "highlight": ["France","Britain"],
       "sfx": "whoosh"

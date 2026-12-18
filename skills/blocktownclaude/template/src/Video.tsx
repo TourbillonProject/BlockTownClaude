@@ -7,6 +7,8 @@ import type { Episode } from './lib/types';
 import { World } from './scene/World';
 import { Captions, EndCard, Grade, Hud, OverlayView } from './ui/Overlays';
 
+// per-sound balance: loud recordings (crowd, applause) sit under the voice instead of over it
+const SFX_GAIN: Record<string, number> = { crowd: 0.3, applause: 0.45, engine: 0.7, hooves: 0.6, typewriter: 0.7, thunder: 0.9 };
 const SFX: Record<string, string> = {
   whoosh: 'audio/sfx/whoosh.wav', pop: 'audio/sfx/pop.wav', ding: 'audio/sfx/ding.wav',
   boom: 'audio/sfx/boom.wav', tick: 'audio/sfx/tick.wav', cash: 'audio/sfx/cash.wav',
@@ -69,7 +71,7 @@ export const BlockTownVideo: React.FC<Episode> = (ep) => {
         if (w !== 'rain' && w !== 'storm' && w !== 'crowd') return null;
         return (
           <Sequence key={`amb${s.index}`} from={s.from} durationInFrames={s.duration} layout="none">
-            <Audio src={staticFile(`audio/ambience/${w}.wav`)} volume={w === 'crowd' ? 0.22 : 0.35} loop />
+            <Audio src={staticFile(`audio/ambience/${w}.wav`)} volume={w === 'crowd' ? 0.07 : 0.3} loop />
             {w === 'storm' && strikeFrames(s.duration).map((f) => (
               <Sequence key={f} from={f} durationInFrames={Math.round(fps * 4)} layout="none"><Audio src={staticFile(SFX.thunder)} volume={0.55} /></Sequence>
             ))}
@@ -81,7 +83,7 @@ export const BlockTownVideo: React.FC<Episode> = (ep) => {
         if (!fx || fx === 'none' || !SFX[fx]) return null;
         return (
           <Sequence key={s.index} from={Math.max(0, s.from - 2)} durationInFrames={Math.round(fps * 1.5)} layout="none">
-            <Audio src={staticFile(SFX[fx])} volume={ep.meta.sfxVolume ?? 0.5} />
+            <Audio src={staticFile(SFX[fx])} volume={(ep.meta.sfxVolume ?? 0.5) * (SFX_GAIN[fx] ?? 1)} />
           </Sequence>
         );
       })}

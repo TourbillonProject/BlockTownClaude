@@ -61,6 +61,9 @@ export type Prop = {
   color?: string;
   item?: Item;             // for bigItem (hero close-up object)
   spin?: boolean;
+  drive?: number;          // car: drives forward at this speed (units/s); wheels turn only when it moves
+  brake?: boolean;         // car: with drive, slows to a stop by the end of the shot
+  travelled?: number;      // (internal) distance driven this frame
 };
 
 export type Overlay = {

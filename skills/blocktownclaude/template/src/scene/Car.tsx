@@ -67,10 +67,12 @@ const Wheel: React.FC<{ x: number; z: number; spin: number; spare?: boolean }> =
   );
 };
 
-export const TouringCar: React.FC<{ night: boolean; plate?: string; color?: string; moving?: boolean }> = ({ night, plate, color, moving = true }) => {
+export const TouringCar: React.FC<{ night: boolean; plate?: string; color?: string; travelled?: number }> = ({ night, plate, color, travelled = 0 }) => {
   const frame = useCurrentFrame();
   const body = color ?? CAR_BODY;
-  const spin = moving ? -frame * 0.12 : 0;
+  // wheels roll exactly as far as the car moved (no spinning while parked)
+  const spin = -travelled / 0.46;
+  const bump = travelled ? Math.sin(travelled * 9) * 0.008 : 0;
   const geo = useMemo(() => {
     // side profiles (x forward, y up)
     const tub = extrude([[-2.05, 0.62], [0.95, 0.62], [0.95, 1.02], [0.72, 1.02], [0.62, 1.14], [0.1, 1.14], [0.02, 1.26], [-1.75, 1.26], [-2.0, 1.16], [-2.12, 0.92]], 1.36, 0.04);
@@ -86,6 +88,7 @@ export const TouringCar: React.FC<{ night: boolean; plate?: string; color?: stri
   const plateTex = plate ? textTexture(plate, { bg: '#F4F1EA', fg: '#111', w: 512, h: 140, border: '#111' }) : null;
   return (
     <group>
+      <group position={[0, bump, 0]}>
       {/* frame rails */}
       {[0.5, -0.5].map((z) => <mesh key={z} position={[0.2, 0.56, z]} castShadow><boxGeometry args={[4.4, 0.1, 0.08]} /><meshStandardMaterial color="#101212" /></mesh>)}
       <mesh geometry={geo.tub} castShadow receiveShadow>{paint}</mesh>
@@ -174,6 +177,7 @@ export const TouringCar: React.FC<{ night: boolean; plate?: string; color?: stri
           <mesh position={[-2.17, 0.78, 0]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[0.5, 0.14]} /><meshBasicMaterial map={plateTex} /></mesh>
         </>
       )}
+      </group>
       <Wheel x={-1.35} z={0.82} spin={spin} /><Wheel x={1.55} z={0.82} spin={spin} />
       <Wheel x={-1.35} z={-0.82} spin={spin} /><Wheel x={1.55} z={-0.82} spin={spin} />
     </group>

@@ -95,14 +95,14 @@ const Window: React.FC<{ x: number; y: number; w: number; h: number; night: bool
   const glass = night ? (lit ? '#FFD9A0' : '#1D2433') : '#9FC3DD';
   return (
     <group position={[x, y, 1.0]}>
-      <mesh position={[0, 0, -0.04]}><boxGeometry args={[w, h, 0.05]} /><meshPhysicalMaterial color={glass} roughness={0.08} metalness={0.1} clearcoat={1} emissive={lit && night ? '#FFB347' : '#000'} emissiveIntensity={lit && night ? 2.4 : 0} /></mesh>
+      <mesh position={[0, 0, 0.012]}><boxGeometry args={[w, h, 0.01]} /><meshPhysicalMaterial color={glass} roughness={0.08} metalness={0.1} clearcoat={1} emissive={lit && night ? '#FFB347' : '#000'} emissiveIntensity={lit && night ? 2.4 : 0} /></mesh>
       {/* frame + mullions */}
       <Box p={[0, h / 2 + 0.03, 0.01]} s={[w + 0.12, 0.06, 0.08]} c="#F4F1EA" />
       <Box p={[0, -h / 2 - 0.03, 0.01]} s={[w + 0.12, 0.06, 0.08]} c="#F4F1EA" />
       <Box p={[-w / 2 - 0.03, 0, 0.01]} s={[0.06, h + 0.1, 0.08]} c="#F4F1EA" />
       <Box p={[w / 2 + 0.03, 0, 0.01]} s={[0.06, h + 0.1, 0.08]} c="#F4F1EA" />
-      <Box p={[0, 0, 0]} s={[0.035, h, 0.05]} c="#F4F1EA" />
-      <Box p={[0, h * 0.15, 0]} s={[w, 0.035, 0.05]} c="#F4F1EA" />
+      <Box p={[0, 0, 0.03]} s={[0.035, h, 0.03]} c="#F4F1EA" />
+      <Box p={[0, h * 0.15, 0.03]} s={[w, 0.035, 0.03]} c="#F4F1EA" />
       {/* sill + lintel */}
       <Box p={[0, -h / 2 - 0.1, 0.08]} s={[w + 0.3, 0.07, 0.2]} c="#E6DED0" />
       <Box p={[0, h / 2 + 0.13, 0.04]} s={[w + 0.24, 0.12, 0.12]} c="#E6DED0" />
@@ -156,7 +156,7 @@ const Building: React.FC<{ x: number; z: number; w: number; h: number; color: st
         <Box p={[0, 0.05, 0.25]} s={[1.0, 0.1, 0.4]} c="#B8AE9E" />
       </group>
       <group position={[-w * 0.18, 0.95, 1.0]}>
-        <mesh position={[0, 0, -0.02]}><boxGeometry args={[Math.min(1.5, w * 0.45), 1.0, 0.04]} /><meshPhysicalMaterial color={night ? '#FFD9A0' : '#A9CCE3'} roughness={0.06} clearcoat={1} emissive={night ? '#FFB347' : '#000'} emissiveIntensity={night ? 2 : 0} /></mesh>
+        <mesh position={[0, 0, 0.012]}><boxGeometry args={[Math.min(1.5, w * 0.45), 1.0, 0.01]} /><meshPhysicalMaterial color={night ? '#FFD9A0' : '#A9CCE3'} roughness={0.06} clearcoat={1} emissive={night ? '#FFB347' : '#000'} emissiveIntensity={night ? 2 : 0} /></mesh>
         <Box p={[0, 0.54, 0.02]} s={[Math.min(1.5, w * 0.45) + 0.1, 0.08, 0.08]} c="#3B2A20" />
         <Box p={[0, -0.54, 0.02]} s={[Math.min(1.5, w * 0.45) + 0.1, 0.08, 0.1]} c="#3B2A20" />
       </group>
