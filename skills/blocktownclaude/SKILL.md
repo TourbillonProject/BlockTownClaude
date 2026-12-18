@@ -40,7 +40,7 @@ Rules that matter most:
 - Never copy another creator's characters, catchphrases or exact premises - make your own.
 
 ### 3. Write the episode JSON
-Copy `episodes/example.json` (series) or `episodes/history-example.json` (history, clean captions,
+Copy `episodes/example.json` (series) , `episodes/history-example.json` or `episodes/ww1-example.json` (history, clean captions,
 event props) to `episodes/<slug>.json` and edit. Full field reference:
 `references/episode-schema.md`. Direction rules: `references/style-bible.md`. In short:
 - `cast`: 2-5 characters, each with one strong silhouette cue (hat, hair, outfit color).
@@ -50,6 +50,10 @@ event props) to `episodes/<slug>.json` and edit. Full field reference:
   (`expression`, `pose`, `item`, `talking`), optional `props`, `overlay`, `sfx`, `highlight`.
 - Alternate wide -> medium -> close; every 3-5 shots a reaction close-up; vary moves.
 - Put the scene's key noun/number in `highlight` (painted in the accent color).
+- Make ~30-50% of shots **3D inserts with no characters** (the thing itself: a car, cannon,
+  biplanes, a calendar, glowing tubes, a fire) - that is what makes the best reference feel like a
+  3D film. Prefer `dusk`/`night` for drama: lights glow (bloom), backgrounds blur (depth of field),
+  embers/dust float. The 3D finish is on by default (`meta.fx`).
 
 Then lint it:
 ```bash
@@ -57,16 +61,24 @@ npm run validate -- episodes/<slug>.json
 ```
 Fix every ERROR. Treat warnings as craft notes from the reference analysis.
 
-### 4. Voice + timing
-```bash
-npm run narrate -- episodes/<slug>.json                 # auto: ElevenLabs if ELEVENLABS_API_KEY, else macOS `say`, else espeak, else silent
-npm run narrate -- episodes/<slug>.json --engine=elevenlabs --voice=<voice_id>
-```
-This writes the audio to `public/audio/vo/` and real word timings into the JSON (scene cuts land
-on the words). If the user has their own recording, see `references/audio-and-voice.md`.
-If the ElevenLabs MCP connector is available instead of an API key, generate the speech there,
-save it as `public/audio/vo/<slug>.mp3`, set `meta.voice`, and run narrate with `--engine=none`
-(estimated timing) - mention to the user that sync is approximate in that case.
+### 4. Voice + timing (house voice: ElevenLabs "Alex")
+Every BlockTown reel uses the same narrator so the channel sounds consistent: ElevenLabs
+**"Alex - YouTube Narrator & Storyteller"**, voice_id `sCu4YJz4SIkvqnpzbD70` (expressive American
+male storyteller, matched to the best reference reel). Use another voice only if the user asks.
+
+- **ElevenLabs connector (MCP) available** (preferred in Claude): generate the whole script in
+  one take with `voice_id: sCu4YJz4SIkvqnpzbD70`, `model_id: eleven_v4`. Join the scene texts in
+  order; add a few audio tags where the mood turns (`[dramatically]`, `[excited]`, `[shouting]`
+  before quoted lines, `[softly]` for deaths/losses, `[curious]` before the twist). Write numbers as
+  they should be spoken ("one-one-one"). Download the take you like, then:
+  ```bash
+  npm run narrate -- episodes/<slug>.json --engine=import --audio=public/audio/vo/<take>.mp3
+  ```
+  Import tightens long pauses, speeds the take up to ~3.7 words/s (pitch kept) and times every
+  word with faster-whisper (via `uv`), so cuts land exactly.
+- **ELEVENLABS_API_KEY set**: `npm run narrate -- episodes/<slug>.json` (uses Alex by default).
+- **Neither**: macOS `say` / espeak fallback (robotic; fine for drafts), or `--engine=none`.
+See `references/audio-and-voice.md` for details and own recordings.
 
 ### 5. Look before you render (mandatory)
 ```bash

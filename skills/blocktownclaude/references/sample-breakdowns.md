@@ -38,6 +38,18 @@ All five: 1080x1920, 30 fps, continuous music bed under the narrator (no silence
 8. **Branding**: small watermark top-center (#4/#5), "DRAMATIZATION" tag top-left (#2) for
    reenacted history, HUD pills for series (#1).
 
+## Deep dive: reference #4 (the user's pick for "best")
+- **Shot mix**: roughly half the shots have no character at all - 3D inserts of the story's
+  objects (radar dish on a truck, radar scope macro, jets on a runway, missile trails, glowing
+  vacuum tubes). Characters carry the reaction close-ups in between.
+- **Light**: dusk purple/blue skies, night scenes lit by warm practicals (truck windows,
+  headlights, tube filaments, moon). Every light blooms. Light haze/fog in the distance.
+- **Lens**: shallow depth of field everywhere (soft foreground/background), slow push-ins, a few
+  fast whips; wet, reflective ground at night.
+- **Characters**: flat 2D, thick outline, blush, brown gloved hands - composited into the 3D.
+- **Voice**: one male narrator, median pitch ~160 Hz (range ~110-250 Hz = very expressive),
+  4.0 words/s, dramatic but conversational. The house voice was chosen to match this.
+
 ## Per-sample notes
 **#1 Series** - the hook states an absurd world rule + underdog in 6 words. The HUD ("DAY 1",
 "HAIRS: 0") turns the reel into a game the audience controls (follow = +1). Interaction is the

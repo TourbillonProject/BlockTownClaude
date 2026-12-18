@@ -1,0 +1,344 @@
+{
+  "meta": {
+    "title": "The Wrong Turn That Started World War One",
+    "format": "history",
+    "fps": 30,
+    "accent": "#FF8A3D",
+    "captionStyle": "clean",
+    "watermark": "BLOCKTOWN HISTORY",
+    "tag": "DRAMATIZATION",
+    "cta": {"top":"COMMENT","word":"TURN","sub":"for the next wild history story","seconds":3.2},
+    "music": "audio/music/bed-mystery.wav",
+    "musicVolume": 0.15,
+    "sfxVolume": 0.45,
+    "tiltShift": true
+  },
+  "cast": {
+    "archduke": {
+      "name": "Archduke Franz Ferdinand",
+      "hair": "short",
+      "hairColor": "#4A3524",
+      "hat": "captain",
+      "hatColor": "#2F6B4F",
+      "outfit": "#8FB3D9",
+      "outfitAccent": "#C9A14A",
+      "mustache": true,
+      "height": 1.05
+    },
+    "sophie": {"name":"Sophie","hair":"bun","hairColor":"#3B2A1E","outfit":"#F4F1EA","outfitAccent":"#D9C9A3"},
+    "driver": {
+      "name": "The Driver",
+      "hair": "short",
+      "hairColor": "#2A1E16",
+      "hat": "cap",
+      "hatColor": "#33333B",
+      "outfit": "#2B2B33",
+      "mustache": true
+    },
+    "princip": {
+      "name": "Gavrilo Princip",
+      "hair": "short",
+      "hairColor": "#1E1611",
+      "outfit": "#4A4A52",
+      "outfitAccent": "#2A2A30",
+      "height": 0.95
+    },
+    "soldier": {"name":"Soldier","hair":"short","hat":"helmet","outfit":"#5B6B3A"},
+    "general": {
+      "name": "Governor Potiorek",
+      "hair": "short",
+      "hairColor": "#9A9A9A",
+      "hat": "captain",
+      "hatColor": "#1F3A2F",
+      "outfit": "#3E5A4A",
+      "mustache": true,
+      "glasses": true,
+      "height": 1.05
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "A driver's wrong turn started a war that killed twenty million people.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"medium","move":"pushIn"},
+      "actors": [
+        {"id":"archduke","x":-0.6,"z":0.75,"expression":"neutral"},
+        {"id":"driver","x":0.4,"z":0.75,"expression":"worried"}
+      ],
+      "props": [{"type":"car","x":0,"z":0.75}],
+      "highlight": ["wrong","twenty","million"],
+      "sfx": "whoosh"
+    },
+    {
+      "id": "date",
+      "text": "Sarajevo. June 28th, 1914.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"medium","move":"pushIn"},
+      "props": [{"type":"calendar","x":0,"z":-1,"text":"28 JUNE\n1914"}],
+      "highlight": ["Sarajevo"],
+      "sfx": "tick"
+    },
+    {
+      "id": "heir",
+      "text": "Archduke Franz Ferdinand, heir to Austria-Hungary's throne,",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"close","move":"pushIn","target":"archduke"},
+      "actors": [{"id":"archduke","x":0,"z":0.3,"expression":"smug","pose":"wave"}],
+      "highlight": ["Franz","Ferdinand"],
+      "sfx": "none"
+    },
+    {
+      "id": "parade",
+      "text": "rides through town in an open car.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"medium","move":"panRight"},
+      "actors": [
+        {"id":"archduke","x":-1,"z":0.75,"expression":"happy","pose":"wave"},
+        {"id":"sophie","x":0.05,"z":0.75,"expression":"happy"}
+      ],
+      "props": [{"type":"car","x":0,"z":0.75},{"type":"crowd","x":0,"z":-2.6,"scale":0.8}],
+      "highlight": ["open","car"],
+      "sfx": "none"
+    },
+    {
+      "id": "bomb",
+      "text": "That morning, someone throws a bomb at him.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"close","move":"whip","target":"archduke"},
+      "actors": [{"id":"archduke","x":0,"z":0.3,"expression":"shocked","pose":"armsUp"}],
+      "highlight": ["bomb"],
+      "sfx": "whoosh"
+    },
+    {
+      "id": "bounce",
+      "text": "It bounces off the car and explodes behind it.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"wide","move":"shake"},
+      "props": [{"type":"car","x":0.8,"z":0.75},{"type":"fire","x":-2.2,"z":0.2,"scale":1.2}],
+      "flash": true,
+      "highlight": ["explodes"],
+      "sfx": "boom"
+    },
+    {
+      "id": "survives",
+      "text": "He survives. Furious, he changes the plan:",
+      "set": "interior",
+      "time": "day",
+      "camera": {"shot":"medium","move":"pushIn","target":"archduke"},
+      "actors": [{"id":"archduke","x":0,"z":0,"expression":"angry","pose":"point"}],
+      "highlight": ["Furious"],
+      "sfx": "none"
+    },
+    {
+      "id": "line",
+      "text": "\"Take me to the hospital to see the wounded!\"",
+      "set": "interior",
+      "time": "day",
+      "camera": {"shot":"close","move":"shake","target":"archduke"},
+      "actors": [{"id":"archduke","x":0,"z":0,"expression":"angry","pose":"point","talking":true}],
+      "highlight": ["hospital"],
+      "sfx": "pop"
+    },
+    {
+      "id": "notold",
+      "text": "But nobody tells the driver.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"close","move":"pushIn","target":"driver"},
+      "actors": [{"id":"driver","x":0,"z":0.3,"expression":"neutral"}],
+      "highlight": ["nobody"],
+      "sfx": "tick"
+    },
+    {
+      "id": "turn",
+      "text": "He turns down the old route,",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"wide","move":"panLeft"},
+      "actors": [
+        {"id":"archduke","x":-0.6,"z":0.75,"expression":"neutral"},
+        {"id":"driver","x":0.4,"z":0.75,"expression":"neutral"}
+      ],
+      "props": [{"type":"car","x":0,"z":0.75},{"type":"crowd","x":0,"z":-2.6,"scale":0.8}],
+      "highlight": ["old","route"],
+      "sfx": "whoosh"
+    },
+    {
+      "id": "shout",
+      "text": "the governor yells \"Wrong way!\"",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"close","move":"shake","target":"general"},
+      "actors": [{"id":"general","x":0,"z":0.3,"expression":"shocked","pose":"point","talking":true}],
+      "highlight": ["Wrong","way!"],
+      "sfx": "pop"
+    },
+    {
+      "id": "stop",
+      "text": "and the car stops to back up...",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"medium","move":"pushIn","target":"driver"},
+      "actors": [{"id":"driver","x":0,"z":0.75,"expression":"worried","pose":"facepalm"}],
+      "props": [{"type":"car","x":-0.5,"z":0.75}],
+      "highlight": ["stops"],
+      "sfx": "none"
+    },
+    {
+      "id": "princip",
+      "text": "right in front of a nineteen-year-old named Gavrilo Princip.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"medium","move":"pullOut","target":"princip"},
+      "actors": [{"id":"princip","x":0,"z":0.6,"expression":"shocked"}],
+      "highlight": ["nineteen-year-old","Gavrilo","Princip."],
+      "sfx": "ding"
+    },
+    {
+      "id": "gaveup",
+      "text": "His plot had failed. He just happened to be standing there.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"close","move":"pushIn","target":"princip"},
+      "actors": [{"id":"princip","x":0,"z":0.6,"expression":"sad"}],
+      "highlight": ["happened"],
+      "sfx": "none"
+    },
+    {
+      "id": "shots",
+      "text": "Two shots. From five feet away.",
+      "set": "street",
+      "time": "day",
+      "camera": {"shot":"extreme","move":"shake","target":"princip"},
+      "actors": [{"id":"princip","x":0,"z":0.6,"expression":"angry","pose":"point"}],
+      "flash": true,
+      "highlight": ["Two","shots."],
+      "sfx": "boom"
+    },
+    {
+      "id": "killed",
+      "text": "The Archduke and his wife Sophie are killed.",
+      "set": "street",
+      "time": "dusk",
+      "camera": {"shot":"medium","move":"pullOut"},
+      "props": [{"type":"car","x":0,"z":0.5,"color":"#1E2633"},{"type":"lamp","x":2.2,"z":-0.6}],
+      "highlight": ["killed."],
+      "sfx": "none"
+    },
+    {
+      "id": "declare",
+      "text": "One month later, Austria-Hungary declares war on Serbia.",
+      "set": "interior",
+      "time": "night",
+      "camera": {"shot":"medium","move":"pushIn"},
+      "actors": [{"id":"general","x":-0.35,"z":0,"expression":"angry","pose":"hold","item":"box"}],
+      "overlay": {"type":"stamp","text":"WAR"},
+      "highlight": ["war"],
+      "sfx": "boom",
+      "props": [{"type":"calendar","x":0.55,"z":-1.8,"text":"28 JULY\n1914"}]
+    },
+    {
+      "id": "chain",
+      "text": "Russia backs Serbia. Germany backs Austria.",
+      "set": "interior",
+      "time": "dusk",
+      "camera": {"shot":"medium","move":"panRight"},
+      "actors": [
+        {"id":"soldier","x":-0.7,"z":0,"expression":"angry","pose":"point"},
+        {"id":"general","x":0.7,"z":0,"expression":"angry","pose":"point","facing":-1}
+      ],
+      "overlay": {"type":"equation","text":"RUSSIA → SERBIA","sub":"GERMANY → AUSTRIA"},
+      "highlight": ["Russia","Germany"],
+      "sfx": "ding"
+    },
+    {
+      "id": "allies",
+      "text": "France and Britain join.",
+      "set": "sky",
+      "time": "dusk",
+      "camera": {"shot":"wide","move":"panRight"},
+      "props": [
+        {"type":"biplane","x":-1.2,"y":1.2,"z":0,"scale":0.9},
+        {"type":"biplane","x":1.6,"y":2.2,"z":-2.5,"scale":0.8},
+        {"type":"biplane","x":0.2,"y":0.2,"z":-5,"scale":0.7}
+      ],
+      "highlight": ["France","Britain"],
+      "sfx": "whoosh"
+    },
+    {
+      "id": "front",
+      "text": "Within days, Europe is at war.",
+      "set": "trench",
+      "time": "night",
+      "camera": {"shot":"wide","move":"shake"},
+      "actors": [{"id":"soldier","x":-0.9,"z":0.6,"expression":"shocked","pose":"armsUp"}],
+      "props": [{"type":"cannon","x":0.9,"z":-0.8,"spin":true,"rotation":-25},{"type":"sandbags","x":-0.9,"z":-1.6}],
+      "flash": true,
+      "highlight": ["Europe"],
+      "sfx": "boom"
+    },
+    {
+      "id": "toll",
+      "text": "Four years. Twenty million dead.",
+      "set": "trench",
+      "time": "night",
+      "camera": {"shot":"medium","move":"pushIn","target":"soldier"},
+      "actors": [{"id":"soldier","x":0,"z":0.6,"expression":"sad"}],
+      "props": [{"type":"sandbags","x":0,"z":1.2},{"type":"fire","x":-1.8,"z":-3}],
+      "overlay": {"type":"counter","text":"20,000,000","sub":"DEAD IN 4 YEARS"},
+      "highlight": ["Twenty","million"],
+      "sfx": "none"
+    },
+    {
+      "id": "strangest",
+      "text": "But here's the strangest part.",
+      "set": "street",
+      "time": "dusk",
+      "camera": {"shot":"close","move":"pushIn","target":"driver"},
+      "actors": [{"id":"driver","x":0,"z":0.3,"expression":"smug"}],
+      "highlight": ["strangest"],
+      "sfx": "tick"
+    },
+    {
+      "id": "plate",
+      "text": "That car's license plate reads: A one-one-one, one-one-eight.",
+      "set": "street",
+      "time": "dusk",
+      "camera": {"shot":"close","move":"pushIn"},
+      "props": [{"type":"car","x":1.4,"z":0.6,"text":"A III 118","rotation":-35}],
+      "overlay": {"type":"title","text":"A 111 118"},
+      "highlight": ["license","plate"],
+      "sfx": "ding"
+    },
+    {
+      "id": "armistice",
+      "text": "The war ends on Armistice Day: eleven, eleven, eighteen.",
+      "set": "trench",
+      "time": "day",
+      "camera": {"shot":"medium","move":"orbit","target":"soldier"},
+      "actors": [{"id":"soldier","x":0,"z":0.6,"expression":"happy","pose":"armsUp","bounce":true}],
+      "overlay": {"type":"counter","text":"11.11.18","sub":"ARMISTICE DAY"},
+      "highlight": ["Armistice","eleven,"],
+      "sfx": "cash",
+      "particles": "dust"
+    },
+    {
+      "id": "loop",
+      "text": "All because one driver took one wrong turn.",
+      "set": "street",
+      "time": "dusk",
+      "camera": {"shot":"medium","move":"pushIn","target":"driver"},
+      "actors": [{"id":"driver","x":0,"z":0.75,"expression":"worried","pose":"shrug"}],
+      "props": [{"type":"car","x":-0.5,"z":0.75}],
+      "highlight": ["wrong","turn."],
+      "sfx": "none"
+    }
+  ]
+}

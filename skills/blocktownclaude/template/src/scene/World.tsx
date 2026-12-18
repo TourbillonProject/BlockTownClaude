@@ -3,6 +3,7 @@ import React, { useLayoutEffect } from 'react';
 import * as THREE from 'three';
 import type { Episode, Scene, TimeOfDay } from '../lib/types';
 import { Character, PLANE_H } from './Character';
+import { CinematicFx, defaultParticles, Particles } from './Effects';
 import { PropView } from './Props';
 import { SetView } from './Sets';
 import { clamp01, ease, rng } from './util3d';
@@ -15,7 +16,7 @@ const HALF_H = Math.tan((20 * Math.PI) / 180);
 const PROP_SIZE: Record<string, [number, number]> = {
   sign: [1.8, 2.1], screen: [2, 1.9], calendar: [2.3, 1.1], crate: [0.8, 0.8], barrel: [1, 0.8], coinPile: [0.7, 2.2],
   lamp: [3.1, 0.5], tree: [2.6, 1.7], table: [0.9, 2.4], pedestal: [1.2, 0.9], ship: [4.6, 8], plane: [0.8, 3.4],
-  truck: [1.6, 3], house: [3.5, 3.2], fence: [1, 8], bigItem: [2.3, 1.8], tank: [5.2, 4.4], wave: [3, 7], fire: [2, 1.6], crowd: [2, 5], car: [1.6, 5],
+  truck: [1.6, 3], house: [3.5, 3.2], fence: [1, 8], bigItem: [2.3, 1.8], tank: [5.2, 4.4], wave: [3, 7], fire: [2, 1.6], crowd: [2, 5], car: [1.6, 5], cannon: [1.4, 3.2], biplane: [1.4, 4.2], tubes: [1.6, 2.6], sandbags: [0.9, 3],
 };
 
 // Camera: always moving a little (the references never hold a dead-static frame).
@@ -108,10 +109,13 @@ export const World: React.FC<{ ep: Episode; sceneIndex: number; sceneFrame: numb
   const setSeed = 7 + scene.set.length * 13; // same set looks the same across scenes (continuity)
   const p = sceneFrame / Math.max(1, sceneDuration - 1);
   const cam = cameraFor(scene, ep, p, sceneFrame, seed);
+  const fx = ep.meta.fx ?? {};
   const time = (['day', 'dusk', 'night'] as const).includes(scene.time as never) ? (scene.time as TimeOfDay) : 'day';
   return (
     <>
       <CameraRig pos={cam.pos} look={cam.look} fov={cam.fov} />
+      {fx.particles !== false && <Particles kind={scene.particles ?? defaultParticles(time, scene.set)} center={cam.look} seed={setSeed} />}
+      <CinematicFx focus={cam.look} camPos={cam.pos} bloom={fx.bloom ?? 1.1} dof={fx.dof !== false} />
       <SetView set={scene.set} time={time} seed={setSeed} />
       {(scene.props ?? []).map((pr, i) => <PropView key={i} prop={pr} night={time === 'night'} />)}
       {(scene.actors ?? []).map((a, i) =>

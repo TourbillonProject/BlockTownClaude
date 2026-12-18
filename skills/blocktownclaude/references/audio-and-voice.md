@@ -7,15 +7,24 @@
   (`musicVolume` 0.13-0.18 lands there with the bundled beds).
 - SFX are sparse accents on turns and impacts.
 
+## House voice
+ElevenLabs **"Alex - YouTube Narrator & Storyteller"** - `sCu4YJz4SIkvqnpzbD70`. Chosen because the
+best reference reel's narrator is male, ~110-160 Hz median pitch with a wide expressive range,
+fast and dramatic; Alex is an expressive American male storyteller voice made for Reels/Shorts.
+`eleven_v4` takes inline tags ([dramatically], [excited], [shouting], [softly], [curious]) but has
+no speed setting, so its takes run ~2.5 words/s - `--engine=import` fixes the pace afterwards.
+
 ## Engines (`npm run narrate -- <episode> --engine=...`)
 | engine | needs | quality | timing |
 |--------|-------|---------|--------|
 | `elevenlabs` | `ELEVENLABS_API_KEY` env | best, natural | real per-word timestamps |
 | `say` | macOS | robotic but clear | exact per scene, estimated within scene |
 | `espeak` | `espeak-ng` (Linux) | robotic | exact per scene |
+| `import` | `--audio=<file>`; `uv` or `faster-whisper` for exact sync | whatever you made (ElevenLabs connector take, own mic) | per-word via Whisper; pauses trimmed, pace sped to ~3.7 w/s |
 | `none` | - | silent | estimated (3.6 w/s) |
 
-ElevenLabs tips: default voice is the premade "George" (`JBFqnCBsd6RMkjVDRZzb`); pass
+Import options: `--pace=3.7` target words/s, `--tempo=1.3` to force a speed, `--max-pause=0.3`.
+ElevenLabs API tips: default voice is the house voice Alex (`sCu4YJz4SIkvqnpzbD70`); pass
 `--voice=<id>` for another, `--speed=1.1` to push pace, `--model=eleven_multilingual_v2` for
 non-English. macOS: `--voice=Samantha|Daniel|Karen` and `--rate=250` (default; words per minute).
 Validate warns when the measured pace drops below 3.2 words/s.

@@ -23,6 +23,7 @@
 | `field` | farms, countryside, history | crop rows, fence, windmill, cypress trees |
 | `sea` | ships, harbors | animated waves + dock |
 | `sky` | flight, falling, dreams | clouds above and below, no ground shadow |
+| `trench` | war, front lines, sieges | dirt walls, sandbags, duckboards, barbed wire |
 
 Event props for showing the thing itself (history and disaster topics): `tank` (big riveted
 tank/silo), `wave` (surging liquid wall; `color` for molasses/mud/lava), `fire` (flickering
@@ -48,6 +49,19 @@ Reuse a set for continuity; change `time` to show time passing; 3-6 different se
   one person framed and accept that others may fall out of frame (validate warns).
 - Prop-only shots (no actors) frame the first prop automatically by its size; use `scale`,
   `scaleY` and `rotation` (degrees) to shape it.
+
+## 3D finish (keeps characters 2D)
+From the best reference: about half its shots are pure 3D objects, every light source glows, the
+background is soft, and the air has particles. The template does this automatically:
+- **Bloom**: anything brighter than white glows - lamps, windows at night, sun/moon, fire,
+  muzzle flash, vacuum tubes. Characters are drawn below the threshold, so they never glow.
+- **Depth of field**: focus follows the camera target; background melts at close range.
+- **Particles**: auto per mood (dusk dust, night embers/fireflies, trench ash); override per
+  scene with `particles: dust | embers | fireflies | snow | ash | none`.
+- Tune or disable per reel: `meta.fx: { bloom: 1.1, dof: true, particles: true }`.
+- Insert props built for close-ups: `tubes` (glowing vacuum tubes), `cannon` (`spin: true` =
+  fires with recoil and flash), `biplane`, `car`, `tank`, `wave`, `fire`, `calendar`, `screen`.
+- `trench` set (WWI style: dirt walls, sandbags, duckboards, barbed wire, lantern at night).
 
 ## Captions
 - `meta.captionStyle`: `punch` (ALL CAPS, heavy outline, bouncy - comedy/series) or `clean`

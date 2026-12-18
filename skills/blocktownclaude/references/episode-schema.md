@@ -19,6 +19,7 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
     "musicVolume": 0.14,
     "sfxVolume": 0.45,
     "tiltShift": true,
+    "fx": { "bloom": 1.1, "dof": true, "particles": true },   // cinematic 3D finish (default on)
     "voice": "audio/vo/<slug>.wav",       // written by npm run narrate
     "voiceOffset": 0.15                   // written by npm run narrate (ElevenLabs only)
   },
@@ -38,7 +39,8 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
     {
       "id": "unique-id",
       "text": "Narration spoken during this shot.",
-      "set": "street | market | interior | vault | field | sea | sky",
+      "set": "street | market | interior | vault | field | sea | sky | trench",
+      "particles": "dust | embers | fireflies | snow | ash | none",   // optional, auto by time/set
       "time": "day | dusk | night",
       "camera": { "shot": "wide | medium | close | extreme",
                   "move": "static | pushIn | pullOut | panLeft | panRight | orbit | tiltUp | whip | shake",
@@ -51,7 +53,7 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
           "talking": false, "facing": 1, "enter": "none | pop | slideLeft | slideRight | drop", "bounce": false }
       ],
       "props": [
-        { "type": "sign | crate | barrel | coinPile | lamp | tree | table | screen | pedestal | ship | plane | truck | house | fence | calendar | bigItem | tank | wave | fire | crowd | car",
+        { "type": "sign | crate | barrel | coinPile | lamp | tree | table | screen | pedestal | ship | plane | truck | house | fence | calendar | bigItem | tank | wave | fire | crowd | car | cannon | biplane | tubes | sandbags",
           "x": 0, "y": 0, "z": -1, "scale": 1, "scaleY": 1, "rotation": 0, "text": "for sign/screen/calendar (\\n = new line)",
           "color": "#hex", "item": "for bigItem", "spin": false }
       ],

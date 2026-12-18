@@ -28,9 +28,11 @@ const Sky: React.FC<{ time: TimeOfDay }> = ({ time }) => {
   return (
     <group>
       <mesh material={mat}><sphereGeometry args={[80, 32, 16]} /></mesh>
-      {time !== 'day' && (
-        <mesh position={[14, 16, -50]}><sphereGeometry args={[2.4, 24, 24]} /><meshBasicMaterial color={time === 'night' ? '#F4F1E0' : '#FFD9A0'} toneMapped={false} /></mesh>
-      )}
+      {/* sun / moon: HDR color (>1) so bloom turns it into a soft glow */}
+      <mesh position={time === 'day' ? [-22, 30, -55] : [14, 14, -50]}>
+        <sphereGeometry args={[time === 'day' ? 3 : 2.4, 24, 24]} />
+        <meshBasicMaterial color={new THREE.Color(time === 'night' ? '#F4F1E0' : time === 'dusk' ? '#FFC98A' : '#FFF6DA').multiplyScalar(time === 'day' ? 2.2 : 3)} toneMapped={false} fog={false} />
+      </mesh>
     </group>
   );
 };
@@ -77,7 +79,7 @@ const Building: React.FC<{ x: number; z: number; w: number; h: number; color: st
       <Box p={[0, h + 0.08, 0]} s={[w + 0.15, 0.16, 2.1]} c="#F4F1EA" />
       {Array.from({ length: rows }).map((_, r) =>
         Array.from({ length: cols }).map((__, c) => (
-          <Box key={`${r}-${c}`} p={[-w / 2 + (c + 0.5) * (w / cols), 2.1 + r * 1.1, 1.01]} s={[0.5, 0.65, 0.04]} c={win} e={night ? '#FFB347' : undefined} ei={night ? ((r + c) % 3 === 0 ? 0.2 : 1.6) : 0} />
+          <Box key={`${r}-${c}`} p={[-w / 2 + (c + 0.5) * (w / cols), 2.1 + r * 1.1, 1.01]} s={[0.5, 0.65, 0.04]} c={win} e={night ? '#FFB347' : undefined} ei={night ? ((r + c) % 3 === 0 ? 0.2 : 2.6) : 0} />
         )),
       )}
       <Box p={[0, 0.65, 1.01]} s={[Math.min(1.6, w * 0.5), 1.3, 0.05]} c="#5A3A2A" />
@@ -230,10 +232,42 @@ const Sea: React.FC<{ night: boolean }> = ({ night }) => {
   );
 };
 
+const Trench: React.FC<{ seed: number; night: boolean }> = ({ seed, night }) => {
+  const r = rng(seed);
+  const mud = night ? '#3A2E24' : '#6B5238';
+  return (
+    <group>
+      <Ground color={mud} />
+      {/* dug walls left/right + back parapet with sandbags */}
+      <Box p={[-3.2, 1.2, -1]} s={[1.2, 2.4, 14]} c={night ? '#4A3A2C' : '#7A5E40'} />
+      <Box p={[3.2, 1.2, -1]} s={[1.2, 2.4, 14]} c={night ? '#4A3A2C' : '#7A5E40'} />
+      <Box p={[0, 1.3, -4.2]} s={[8, 2.6, 1]} c={night ? '#443528' : '#715639'} />
+      {Array.from({ length: 22 }).map((_, k) => (
+        <mesh key={k} position={[-3.6 + (k % 11) * 0.72, 2.7 + Math.floor(k / 11) * 0.32, -3.9]} rotation={[0, 0, (r() - 0.5) * 0.2]} castShadow>
+          <boxGeometry args={[0.7, 0.3, 0.45]} /><meshStandardMaterial color={k % 3 ? '#B79E72' : '#A68C60'} roughness={1} />
+        </mesh>
+      ))}
+      {/* duckboards */}
+      {Array.from({ length: 12 }).map((_, k) => <Box key={k} p={[0, 0.05, 2 - k * 0.55]} s={[2.4, 0.06, 0.4]} c="#8B6A45" />)}
+      {/* wooden revetment posts */}
+      {Array.from({ length: 8 }).map((_, k) => [-2.55, 2.55].map((x) => <Box key={`${k}${x}`} p={[x, 1.1, 2 - k * 1.6]} s={[0.14, 2.2, 0.14]} c="#5A4330" />))}
+      {/* barbed wire posts on the parapet */}
+      {Array.from({ length: 6 }).map((_, k) => (
+        <group key={k} position={[-3 + k * 1.2, 3.3, -4.4]}>
+          <Box p={[0, 0.35, 0]} s={[0.06, 0.7, 0.06]} c="#3A3026" />
+          <mesh position={[0.6, 0.45, 0]} rotation={[0, 0, Math.PI / 2]}><torusGeometry args={[0.18, 0.012, 4, 10]} /><meshStandardMaterial color="#2A2A2A" /></mesh>
+        </group>
+      ))}
+      {night && <pointLight position={[1.8, 2.2, 0]} color="#FFB060" intensity={12} distance={7} decay={1.6} />}
+      {night && <mesh position={[1.8, 2, 0]}><sphereGeometry args={[0.1, 10, 10]} /><meshBasicMaterial color={new THREE.Color('#FFC070').multiplyScalar(4)} toneMapped={false} /></mesh>}
+    </group>
+  );
+};
+
 export const SetView: React.FC<{ set: SetName; time: TimeOfDay; seed: number }> = ({ set: rawSet, time: rawTime, seed }) => {
   // unknown values fall back instead of crashing (validate.mjs reports them)
   const time: TimeOfDay = rawTime in TIME ? rawTime : 'day';
-  const set: SetName = ['street', 'market', 'interior', 'field', 'sea', 'sky', 'vault'].includes(rawSet) ? rawSet : 'street';
+  const set: SetName = ['street', 'market', 'interior', 'field', 'sea', 'sky', 'vault', 'trench'].includes(rawSet) ? rawSet : 'street';
   const indoor = set === 'interior' || set === 'vault';
   const night = time === 'night';
   const t = TIME[time];
@@ -263,6 +297,7 @@ export const SetView: React.FC<{ set: SetName; time: TimeOfDay; seed: number }> 
       {set === 'field' && <Field seed={seed} night={night} />}
       {set === 'sea' && <Sea night={night} />}
       {set === 'sky' && <Clouds seed={seed + 99} time={time} y={-6} count={18} spread={30} />}
+      {set === 'trench' && <Trench seed={seed} night={night} />}
     </group>
   );
 };

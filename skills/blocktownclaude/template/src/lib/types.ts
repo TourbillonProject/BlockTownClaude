@@ -1,7 +1,8 @@
 // Episode schema for BlockTownClaude. One JSON file = one reel.
 // Keep this file in sync with references/episode-schema.md and scripts/validate.mjs.
 
-export type SetName = 'street' | 'market' | 'interior' | 'field' | 'sea' | 'sky' | 'vault';
+export type SetName = 'street' | 'market' | 'interior' | 'field' | 'sea' | 'sky' | 'vault' | 'trench';
+export type Particles = 'dust' | 'embers' | 'fireflies' | 'snow' | 'ash' | 'none';
 export type TimeOfDay = 'day' | 'dusk' | 'night';
 export type Shot = 'wide' | 'medium' | 'close' | 'extreme';
 export type Move = 'static' | 'pushIn' | 'pullOut' | 'panLeft' | 'panRight' | 'orbit' | 'tiltUp' | 'whip' | 'shake';
@@ -44,7 +45,7 @@ export type Actor = {
 
 export type Prop = {
   type: 'sign' | 'crate' | 'barrel' | 'coinPile' | 'lamp' | 'tree' | 'table' | 'screen' | 'pedestal' | 'ship' | 'plane' | 'truck' | 'house' | 'fence' | 'calendar' | 'bigItem'
-    | 'tank' | 'wave' | 'fire' | 'crowd' | 'car';
+    | 'tank' | 'wave' | 'fire' | 'crowd' | 'car' | 'cannon' | 'biplane' | 'tubes' | 'sandbags';
   x?: number;
   y?: number;
   z?: number;
@@ -77,6 +78,7 @@ export type Scene = {
   highlight?: string[];    // words painted in accent color in captions
   hud?: { left?: string; right?: string };  // per-scene HUD override (counters that change)
   flash?: boolean;         // white flash at cut
+  particles?: Particles;   // override the automatic air particles for this shot
   minSeconds?: number;     // only used when no timing exists yet
 };
 
@@ -100,6 +102,7 @@ export type Episode = {
     musicVolume?: number;         // 0..1, default 0.16
     sfxVolume?: number;           // 0..1, default 0.5
     tiltShift?: boolean;          // miniature/diorama blur bands
+    fx?: { bloom?: number; dof?: boolean; particles?: boolean }; // cinematic 3D finish, all on by default
   };
   cast: Record<string, CastMember>;
   scenes: Scene[];

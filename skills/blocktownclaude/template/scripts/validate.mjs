@@ -12,7 +12,8 @@ const ep = loadEpisode(file);
 const errors = []; const warns = [];
 const E = (m) => errors.push(m); const W = (m) => warns.push(m);
 
-const SETS = ['street', 'market', 'interior', 'field', 'sea', 'sky', 'vault'];
+const SETS = ['street', 'market', 'interior', 'field', 'sea', 'sky', 'vault', 'trench'];
+const PARTS = ['dust', 'embers', 'fireflies', 'snow', 'ash', 'none'];
 const TIMES = ['day', 'dusk', 'night'];
 const SHOTS = ['wide', 'medium', 'close', 'extreme'];
 const MOVES = ['static', 'pushIn', 'pullOut', 'panLeft', 'panRight', 'orbit', 'tiltUp', 'whip', 'shake'];
@@ -21,7 +22,7 @@ const POSES = ['idle', 'wave', 'point', 'think', 'shrug', 'armsUp', 'hold', 'fac
 const ITEMS = ['coin', 'bread', 'potato', 'card', 'bag', 'box', 'phone', 'comb', 'none'];
 const HAIR = ['bald', 'short', 'curly', 'long', 'bun', 'wig', 'spiky'];
 const HATS = ['none', 'cap', 'tricorn', 'captain', 'helmet', 'beanie', 'crown', 'tophat', 'hardhat'];
-const PROPS = ['sign', 'crate', 'barrel', 'coinPile', 'lamp', 'tree', 'table', 'screen', 'pedestal', 'ship', 'plane', 'truck', 'house', 'fence', 'calendar', 'bigItem', 'tank', 'wave', 'fire', 'crowd', 'car'];
+const PROPS = ['sign', 'crate', 'barrel', 'coinPile', 'lamp', 'tree', 'table', 'screen', 'pedestal', 'ship', 'plane', 'truck', 'house', 'fence', 'calendar', 'bigItem', 'tank', 'wave', 'fire', 'crowd', 'car', 'cannon', 'biplane', 'tubes', 'sandbags'];
 const SFX = ['whoosh', 'pop', 'ding', 'boom', 'tick', 'cash', 'none'];
 const OVL = ['equation', 'stamp', 'counter', 'title'];
 const oneOf = (v, list, where) => { if (v !== undefined && !list.includes(v)) E(`${where}: "${v}" is not one of ${list.join('|')}`); };
@@ -42,6 +43,7 @@ const ids = new Set();
   if (!s.text?.trim()) E(`${at}: text (narration) is empty`);
   oneOf(s.set, SETS, `${at}.set`); if (!s.set) E(`${at}: set missing`);
   oneOf(s.time, TIMES, `${at}.time`);
+  oneOf(s.particles, PARTS, `${at}.particles`);
   oneOf(s.camera?.shot, SHOTS, `${at}.camera.shot`); oneOf(s.camera?.move, MOVES, `${at}.camera.move`);
   oneOf(s.sfx, SFX, `${at}.sfx`); oneOf(s.overlay?.type, OVL, `${at}.overlay.type`);
   if (s.overlay && !s.overlay.text?.trim()) E(`${at}: overlay has no text`);
@@ -84,6 +86,9 @@ const avgShot = total / (ep.scenes?.length || 1);
 if (avgShot > 3.2) W(`average shot ${avgShot.toFixed(1)}s; references average 1.2-2.3s. Add cuts.`);
 const sets = new Set((ep.scenes ?? []).map((s) => s.set));
 if ((ep.scenes ?? []).length > 8 && sets.size < 2) W('only one set used; vary locations (references use 3-6)');
+const inserts = (ep.scenes ?? []).filter((s) => !(s.actors ?? []).length).length;
+if (ep.meta?.format === 'history' && (ep.scenes ?? []).length >= 10 && inserts / ep.scenes.length < 0.2)
+  W(`only ${inserts} of ${ep.scenes.length} shots are 3D inserts (no characters); the best reference uses ~40-50%`);
 const closeShots = (ep.scenes ?? []).filter((s) => ['close', 'extreme'].includes(s.camera?.shot)).length;
 if ((ep.scenes ?? []).length >= 6 && closeShots === 0) W('no close-ups: reaction close-ups are a core beat of the format');
 if (!ep.meta?.cta && ep.meta?.format !== 'explainer') W('no meta.cta: references end on a comment/follow prompt');

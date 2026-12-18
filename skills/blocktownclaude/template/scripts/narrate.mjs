@@ -9,7 +9,13 @@
 //   elevenlabs  needs ELEVENLABS_API_KEY. Real word timestamps. Best quality (what the reference reels sound like).
 //   say         macOS built-in TTS, offline, free. Scenes are synthesized one by one so cuts land exactly.
 //   espeak      Linux espeak-ng, offline.
+//   import      use an audio file you already have (e.g. made in the ElevenLabs app/connector, or your
+//               own recording): --audio=<file>. Long pauses are tightened, pace is sped up toward the
+//               reference 3.7 words/s (pitch kept), and words are timed with faster-whisper when available.
 //   none        no audio, estimated timing only (silent preview / you will record VO yourself).
+//
+// House voice: ElevenLabs "Alex - YouTube Narrator & Storyteller" (sCu4YJz4SIkvqnpzbD70), an expressive
+// American male storyteller matched to the best reference reel (male, ~110-160 Hz, fast, dramatic).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -103,12 +109,12 @@ function localTts(kind) {
 async function elevenlabs() {
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) throw new Error('ELEVENLABS_API_KEY not set');
-  const voice = opt('voice', 'JBFqnCBsd6RMkjVDRZzb'); // premade "George" (warm storyteller). Pass --voice=<id> to change.
+  const voice = opt('voice', 'sCu4YJz4SIkvqnpzbD70'); // house voice "Alex" (see header). Pass --voice=<id> to change.
   const text = sceneTexts.join(' ');
   const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}/with-timestamps?output_format=mp3_44100_128`, {
     method: 'POST',
     headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, model_id: opt('model', 'eleven_multilingual_v2'), voice_settings: { stability: 0.38, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true, speed: Number(opt('speed', '1.08')) } }),
+    body: JSON.stringify({ text, model_id: opt('model', 'eleven_multilingual_v2'), voice_settings: { stability: 0.38, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true, speed: Number(opt('speed', '1.15')) } }),
   });
   if (!res.ok) throw new Error(`ElevenLabs ${res.status}: ${await res.text()}`);
   const json = await res.json();
@@ -134,9 +140,99 @@ async function elevenlabs() {
   return { voice: `audio/vo/${name}.mp3`, timing: { words, sceneStarts, total }, lead: PAD };
 }
 
+
+// ---------- import an existing take ----------
+const FFMPEG = (a) => execFileSync('npx', ['remotion', 'ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', ...a], { cwd: ROOT });
+function hasWhisper() {
+  for (const cmd of [['python3', ['-c', 'import faster_whisper']], ['uv', ['--version']]]) {
+    try { execFileSync(cmd[0], cmd[1], { stdio: 'ignore' }); return cmd[0]; } catch {}
+  }
+  return null;
+}
+function whisperWords(wav) {
+  const py = path.join(ROOT, 'scripts', 'align.py');
+  const how = hasWhisper();
+  if (!how) return null;
+  const out = how === 'python3'
+    ? execFileSync('python3', ['-I', py, wav], { maxBuffer: 64 << 20 })
+    : execFileSync('uv', ['run', '-q', '--python', '3.11', '--with', 'faster-whisper', 'python', '-I', py, wav], { maxBuffer: 64 << 20 });
+  return JSON.parse(out.toString());
+}
+const norm = (w) => w.toLowerCase().replace(/[^a-z0-9]/g, '');
+// LCS alignment of script words to recognized words; unmatched words are interpolated.
+function alignWords(script, heard, total) {
+  const a = script.map((x) => norm(x.w)); const b = heard.map((x) => norm(x.w));
+  const n = a.length; const m = b.length;
+  const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] && a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const t = new Array(n).fill(null);
+  for (let i = 0, j = 0; i < n && j < m;) {
+    if (a[i] && a[i] === b[j]) { t[i] = [heard[j].start, heard[j].end]; i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+  }
+  // interpolate gaps between anchors
+  let prev = -1;
+  for (let i = 0; i <= n; i++) {
+    if (i < n && !t[i]) continue;
+    const s0 = prev >= 0 ? t[prev][1] : 0; const s1 = i < n ? t[i][0] : total;
+    const gap = i - prev - 1;
+    for (let k = 1; k <= gap; k++) { const d = (s1 - s0) / gap; t[prev + k] = [s0 + d * (k - 1), s0 + d * k * 0.95]; }
+    prev = i;
+  }
+  return script.map((x, i) => ({ ...x, start: t[i][0], end: t[i][1] }));
+}
+function importAudio() {
+  const src = opt('audio', '');
+  if (!src || !fs.existsSync(src)) throw new Error('--audio=<file> is required for --engine=import');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bt-imp-'));
+  const sr = 44100;
+  const raw = path.join(tmp, 'raw.wav');
+  FFMPEG(['-i', path.resolve(src), '-ac', '1', '-ar', String(sr), '-c:a', 'pcm_s16le', raw]);
+  // 1) tighten pauses: any silence longer than --max-pause is shortened to it
+  const maxPause = Number(opt('max-pause', '0.3'));
+  const w = readWav(raw); const pcm = trim(w.data, sr);
+  const win = Math.round(sr * 0.02); const n = pcm.length / 2; const keep = [];
+  let silentRun = 0;
+  for (let i = 0; i < n; i += win) {
+    let peak = 0;
+    for (let k = i; k < Math.min(n, i + win); k++) peak = Math.max(peak, Math.abs(pcm.readInt16LE(k * 2)));
+    silentRun = peak < 500 ? silentRun + win : 0;
+    if (silentRun <= maxPause * sr) keep.push(pcm.subarray(i * 2, Math.min(n, i + win) * 2));
+  }
+  const tight = path.join(tmp, 'tight.wav');
+  writeWav(tight, sr, Buffer.concat(keep));
+  // 2) pace: speed up (pitch kept) toward the reference pace
+  const nWords = sceneTexts.reduce((c, t) => c + splitWords(t).length, 0);
+  const tightDur = Buffer.concat(keep).length / 2 / sr;
+  const target = Number(opt('pace', '3.7'));
+  const tempo = Number(opt('tempo', String(Math.min(1.45, Math.max(1, target / (nWords / tightDur))))));
+  const outFile = path.join(voDir, `${name}.wav`);
+  FFMPEG(['-i', tight, '-filter:a', `atempo=${tempo.toFixed(3)},loudnorm=I=-16:TP=-1.5:LRA=7`, '-ar', String(sr), '-c:a', 'pcm_s16le', outFile]);
+  const finalDur = readWav(outFile).data.length / 2 / sr;
+  console.log(`import: ${tightDur.toFixed(1)}s after pause trim, tempo x${tempo.toFixed(2)} -> ${finalDur.toFixed(1)}s (${(nWords / finalDur).toFixed(2)} words/s)`);
+  // 3) word timing
+  const script = []; sceneTexts.forEach((t, i) => splitWords(t).forEach((w2) => script.push({ w: w2, scene: i })));
+  let heard = null;
+  try { heard = whisperWords(outFile); } catch (e) { console.warn('whisper alignment failed, spreading words evenly:', e.message.split('\n')[0]); }
+  let words;
+  if (heard && heard.length) {
+    words = alignWords(script, heard, finalDur);
+    const matched = heard.length ? Math.round((100 * words.filter((x, i) => i < heard.length).length) / script.length) : 0;
+    console.log(`aligned ${script.length} script words to ${heard.length} recognized words`); void matched;
+  } else {
+    console.warn('no faster-whisper (install uv or `pip install faster-whisper` for exact sync); timing is estimated');
+    words = []; let k = 0;
+    sceneTexts.forEach((t, i) => { const ws = splitWords(t); const t0 = (k / script.length) * finalDur; k += ws.length; words.push(...spreadWords(ws, t0, (k / script.length) * finalDur, i)); });
+  }
+  const sceneStarts = sceneTexts.map((_, i) => (i === 0 ? 0 : Math.max(0, words.find((x) => x.scene === i).start - 0.04)));
+  fs.rmSync(tmp, { recursive: true, force: true });
+  return { voice: `audio/vo/${name}.wav`, timing: { words: words.map(({ w: ww, start, end, scene }) => ({ w: ww, start: +start.toFixed(3), end: +end.toFixed(3), scene })), sceneStarts, total: finalDur + 0.5 } };
+}
+
 let result;
 try {
 if (engine === 'elevenlabs') result = await elevenlabs();
+else if (engine === 'import') result = importAudio();
 else if (engine === 'say' || engine === 'espeak') result = localTts(engine);
 else result = { voice: undefined, timing: estimateTiming(ep) };
 } catch (e) {

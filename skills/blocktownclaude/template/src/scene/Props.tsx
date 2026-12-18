@@ -102,7 +102,7 @@ export const PropView: React.FC<{ prop: Prop; night: boolean }> = ({ prop, night
       body = (
         <group>
           <Box p={[0, 1.4, 0]} s={[0.1, 2.8, 0.1]} c="#2D2D33" />
-          <mesh position={[0, 2.9, 0]}><sphereGeometry args={[0.22, 16, 16]} /><meshStandardMaterial color="#FFE3A3" emissive="#FFC766" emissiveIntensity={night ? 3 : 0.6} /></mesh>
+          <mesh position={[0, 2.9, 0]}><sphereGeometry args={[0.22, 16, 16]} /><meshStandardMaterial color="#FFE3A3" emissive="#FFC766" emissiveIntensity={night ? 6 : 1.2} /></mesh>
           {night && <pointLight position={[0, 2.7, 0.3]} color="#FFB85C" intensity={14} distance={7} decay={2} />}
         </group>
       );
@@ -282,6 +282,69 @@ export const PropView: React.FC<{ prop: Prop; night: boolean }> = ({ prop, night
       );
       break;
     }
+    case 'cannon':
+      // WWI field gun: wheels, shield, barrel (recoils + muzzle flash when spin is true)
+      {
+        const kick = prop.spin ? Math.max(0, 1 - (frame % 45) / 8) : 0;
+        body = (
+          <group>
+            {[0.7, -0.7].map((wz) => (
+              <mesh key={wz} position={[0, 0.6, wz]} rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.6, 0.6, 0.12, 18]} /><Std color="#4B3A28" /></mesh>
+            ))}
+            <Box p={[0.1, 1.0, 0]} s={[0.12, 1.1, 1.5]} c={col ?? '#4F5B34'} />
+            <mesh position={[0.9 - kick * 0.25, 1.05, 0]} rotation={[0, 0, Math.PI / 2 - 0.12]} castShadow><cylinderGeometry args={[0.11, 0.14, 2.2, 14]} /><Std color={col ?? '#4F5B34'} metal={0.4} rough={0.5} /></mesh>
+            <Box p={[-1, 0.45, 0]} s={[1.8, 0.14, 0.18]} c="#3E3122" r={[0, 0, 0.25]} />
+            {kick > 0.3 && <mesh position={[2.1, 1.2, 0]}><sphereGeometry args={[0.35 * kick, 12, 12]} /><meshBasicMaterial color={new THREE.Color('#FFB347').multiplyScalar(5)} toneMapped={false} /></mesh>}
+          </group>
+        );
+      }
+      break;
+    case 'biplane': {
+      const prop2 = frame * 1.4;
+      body = (
+        <group rotation={[0, 0, Math.sin(frame / 16) * 0.05]}>
+          <mesh rotation={[0, 0, -Math.PI / 2]} castShadow><cylinderGeometry args={[0.22, 0.12, 2.6, 12]} /><Std color={col ?? '#9C7A3C'} /></mesh>
+          <Box p={[0.2, 0.42, 0]} s={[0.7, 0.05, 3.8]} c={col ?? '#B08A44'} />
+          <Box p={[0.25, -0.2, 0]} s={[0.7, 0.05, 3.6]} c={col ?? '#B08A44'} />
+          {[-1.4, 1.4].map((wz) => <Box key={wz} p={[0.2, 0.1, wz]} s={[0.04, 0.62, 0.04]} c="#3A2E22" />)}
+          <Box p={[-1.15, 0.2, 0]} s={[0.4, 0.45, 0.04]} c={col ?? '#9C7A3C'} />
+          <Box p={[-1.15, 0.02, 0]} s={[0.4, 0.04, 1.1]} c={col ?? '#9C7A3C'} />
+          <mesh position={[0.5, 0.12, 1.2]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.28, 20]} /><meshBasicMaterial color="#C0392B" /></mesh>
+          <Box p={[1.35, 0, 0]} s={[0.05, 1.1, 0.1]} c="#2A2018" r={[prop2, 0, 0]} />
+        </group>
+      );
+      break;
+    }
+    case 'tubes':
+      // row of glowing vacuum tubes on a chassis (the macro insert from the best reference)
+      body = (
+        <group>
+          <Box p={[0, 0.25, 0]} s={[2.6, 0.5, 1]} c="#2E2A26" />
+          {[-0.9, -0.3, 0.3, 0.9].map((tx, k) => {
+            const flick = 1 + Math.sin(frame * 0.7 + k * 2.1) * 0.08;
+            return (
+              <group key={k} position={[tx, 0.5, 0]}>
+                <mesh position={[0, 0.06, 0]}><cylinderGeometry args={[0.2, 0.22, 0.12, 18]} /><Std color="#1A1A1A" /></mesh>
+                <mesh position={[0, 0.55, 0]}><cylinderGeometry args={[0.03, 0.03, 0.8, 8]} /><meshBasicMaterial color={new THREE.Color('#FF9A3C').multiplyScalar(4.5 * flick)} toneMapped={false} /></mesh>
+                <mesh position={[0, 0.55, 0]}><capsuleGeometry args={[0.17, 0.75, 6, 16]} /><meshStandardMaterial color="#FFE2B0" transparent opacity={0.22} roughness={0.05} metalness={0.3} /></mesh>
+              </group>
+            );
+          })}
+          <pointLight position={[0, 1.2, 0.6]} color="#FF9A3C" intensity={10} distance={6} decay={1.6} />
+        </group>
+      );
+      break;
+    case 'sandbags':
+      body = (
+        <group>
+          {Array.from({ length: 9 }).map((_, k) => (
+            <mesh key={k} position={[-1.2 + (k % 5) * 0.6 + (k > 4 ? 0.3 : 0), 0.15 + (k > 4 ? 0.28 : 0), 0]} castShadow>
+              <boxGeometry args={[0.58, 0.28, 0.42]} /><Std color={k % 2 ? '#B79E72' : '#A68C60'} rough={1} />
+            </mesh>
+          ))}
+        </group>
+      );
+      break;
     case 'bigItem':
       body = <group position={[0, 1.4, 0]}><ItemBillboard item={prop.item} size={1.8} spin={prop.spin} /></group>;
       break;
