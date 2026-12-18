@@ -26,7 +26,8 @@
 
 Event props for showing the thing itself (history and disaster topics): `tank` (big riveted
 tank/silo), `wave` (surging liquid wall; `color` for molasses/mud/lava), `fire` (flickering
-flames with light), `crowd` (12 small townsfolk), plus `ship`, `plane`, `truck`, `house`.
+flames with light), `crowd` (12 small townsfolk), `car` (1910s open-top car; give riders the
+same `z` as the car to seat them), plus `ship`, `plane`, `truck`, `house`.
 `time`: `day` (warm), `dusk` (purple/orange, best for drama), `night` (blue + warm practicals).
 Reuse a set for continuity; change `time` to show time passing; 3-6 different sets per reel.
 

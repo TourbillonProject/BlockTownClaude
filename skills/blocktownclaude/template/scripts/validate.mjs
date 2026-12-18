@@ -21,7 +21,7 @@ const POSES = ['idle', 'wave', 'point', 'think', 'shrug', 'armsUp', 'hold', 'fac
 const ITEMS = ['coin', 'bread', 'potato', 'card', 'bag', 'box', 'phone', 'comb', 'none'];
 const HAIR = ['bald', 'short', 'curly', 'long', 'bun', 'wig', 'spiky'];
 const HATS = ['none', 'cap', 'tricorn', 'captain', 'helmet', 'beanie', 'crown', 'tophat', 'hardhat'];
-const PROPS = ['sign', 'crate', 'barrel', 'coinPile', 'lamp', 'tree', 'table', 'screen', 'pedestal', 'ship', 'plane', 'truck', 'house', 'fence', 'calendar', 'bigItem', 'tank', 'wave', 'fire', 'crowd'];
+const PROPS = ['sign', 'crate', 'barrel', 'coinPile', 'lamp', 'tree', 'table', 'screen', 'pedestal', 'ship', 'plane', 'truck', 'house', 'fence', 'calendar', 'bigItem', 'tank', 'wave', 'fire', 'crowd', 'car'];
 const SFX = ['whoosh', 'pop', 'ding', 'boom', 'tick', 'cash', 'none'];
 const OVL = ['equation', 'stamp', 'counter', 'title'];
 const oneOf = (v, list, where) => { if (v !== undefined && !list.includes(v)) E(`${where}: "${v}" is not one of ${list.join('|')}`); };

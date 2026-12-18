@@ -251,6 +251,37 @@ export const PropView: React.FC<{ prop: Prop; night: boolean }> = ({ prop, night
         </group>
       );
       break;
+    case 'car': {
+      // 1910s open-top touring car, side-on along x. Give riders the same z as the car to seat them
+      // (body hides their legs, seat backs sit behind them).
+      const c = col ?? '#24324A';
+      const roll = frame * 0.12;
+      body = (
+        <group>
+          <Box p={[0.1, 0.72, 0]} s={[3.2, 0.55, 1.5]} c={c} />
+          <Box p={[0.1, 0.3, 0]} s={[3.1, 0.5, 1.46]} c="#15151A" /> {/* chassis skirt: hides riders' legs */}
+          <Box p={[1.95, 0.7, 0]} s={[0.9, 0.5, 1.1]} c={c} />
+          <Box p={[2.42, 0.72, 0]} s={[0.06, 0.46, 0.9]} c="#C9A14A" />
+          <Box p={[-0.7, 1.1, -0.5]} s={[0.9, 0.55, 0.3]} c="#8B2E2E" />
+          <Box p={[0.6, 1.05, -0.5]} s={[0.6, 0.45, 0.3]} c="#8B2E2E" />
+          <Box p={[1.15, 1.35, 0]} s={[0.04, 0.6, 1.3]} c="#BFD9EE" />
+          <Box p={[0.1, 0.42, 0.78]} s={[4.2, 0.08, 0.12]} c="#15151A" />
+          <Box p={[0.1, 0.42, -0.78]} s={[4.2, 0.08, 0.12]} c="#15151A" />
+          {[-1.15, 1.65].map((wx) => [0.82, -0.82].map((wz) => (
+            <group key={`${wx}${wz}`} position={[wx, 0.42, wz]} rotation={[Math.PI / 2, 0, 0]}>
+              <mesh castShadow><cylinderGeometry args={[0.42, 0.42, 0.14, 20]} /><Std color="#15151A" /></mesh>
+              <mesh rotation={[0, roll, 0]} position={[0, wz > 0 ? 0.08 : -0.08, 0]}><boxGeometry args={[0.7, 0.02, 0.06]} /><Std color="#D9C9A3" /></mesh>
+              <mesh rotation={[0, roll + Math.PI / 2, 0]} position={[0, wz > 0 ? 0.08 : -0.08, 0]}><boxGeometry args={[0.7, 0.02, 0.06]} /><Std color="#D9C9A3" /></mesh>
+            </group>
+          )))}
+          <mesh position={[2.5, 0.85, 0.45]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.12, 0.12, 0.1, 12]} /><meshStandardMaterial color="#FFF2C4" emissive="#FFE08A" emissiveIntensity={night ? 2 : 0.3} /></mesh>
+          {prop.text && (
+            <mesh position={[-1.52, 0.72, 0.4]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[0.7, 0.2]} /><meshBasicMaterial map={textTexture(prop.text, { bg: '#F4F1EA', fg: '#111', w: 384, h: 110, border: '#111' })} /></mesh>
+          )}
+        </group>
+      );
+      break;
+    }
     case 'bigItem':
       body = <group position={[0, 1.4, 0]}><ItemBillboard item={prop.item} size={1.8} spin={prop.spin} /></group>;
       break;

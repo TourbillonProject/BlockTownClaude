@@ -44,7 +44,7 @@ export type Actor = {
 
 export type Prop = {
   type: 'sign' | 'crate' | 'barrel' | 'coinPile' | 'lamp' | 'tree' | 'table' | 'screen' | 'pedestal' | 'ship' | 'plane' | 'truck' | 'house' | 'fence' | 'calendar' | 'bigItem'
-    | 'tank' | 'wave' | 'fire' | 'crowd';
+    | 'tank' | 'wave' | 'fire' | 'crowd' | 'car';
   x?: number;
   y?: number;
   z?: number;

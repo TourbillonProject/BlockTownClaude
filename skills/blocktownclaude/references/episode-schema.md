@@ -51,7 +51,7 @@ Source of truth: `template/src/lib/types.ts` (TypeScript) and `template/scripts/
           "talking": false, "facing": 1, "enter": "none | pop | slideLeft | slideRight | drop", "bounce": false }
       ],
       "props": [
-        { "type": "sign | crate | barrel | coinPile | lamp | tree | table | screen | pedestal | ship | plane | truck | house | fence | calendar | bigItem | tank | wave | fire | crowd",
+        { "type": "sign | crate | barrel | coinPile | lamp | tree | table | screen | pedestal | ship | plane | truck | house | fence | calendar | bigItem | tank | wave | fire | crowd | car",
           "x": 0, "y": 0, "z": -1, "scale": 1, "scaleY": 1, "rotation": 0, "text": "for sign/screen/calendar (\\n = new line)",
           "color": "#hex", "item": "for bigItem", "spin": false }
       ],
