@@ -1,0 +1,62 @@
+# Style bible (direction rules)
+
+## Characters (2D cutouts)
+- Built-in renderer: `template/src/scene/drawCharacter.ts`. Configure per character in `cast`.
+- One identity cue per character so they read at thumbnail size: hat, hair, outfit color,
+  mustache/glasses, `bling` (rich), `height` (kids 0.8-0.9, adults 1, big boss 1.1-1.2).
+- Outfit colors: saturated mids. Hero warm (mustard `#F2C230`, orange `#F28C28`), rival cool or
+  gold-flashy, authority navy `#1F3A6B`, workers orange `#E8772E`, soldiers olive `#5B6B3A`,
+  18th-century coats teal `#1F6F6B` / navy `#2B3A6B`.
+- Expressions are the acting. Use the strongest that fits: `shocked` for reveals, `smug` for
+  schemers, `laugh` for villains, `worried` (sweat drop) for underdogs, `angry` for authority.
+- `talking: true` on whoever speaks a quoted line (mouth flaps). Narrated shots: usually false.
+- Poses: `point` (accuse/explain), `think` (plotting), `shrug` (confused), `armsUp` (win/panic),
+  `hold` + `item` (show the object of the story), `facepalm`, `wave`.
+
+## Sets (3D)
+| set | use for | notes |
+|-----|---------|-------|
+| `street` | town life, establishing | block buildings, awnings, lamps, signs |
+| `market` | trade, prices, crowds | street + three stalls with fruit |
+| `interior` | offices, control rooms, homes, night plotting | wood room, hanging lamp, window, shelves, clock |
+| `vault` | banks, treasure, money | bright room with a big round vault door |
+| `field` | farms, countryside, history | crop rows, fence, windmill, cypress trees |
+| `sea` | ships, harbors | animated waves + dock |
+| `sky` | flight, falling, dreams | clouds above and below, no ground shadow |
+`time`: `day` (warm), `dusk` (purple/orange, best for drama), `night` (blue + warm practicals).
+Reuse a set for continuity; change `time` to show time passing; 3-6 different sets per reel.
+
+## Shots and camera
+- Shot sizes: `wide` (establish, crowds, props), `medium` (1-2 characters, default), `close`
+  (reaction, face in upper half), `extreme` (big face / object detail).
+- Moves: `pushIn` (default; tension), `pullOut` (reveal scale), `panLeft/panRight` (follow,
+  compare), `orbit` (triumph), `tiltUp` (reveal something tall), `whip` (comic cut, new location),
+  `shake` (impact, shouting). The camera always moves a little; never fully static.
+- Rhythm: wide -> medium -> close, then reset. Reaction close-up every 3-5 shots. Put a
+  `whip` or `flash` on big turns, `shake` + `boom` on impacts.
+- Positions: actors `x` in -2.5..2.5 (left/right), `z` -3..1.5 (back/front). Two-shots: x -0.8
+  and 0.9. Keep the speaker at x near 0 for close-ups.
+
+## Captions
+- `meta.captionStyle`: `punch` (ALL CAPS, heavy outline, bouncy - comedy/series) or `clean`
+  (sentence case, soft shadow - history/explainer, like the best-performing reference).
+- 1-2 words per caption, synced to the voice. `highlight` the scene's keyword(s); numbers are
+  auto-highlighted in `punch`.
+- `meta.accent`: one accent color for the whole reel (`#FFC83D` gold, `#FF8A3D` orange).
+
+## On-screen data
+- `overlay.equation` for rules/exchange rates ("1 COIN = $1"), `counter` for big numbers
+  ("4,000,000" + sub "MILES"), `stamp` for verdicts ("BANNED", "TOO LATE"), `title` for chapter
+  cards. `props.screen` / `props.calendar` / `props.sign` put text inside the world instead.
+
+## Color and finish
+- `meta.grade` auto-follows time of day (warm/dusk/cool); `tiltShift` on gives the miniature
+  look; vignette is always on.
+- Branding: `meta.watermark` (small, top-center), `meta.tag` ("DRAMATIZATION").
+
+## Sound
+- Music bed always on, low (`musicVolume` 0.10-0.18). `audio/music/bed.wav` (playful) for
+  series/comedy, `audio/music/bed-mystery.wav` for history/explainer.
+- SFX on cuts that matter, not every cut: `whoosh` (whip, location change), `pop` (character
+  line, reveal), `ding` (rule/number appears), `cash` (money win), `boom` (impact), `tick`
+  (time/decision).

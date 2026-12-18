@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "title": "Zipper to Millionaire - Day 1",
+    "format": "series",
+    "fps": 30,
+    "accent": "#FFC83D",
+    "captionStyle": "punch",
+    "hud": { "left": "DAY 1", "right": "BUTTONS: 0", "icon": "coin" },
+    "cta": { "top": "COMMENT", "word": "BREAD", "sub": "or HAT? what do I buy first", "seconds": 3.2 },
+    "music": "audio/music/bed.wav",
+    "musicVolume": 0.14,
+    "sfxVolume": 0.45,
+    "tiltShift": true
+  },
+  "cast": {
+    "zip": { "name": "Zip", "hair": "bald", "outfit": "#F2C230", "outfitAccent": "#8A5A2B", "stripes": true, "height": 0.9 },
+    "mayor": { "name": "The Mayor", "hair": "short", "hairColor": "#5A3A22", "hat": "tophat", "outfit": "#E0A82E", "bling": true, "mustache": true, "height": 1.1 },
+    "baker": { "name": "Baker", "hair": "bun", "hairColor": "#C0582B", "outfit": "#F4F1EA", "outfitAccent": "#D7263D", "stripes": true }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "text": "In my town, buttons are money,",
+      "set": "street", "time": "day",
+      "camera": { "shot": "wide", "move": "pushIn" },
+      "actors": [{ "id": "zip", "x": 0, "z": 0.5, "expression": "neutral", "pose": "idle", "talking": true }],
+      "highlight": ["buttons", "money"],
+      "sfx": "none"
+    },
+    {
+      "id": "hook2",
+      "text": "and I'm the only kid with a zipper.",
+      "set": "street", "time": "day",
+      "camera": { "shot": "close", "move": "pushIn", "target": "zip" },
+      "actors": [{ "id": "zip", "x": 0, "z": 0.5, "expression": "worried", "pose": "shrug", "talking": true }],
+      "highlight": ["zipper"],
+      "sfx": "pop"
+    },
+    {
+      "id": "rule1",
+      "text": "One button buys bread.",
+      "set": "market", "time": "day",
+      "camera": { "shot": "medium", "move": "panRight", "target": "baker" },
+      "actors": [{ "id": "baker", "x": 0, "z": -1.2, "expression": "happy", "pose": "hold", "item": "bread" }],
+      "overlay": { "type": "equation", "text": "1 BUTTON = BREAD" },
+      "highlight": ["button", "bread"],
+      "sfx": "ding"
+    },
+    {
+      "id": "rule2",
+      "text": "Ten buttons buy a house.",
+      "set": "street", "time": "day",
+      "camera": { "shot": "medium", "move": "pullOut" },
+      "props": [{ "type": "house", "x": 0, "z": -1.5, "scale": 0.9 }],
+      "overlay": { "type": "equation", "text": "10 BUTTONS = HOUSE" },
+      "highlight": ["house"],
+      "sfx": "ding"
+    },
+    {
+      "id": "villain",
+      "text": "The mayor wears a coat with a thousand buttons.",
+      "set": "street", "time": "day",
+      "camera": { "shot": "medium", "move": "whip", "target": "mayor" },
+      "actors": [
+        { "id": "mayor", "x": -0.6, "z": 0.3, "expression": "smug", "pose": "hold", "item": "coin", "talking": true },
+        { "id": "zip", "x": 1.3, "z": 0.8, "expression": "sad", "pose": "idle" }
+      ],
+      "highlight": ["mayor", "thousand"],
+      "sfx": "whoosh"
+    },
+    {
+      "id": "taunt",
+      "text": "Ha! Zip zip, broke kid!",
+      "set": "street", "time": "day",
+      "camera": { "shot": "close", "move": "shake", "target": "mayor" },
+      "actors": [{ "id": "mayor", "x": -0.6, "z": 0.3, "expression": "laugh", "pose": "point", "talking": true, "facing": -1 }],
+      "highlight": ["broke"],
+      "sfx": "pop"
+    },
+    {
+      "id": "turn",
+      "text": "But last night, a voice whispered...",
+      "set": "interior", "time": "night",
+      "camera": { "shot": "medium", "move": "pushIn", "target": "zip" },
+      "actors": [{ "id": "zip", "x": 0, "z": 0, "expression": "sleepy", "pose": "idle" }],
+      "highlight": ["voice"],
+      "sfx": "whoosh"
+    },
+    {
+      "id": "promise",
+      "text": "every follow sews one button on your coat.",
+      "set": "interior", "time": "night",
+      "camera": { "shot": "close", "move": "pushIn", "target": "zip" },
+      "actors": [{ "id": "zip", "x": 0.5, "z": 0, "expression": "shocked", "pose": "armsUp" }],
+      "props": [{ "type": "bigItem", "item": "coin", "x": -0.7, "y": 0.4, "z": 0.6, "scale": 0.5, "spin": true }],
+      "highlight": ["follow", "button"],
+      "flash": true,
+      "sfx": "ding"
+    },
+    {
+      "id": "goal",
+      "text": "Help me go from zipper to millionaire!",
+      "set": "street", "time": "dusk",
+      "camera": { "shot": "medium", "move": "orbit", "target": "zip" },
+      "actors": [{ "id": "zip", "x": 0, "z": 0.5, "expression": "happy", "pose": "armsUp", "talking": true, "bounce": true }],
+      "highlight": ["millionaire"],
+      "sfx": "cash"
+    },
+    {
+      "id": "loop",
+      "text": "Day one. Buttons: zero. Bread, or a hat? Because...",
+      "set": "market", "time": "dusk",
+      "camera": { "shot": "close", "move": "pushIn", "target": "zip" },
+      "actors": [{ "id": "zip", "x": 0, "z": 0.4, "expression": "smug", "pose": "think", "talking": true }],
+      "highlight": ["zero", "bread", "hat"],
+      "sfx": "tick"
+    }
+  ]
+}

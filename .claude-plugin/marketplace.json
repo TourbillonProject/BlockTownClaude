@@ -1,0 +1,12 @@
+{
+  "name": "blocktownclaude",
+  "owner": { "name": "BlockTownClaude contributors" },
+  "plugins": [
+    {
+      "name": "blocktownclaude",
+      "source": "./",
+      "description": "2D-characters-in-3D-toy-town story reels, rendered in code.",
+      "version": "1.0.0"
+    }
+  ]
+}

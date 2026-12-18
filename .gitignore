@@ -1,0 +1,8 @@
+node_modules/
+out/
+.DS_Store
+*.log
+skills/blocktownclaude/template/public/audio/vo/
+skills/blocktownclaude/template/public/audio/music/
+skills/blocktownclaude/template/public/audio/sfx/
+skills/blocktownclaude/template/episodes/_*.json

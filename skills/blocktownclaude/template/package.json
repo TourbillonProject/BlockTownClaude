@@ -1,0 +1,32 @@
+{
+  "name": "blocktown-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "BlockTownClaude template: 2D cutout characters in a 3D toy-town, vertical story reels rendered in code.",
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/make-audio.mjs",
+    "studio": "remotion studio",
+    "validate": "node scripts/validate.mjs",
+    "narrate": "node scripts/narrate.mjs",
+    "stills": "node scripts/qa-stills.mjs",
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "8.18.0",
+    "@remotion/bundler": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.550",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/three": "0.170.0",
+    "typescript": "5.6.3"
+  }
+}
