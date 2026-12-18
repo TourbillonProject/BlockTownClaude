@@ -158,6 +158,17 @@ writeWav(path.join(A, 'sfx', 'ding.wav'), bell(1568));
 writeWav(path.join(A, 'sfx', 'boom.wav'), boom());
 writeWav(path.join(A, 'sfx', 'tick.wav'), tick());
 writeWav(path.join(A, 'sfx', 'cash.wav'), cash());
+// fallbacks for the extra cues (replaced by real recordings when fetch-audio.mjs can download them)
+function rumble(sec, decay) { const o = buf(sec); let lp = 0; for (let i = 0; i < o.length; i++) { const t = i / SR; lp += 0.02 * (rand() - lp); o[i] = lp * 6 * Math.exp(-t * decay) * Math.min(1, t * 40); } return o; }
+function crack(sec) { const o = buf(sec); for (let i = 0; i < o.length; i++) { const t = i / SR; o[i] = rand() * Math.exp(-t * 30); } return o; }
+const mix = (a, b) => { const o = new Float32Array(Math.max(a.length, b.length)); for (let i = 0; i < o.length; i++) o[i] = (a[i] ?? 0) + (b[i] ?? 0); return o; };
+writeWav(path.join(A, 'sfx', 'thunder.wav'), mix(crack(0.4), rumble(4, 0.9)));
+writeWav(path.join(A, 'sfx', 'explosion.wav'), boom());
+writeWav(path.join(A, 'sfx', 'gunshot.wav'), mix(crack(0.25), rumble(0.6, 8)));
+writeWav(path.join(A, 'sfx', 'gong.wav'), bell(196, 2.5));
+writeWav(path.join(A, 'sfx', 'glass.wav'), mix(bell(3136, 0.5, 0.6), crack(0.3)));
+writeWav(path.join(A, 'sfx', 'slam.wav'), mix(crack(0.12), rumble(0.5, 10)));
+{ const o = buf(20); let lp = 0; for (let i = 0; i < o.length; i++) { lp += 0.5 * (rand() - lp); o[i] = lp * 0.4; } writeWav(path.join(A, 'ambience', 'rain.wav'), o); writeWav(path.join(A, 'ambience', 'storm.wav'), mix(o, rumble(6, 0.6))); }
 // playful (series / comedy): C G Am F, 100 bpm, swung
 writeWav(path.join(A, 'music', 'bed.wav'), bed({ bpm: 100, bars: 16, chords: [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]], arp: [0, 1, 2, 1, 2, 1, 0, 2], swing: 0.08 }));
 // curious / mystery (history & explainer): Am F C E, 88 bpm

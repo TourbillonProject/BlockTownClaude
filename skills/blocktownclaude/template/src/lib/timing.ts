@@ -66,3 +66,7 @@ export function captionChunks(words: WordTiming[], maxChars = 14, maxWords = 2):
   for (let i = 0; i < chunks.length - 1; i++) chunks[i].end = Math.max(chunks[i].end, chunks[i + 1].start);
   return chunks;
 }
+
+// Deterministic lightning strikes inside storm scenes (scene-local frames). Shared by the 3D
+// lightning, the screen flash and the thunder audio so they always line up.
+export const strikeFrames = (duration: number) => [10, 58, 112, 170].filter((f) => f < duration - 6);

@@ -3,7 +3,8 @@
 
 export type SetName = 'street' | 'market' | 'interior' | 'field' | 'sea' | 'sky' | 'vault' | 'trench';
 export type Particles = 'dust' | 'embers' | 'fireflies' | 'snow' | 'ash' | 'none';
-export type TimeOfDay = 'day' | 'dusk' | 'night';
+export type TimeOfDay = 'day' | 'sunset' | 'dusk' | 'night';
+export type Weather = 'clear' | 'rain' | 'storm' | 'snow' | 'fog';
 export type Shot = 'wide' | 'medium' | 'close' | 'extreme';
 export type Move = 'static' | 'pushIn' | 'pullOut' | 'panLeft' | 'panRight' | 'orbit' | 'tiltUp' | 'whip' | 'shake';
 export type Expression =
@@ -28,6 +29,10 @@ export type CastMember = {
   skin?: string;          // head color, default off-white
   height?: number;        // 0.8 (kid) .. 1.2 (tall); default 1
   bling?: boolean;        // gold chain (rich guy)
+  arms?: 'sleeve' | 'stick'; // sleeve = outfit-colored arms + mitten hands (default), stick = thin ink arms
+  hands?: string;         // glove/skin color of the hands (default dark ink)
+  belt?: boolean;
+  collar?: boolean;       // shirt collar + buttons (default true for adults)
 };
 
 export type Actor = {
@@ -74,7 +79,8 @@ export type Scene = {
   actors?: Actor[];
   props?: Prop[];
   overlay?: Overlay;
-  sfx?: 'whoosh' | 'pop' | 'ding' | 'boom' | 'tick' | 'cash' | 'none';
+  sfx?: 'whoosh' | 'pop' | 'ding' | 'boom' | 'tick' | 'cash' | 'thunder' | 'explosion' | 'gunshot' | 'gong' | 'glass' | 'slam' | 'none';
+  weather?: Weather;       // rain/storm add rain, wet ground, lightning + thunder, ambience audio
   highlight?: string[];    // words painted in accent color in captions
   hud?: { left?: string; right?: string };  // per-scene HUD override (counters that change)
   flash?: boolean;         // white flash at cut

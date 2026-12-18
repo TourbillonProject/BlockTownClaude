@@ -5,7 +5,8 @@ import type { Episode, Scene, TimeOfDay } from '../lib/types';
 import { Character, PLANE_H } from './Character';
 import { CinematicFx, defaultParticles, Particles } from './Effects';
 import { PropView } from './Props';
-import { SetView } from './Sets';
+import { Lightning, SetView } from './Sets';
+import { strikeFrames } from '../lib/timing';
 import { clamp01, ease, rng } from './util3d';
 
 const DIST = { wide: 8.5, medium: 5.2, close: 3.0, extreme: 1.8 } as const;
@@ -110,13 +111,17 @@ export const World: React.FC<{ ep: Episode; sceneIndex: number; sceneFrame: numb
   const p = sceneFrame / Math.max(1, sceneDuration - 1);
   const cam = cameraFor(scene, ep, p, sceneFrame, seed);
   const fx = ep.meta.fx ?? {};
-  const time = (['day', 'dusk', 'night'] as const).includes(scene.time as never) ? (scene.time as TimeOfDay) : 'day';
+  const weather = scene.weather ?? 'clear';
+  let flash = 0;
+  if (weather === 'storm') for (const f of strikeFrames(sceneDuration)) { const d = sceneFrame - f; if (d >= 0 && d < 6) flash = Math.max(flash, [1, 0.3, 0.8, 0.35, 0.12, 0.03][d]); }
+  const time = (['day', 'sunset', 'dusk', 'night'] as const).includes(scene.time as never) ? (scene.time as TimeOfDay) : 'day';
   return (
     <>
       <CameraRig pos={cam.pos} look={cam.look} fov={cam.fov} />
       {fx.particles !== false && <Particles kind={scene.particles ?? defaultParticles(time, scene.set)} center={cam.look} seed={setSeed} />}
       <CinematicFx focus={cam.look} camPos={cam.pos} bloom={fx.bloom ?? 1.1} dof={fx.dof !== false} />
-      <SetView set={scene.set} time={time} seed={setSeed} />
+      <SetView set={scene.set} time={time} weather={weather} seed={setSeed} flash={flash} />
+      <Lightning visible={flash > 0.25} seed={setSeed + sceneFrame} />
       {(scene.props ?? []).map((pr, i) => <PropView key={i} prop={pr} night={time === 'night'} />)}
       {(scene.actors ?? []).map((a, i) =>
         ep.cast[a.id] ? <Character key={`${a.id}-${i}`} actor={a} cast={ep.cast[a.id]} sceneFrame={sceneFrame} seed={i * 11 + a.id.length} time={time} set={scene.set} floating={scene.set === 'sky'} /> : null,

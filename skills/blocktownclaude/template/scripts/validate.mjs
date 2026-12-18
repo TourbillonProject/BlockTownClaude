@@ -14,7 +14,8 @@ const E = (m) => errors.push(m); const W = (m) => warns.push(m);
 
 const SETS = ['street', 'market', 'interior', 'field', 'sea', 'sky', 'vault', 'trench'];
 const PARTS = ['dust', 'embers', 'fireflies', 'snow', 'ash', 'none'];
-const TIMES = ['day', 'dusk', 'night'];
+const TIMES = ['day', 'sunset', 'dusk', 'night'];
+const WEATHER = ['clear', 'rain', 'storm', 'snow', 'fog'];
 const SHOTS = ['wide', 'medium', 'close', 'extreme'];
 const MOVES = ['static', 'pushIn', 'pullOut', 'panLeft', 'panRight', 'orbit', 'tiltUp', 'whip', 'shake'];
 const EXPR = ['neutral', 'happy', 'laugh', 'shocked', 'sad', 'smug', 'angry', 'worried', 'sleepy', 'wink'];
@@ -23,7 +24,7 @@ const ITEMS = ['coin', 'bread', 'potato', 'card', 'bag', 'box', 'phone', 'comb',
 const HAIR = ['bald', 'short', 'curly', 'long', 'bun', 'wig', 'spiky'];
 const HATS = ['none', 'cap', 'tricorn', 'captain', 'helmet', 'beanie', 'crown', 'tophat', 'hardhat'];
 const PROPS = ['sign', 'crate', 'barrel', 'coinPile', 'lamp', 'tree', 'table', 'screen', 'pedestal', 'ship', 'plane', 'truck', 'house', 'fence', 'calendar', 'bigItem', 'tank', 'wave', 'fire', 'crowd', 'car', 'cannon', 'biplane', 'tubes', 'sandbags'];
-const SFX = ['whoosh', 'pop', 'ding', 'boom', 'tick', 'cash', 'none'];
+const SFX = ['whoosh', 'pop', 'ding', 'boom', 'tick', 'cash', 'thunder', 'explosion', 'gunshot', 'gong', 'glass', 'slam', 'none'];
 const OVL = ['equation', 'stamp', 'counter', 'title'];
 const oneOf = (v, list, where) => { if (v !== undefined && !list.includes(v)) E(`${where}: "${v}" is not one of ${list.join('|')}`); };
 
@@ -44,6 +45,7 @@ const ids = new Set();
   oneOf(s.set, SETS, `${at}.set`); if (!s.set) E(`${at}: set missing`);
   oneOf(s.time, TIMES, `${at}.time`);
   oneOf(s.particles, PARTS, `${at}.particles`);
+  oneOf(s.weather, WEATHER, `${at}.weather`);
   oneOf(s.camera?.shot, SHOTS, `${at}.camera.shot`); oneOf(s.camera?.move, MOVES, `${at}.camera.move`);
   oneOf(s.sfx, SFX, `${at}.sfx`); oneOf(s.overlay?.type, OVL, `${at}.overlay.type`);
   if (s.overlay && !s.overlay.text?.trim()) E(`${at}: overlay has no text`);

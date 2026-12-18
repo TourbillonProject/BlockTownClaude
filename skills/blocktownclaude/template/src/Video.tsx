@@ -2,7 +2,7 @@ import { ThreeCanvas } from '@remotion/three';
 import React, { useMemo } from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import * as THREE from 'three';
-import { captionChunks, getTiming, sceneSpans } from './lib/timing';
+import { captionChunks, getTiming, sceneSpans, strikeFrames } from './lib/timing';
 import type { Episode } from './lib/types';
 import { World } from './scene/World';
 import { Captions, EndCard, Grade, Hud, OverlayView } from './ui/Overlays';
@@ -10,7 +10,10 @@ import { Captions, EndCard, Grade, Hud, OverlayView } from './ui/Overlays';
 const SFX: Record<string, string> = {
   whoosh: 'audio/sfx/whoosh.wav', pop: 'audio/sfx/pop.wav', ding: 'audio/sfx/ding.wav',
   boom: 'audio/sfx/boom.wav', tick: 'audio/sfx/tick.wav', cash: 'audio/sfx/cash.wav',
+  thunder: 'audio/sfx/thunder.wav', explosion: 'audio/sfx/explosion.wav', gunshot: 'audio/sfx/gunshot.wav',
+  gong: 'audio/sfx/gong.wav', glass: 'audio/sfx/glass.wav', slam: 'audio/sfx/slam.wav',
 };
+
 
 export const BlockTownVideo: React.FC<Episode> = (ep) => {
   const frame = useCurrentFrame();
@@ -22,7 +25,8 @@ export const BlockTownVideo: React.FC<Episode> = (ep) => {
   const sceneFrame = frame - cur.from;
   const scene = ep.scenes[cur.index];
   const whipBlur = scene.camera?.move === 'whip' ? interpolate(sceneFrame, [0, 7], [18, 0], { extrapolateRight: 'clamp' }) : 0;
-  const flash = scene.flash ? interpolate(sceneFrame, [0, 8], [0.9, 0], { extrapolateRight: 'clamp' }) : 0;
+  let flash = scene.flash ? interpolate(sceneFrame, [0, 8], [0.9, 0], { extrapolateRight: 'clamp' }) : 0;
+  if (scene.weather === 'storm') for (const f of strikeFrames(cur.duration)) { const d = sceneFrame - f; if (d >= 0 && d < 6) flash = Math.max(flash, [0.55, 0.15, 0.45, 0.2, 0.08, 0.02][d]); }
   const musicVol = ep.meta.musicVolume ?? 0.16;
 
   return (
@@ -58,6 +62,18 @@ export const BlockTownVideo: React.FC<Episode> = (ep) => {
         </Sequence>
       )}
       {ep.meta.music && <Audio src={staticFile(ep.meta.music)} loop volume={(f) => interpolate(f, [0, 10, totalFrames - 20, totalFrames], [0, musicVol, musicVol, 0], { extrapolateRight: 'clamp' })} />}
+      {spans.map((s) => {
+        const w = ep.scenes[s.index].weather;
+        if (w !== 'rain' && w !== 'storm') return null;
+        return (
+          <Sequence key={`amb${s.index}`} from={s.from} durationInFrames={s.duration} layout="none">
+            <Audio src={staticFile(w === 'storm' ? 'audio/ambience/storm.wav' : 'audio/ambience/rain.wav')} volume={0.35} loop />
+            {w === 'storm' && strikeFrames(s.duration).map((f) => (
+              <Sequence key={f} from={f} durationInFrames={Math.round(fps * 4)} layout="none"><Audio src={staticFile(SFX.thunder)} volume={0.55} /></Sequence>
+            ))}
+          </Sequence>
+        );
+      })}
       {spans.map((s) => {
         const fx = ep.scenes[s.index].sfx;
         if (!fx || fx === 'none' || !SFX[fx]) return null;

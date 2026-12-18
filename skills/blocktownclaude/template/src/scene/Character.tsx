@@ -10,7 +10,7 @@ import { CH, CW, drawCharacter } from './drawCharacter';
 export const PLANE_H = 2.0; // world units for a height-1 character
 
 // Cutouts are unlit (flat 2D look) so we tint them to sit in the scene's light.
-const TINT: Record<TimeOfDay, string> = { day: '#FFFFFF', dusk: '#FFEDE3', night: '#E4E8FF' };
+const TINT: Record<TimeOfDay, string> = { day: '#FFFFFF', sunset: '#FFE6D2', dusk: '#FFEDE3', night: '#E4E8FF' };
 // indoors the dominant light is the warm lamp, whatever the time
 const tintFor = (time: TimeOfDay, set?: SetName) => (set === 'interior' || set === 'vault' ? (time === 'night' ? '#FFE6CF' : '#FFF4EA') : TINT[time] ?? '#FFFFFF');
 

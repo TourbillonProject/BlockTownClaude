@@ -73,4 +73,4 @@ export const Particles: React.FC<{ kind: ParticleKind; center: THREE.Vector3; se
 };
 
 export const defaultParticles = (time: TimeOfDay, set: string): ParticleKind =>
-  set === 'trench' ? 'ash' : time === 'night' ? (set === 'field' ? 'fireflies' : 'embers') : time === 'dusk' ? 'dust' : set === 'interior' || set === 'vault' ? 'dust' : 'none';
+  set === 'trench' ? 'ash' : time === 'sunset' ? 'dust' : time === 'night' ? (set === 'field' ? 'fireflies' : 'embers') : time === 'dusk' ? 'dust' : set === 'interior' || set === 'vault' ? 'dust' : 'none';

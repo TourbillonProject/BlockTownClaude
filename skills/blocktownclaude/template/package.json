@@ -5,12 +5,13 @@
   "description": "BlockTownClaude template: 2D cutout characters in a 3D toy-town, vertical story reels rendered in code.",
   "type": "module",
   "scripts": {
-    "setup": "node scripts/make-audio.mjs",
+    "setup": "node scripts/make-audio.mjs && node scripts/fetch-audio.mjs",
     "studio": "remotion studio",
     "validate": "node scripts/validate.mjs",
     "narrate": "node scripts/narrate.mjs",
     "stills": "node scripts/qa-stills.mjs",
-    "render": "node scripts/render.mjs"
+    "render": "node scripts/render.mjs",
+    "audio:fetch": "node scripts/fetch-audio.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "8.18.0",
